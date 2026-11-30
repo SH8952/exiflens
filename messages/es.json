@@ -297,7 +297,8 @@
     "about": "Sobre nosotros",
     "disclosure": "Divulgación de afiliados",
     "contact": "Contacto",
-    "tools": "Herramientas"
+    "tools": "Herramientas",
+    "languages": "Idioma"
   },
   "Privacy": {
     "title": "Política de Privacidad",
@@ -1126,6 +1127,7 @@
     "backToBlog": "← Volver al blog",
     "relatedPosts": "Entradas relacionadas",
     "moreGuides": "Más guías →",
+    "otherLanguages": "Leer en otro idioma",
     "writtenBy": "Escrito por",
     "updatedOn": "Actualizado el {date}",
     "authorName": "Photographer SH",

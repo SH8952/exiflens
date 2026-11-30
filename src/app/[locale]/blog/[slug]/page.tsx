@@ -38,6 +38,13 @@ import { ReadingProgress } from "@/components/guides/reading-progress";
 // 글 내용 수정은 배포 때 새로 만들어지므로 낡은 내용이 남지 않는다. 되돌리려면 이 줄을 `export const dynamic = "force-dynamic";` 로.
 export const revalidate = 21600;
 
+// 2026-11-30 같은 글의 다른 언어판 링크(일반 <a>): 링크를 따라다니는 크롤러가 /ko·/ja 글로 갈 수 있게 한다.
+const BLOG_LANGUAGE_LABELS: Record<BlogLocale, string> = {
+  ko: "한국어",
+  en: "English",
+  ja: "日本語",
+};
+
 export function generateStaticParams() {
   return BLOG_LOCALES.flatMap((locale) =>
     getBlogSlugs(locale).map((slug) => ({ locale, slug })),
@@ -112,6 +119,7 @@ export default async function BlogPostPage({
   if (!compiled) notFound();
   const { Content, meta, headings } = compiled;
   const relatedPosts = getRelatedBlogPosts(slug, 3, locale as BlogLocale);
+  const otherLocales = getBlogLocalesFor(slug).filter((l) => l !== locale);
   const url = `${SITE_URL}/${locale}/blog/${slug}`;
 
   const dateFormatter = new Intl.DateTimeFormat(locale, {
@@ -267,6 +275,26 @@ export default async function BlogPostPage({
           {t("moreGuides")}
         </Link>
       </nav>
+
+      {otherLocales.length > 0 ? (
+        <nav
+          aria-label={t("otherLanguages")}
+          className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground"
+        >
+          <span>{t("otherLanguages")}</span>
+          {otherLocales.map((l) => (
+            <a
+              key={l}
+              href={`/${l}/blog/${slug}`}
+              lang={l}
+              hrefLang={l}
+              className="text-primary hover:underline"
+            >
+              {BLOG_LANGUAGE_LABELS[l]}
+            </a>
+          ))}
+        </nav>
+      ) : null}
     </div>
   );
 }

@@ -297,7 +297,8 @@
     "about": "サイトについて",
     "disclosure": "アフィリエイト開示",
     "contact": "お問い合わせ",
-    "tools": "ツール"
+    "tools": "ツール",
+    "languages": "言語"
   },
   "Privacy": {
     "title": "プライバシーポリシー",
@@ -1126,6 +1127,7 @@
     "backToBlog": "← ブログ一覧へ",
     "relatedPosts": "関連記事",
     "moreGuides": "ガイドをもっと見る →",
+    "otherLanguages": "他の言語で読む",
     "writtenBy": "執筆",
     "updatedOn": "{date} 更新",
     "authorName": "Photographer SH",

@@ -297,7 +297,8 @@
     "about": "About",
     "disclosure": "Affiliate Disclosure",
     "contact": "Contact",
-    "tools": "Tools"
+    "tools": "Tools",
+    "languages": "Language"
   },
   "Privacy": {
     "title": "Privacy Policy",
@@ -1126,6 +1127,7 @@
     "backToBlog": "← Back to blog",
     "relatedPosts": "Related posts",
     "moreGuides": "More guides →",
+    "otherLanguages": "Read this post in another language",
     "writtenBy": "By",
     "updatedOn": "Updated {date}",
     "authorName": "Photographer SH",

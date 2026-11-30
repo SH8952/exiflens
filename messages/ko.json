@@ -298,7 +298,8 @@
     "about": "소개",
     "disclosure": "제휴 마케팅 고지",
     "contact": "문의하기",
-    "tools": "도구"
+    "tools": "도구",
+    "languages": "언어"
   },
   "Privacy": {
     "title": "개인정보처리방침",
@@ -1128,6 +1129,7 @@
     "backToBlog": "← 블로그 목록으로",
     "relatedPosts": "관련 글",
     "moreGuides": "가이드 더 보기 →",
+    "otherLanguages": "다른 언어로 읽기",
     "writtenBy": "작성",
     "updatedOn": "{date} 업데이트",
     "authorName": "Photographer SH",
