@@ -1,4 +1,11 @@
-## 2026-12-01 — 스페인어 가이드 재작성 1차: 15편을 스페인어권 독자 기준으로 새로 작성(번역 아님) (푸시 대기)
+## 2026-12-01 — 스페인어 가이드 재작성 2차: 15편을 스페인어권 독자 기준으로 새로 작성(번역 아님) (푸시 대기)
+- 대상: avoiding-camera-shake-long-exposure, how-to-choose-a-tripod, filter-stacking-guide, graduated-nd-filter-guide, nd-filter-vs-polarizer-filter, exposure-calculator-nd-filter-long-exposure, macro-photography-basics, macro-depth-of-field-vs-standard-dof, macro-photography-diffraction-explained, the-exposure-triangle-explained, back-button-focus-explained, dof-calculator-landscape-sharpness, dof-calculator-portrait-background-blur, exif-remover-stock-photo-submission, how-to-add-exif-frame-to-photos. 모두 updatedAt 2026-12-01, 제목·설명 새로 작성(단어 수 895~1,163).
+- 방침: 1차와 동일(중립 스페인어, tú, 미터법, 소수점 '.', 영어 재작성본 수치 기준, 블로그 링크 "(en inglés)").
+- 박스: 의도된 박스 없음.
+- 검증: MDX 컴파일 15/15, 링크 전부 존재, 금칙어 0, tsc 오류 0.
+- 백업: 스페인어 2차 작업 전 es 폴더·CHANGELOG 백업(_backups/es-voice-batch2_*). 1차 상태도 "푸시 완료"로 갱신.
+
+## 2026-12-01 — 스페인어 가이드 재작성 1차: 15편을 스페인어권 독자 기준으로 새로 작성(번역 아님) (푸시 완료)
 - 대상: nd-filter-types-explained, beginners-guide-to-manual-mode, choosing-the-right-nd-filter, exposure-bracketing-hdr-basics, wide-angle-vs-telephoto-focal-length, sensor-size-and-crop-factor-explained, prime-lens-vs-zoom-lens, understanding-depth-of-field, raw-vs-jpeg-which-should-you-shoot, gps-data-in-photos-privacy, astro-calculator-milky-way-planning, astro-calculator-npf-rule, astrophotography-camera-settings-night-sky, light-trail-photography-camera-settings, exposure-calculator-night-photography. 모두 updatedAt 2026-12-01, 제목·설명 새로 작성(단어 수 863~1,325).
 - 방침: 영어 재작성본의 검증된 수치를 사실 기준으로 스페인어(중립 스페인어, tú, 미터법, 소수점 '.', 렌즈=objetivo)로 새로 씀. 스페인어권 중고 거래 사례(Wallapop/Mercado Libre/Marketplace), 마드리드 위도 기준 은하수 고도. 스페인어 블로그가 없어 블로그 링크는 "(en inglés)" 표기로 영어 블로그 연결.
 - 박스: 자주 묻는 질문(manual-mode)·실수(sensor-size)만 의도된 박스.

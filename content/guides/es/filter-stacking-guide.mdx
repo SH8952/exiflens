@@ -1,7 +1,8 @@
 ---
-title: "Apilar filtros: cómo evitar el viñeteado y las dominantes de color"
-description: "Apilar ND, CPL y ND graduado a la vez provoca viñeteado, dominantes de color y reflejos fantasma que no aparecen con un solo filtro. Explicamos qué ocurre realmente, con números concretos, además del orden correcto y qué sistema elegir."
+title: "Apilar filtros sin viñeteo ni dominantes: cuánto se oscurecen las esquinas"
+description: "Con dos o tres filtros apilados las esquinas se oscurecen, los colores derivan y aparecen reflejos fantasma. Una cuenta de viñeteo por distancia focal, el orden de apilado, cómo suman los pasos y cuándo conviene un portafiltros cuadrado."
 publishedAt: "2026-09-14"
+updatedAt: "2026-12-01"
 tags: ["apilado-de-filtros", "filtro-nd", "equipo"]
 category: "Filtros ND y exposición larga"
 image: "/guides/images/filter-stacking-guide.webp"
@@ -9,29 +10,65 @@ imageCredit: "Regular Man"
 imageCreditUrl: "https://unsplash.com/@regularman?utm_source=ExifLens&utm_medium=referral"
 ---
 
-Imagina un atardecer en la costa donde necesitas un ND graduado para controlar un cielo muy luminoso, un CPL para quitar el brillo de las rocas mojadas, y un ND normal para difuminar las olas que llegan — los tres a la vez. En teoría basta con enroscar los tres en el objetivo. En la práctica, apilar filtros trae problemas que no aparecen al usar uno solo: esquinas oscurecidas, un cambio de color sutil o reflejos que no esperabas. Saber cuántos filtros puedes apilar sin problema, y en qué orden montarlos, evita descubrir estos defectos ya en casa, revisando las fotos.
+Pones un filtro y todo se ve bien. Añades un segundo y un tercero y las esquinas se oscurecen. En un atardecer en la costa, con cielo brillante, rocas oscuras y reflejos en las superficies mojadas, puede que quieras un ND graduado, un polarizador (CPL) y un ND de larga exposición a la vez. Sobre el papel, apilas tres. En la práctica, cada filtro extra trae efectos secundarios que con uno no ves.
 
-## Viñeteado: el primer obstáculo en objetivos angulares
+Los ordeno en viñeteo, exposición, color y reflejos, con números. En vez de memorizar que «los gran angulares son arriesgados», aquí tienes una cuenta que puedes hacer con tus propios objetivos.
 
-Un filtro circular de rosca, contando marco y cristal, suele medir entre 6 y 9mm de grosor, así que apilar dos añade entre 12 y 18mm por delante del objetivo. En un 24mm de fotograma completo, dos filtros de perfil bajo de 82mm (5-6mm cada uno) ya empiezan a mostrar viñeteado en las esquinas, y los filtros de grosor estándar (8-9mm) pueden oscurecer las esquinas incluso a 35mm. Por encima de unos 50mm, ese grosor añadido queda fuera del ángulo de visión y el riesgo de viñeteado cae casi a cero. Si apilas filtros con frecuencia en un gran angular, comprobar el grosor indicado en la ficha técnica y priorizar los filtros de perfil bajo compensa el gasto extra antes de salir a disparar.
+## Viñeteo que se puede estimar
 
-## Orden de montaje y compatibilidad de rosca
+Los filtros apilados adelantan el borde frontal. La luz que entra por las esquinas del encuadre llega en ángulo, así que si el conjunto de filtros se extiende d por delante del objetivo, el punto por el que pasa esa luz se desplaza hacia fuera d × tan(la mitad del campo de visión). Si el borde del filtro tapa ese punto, las esquinas se oscurecen. Supón un grosor total de filtros de 16 mm, fotograma completo:
 
-Cuando hay que montar varios filtros a la vez, el que necesitas girar —el CPL— debe ir en la posición exterior, montado en último lugar. Si queda enterrado detrás de otro filtro, no podrás ajustar el ángulo de polarización sin desenroscar todo lo que tiene delante en pleno rodaje. Mezclar marcas en un mismo apilado también arriesga a que los pasos de rosca no coincidan del todo: filtros que enroscan demasiado apretados para quitarlos con soltura, o tan sueltos que dejan entrar luz por los bordes. Mantener una sola marca y línea de producto para el apilado evita este problema. Si el diámetro de tus filtros es menor que la rosca del objetivo, coloca un único anillo adaptador (step-up) en la base del apilado y enrosca el resto encima — así el conjunto queda más estable y se protegen las roscas de dañarse.
+| Distancia focal (fotograma completo) | Campo de visión en diagonal | Cuánto se desplaza hacia fuera la luz de la esquina con 16 mm delante |
+|---|---|---|
+| 16 mm | unos 107° | unos 21.6 mm |
+| 24 mm | unos 84° | unos 14.4 mm |
+| 35 mm | unos 63° | unos 9.9 mm |
+| 50 mm | unos 47° | unos 6.9 mm |
+| 85 mm | unos 29° | unos 4.1 mm |
 
-## Por qué las dominantes de color y los reflejos fantasma se acumulan
+Con el mismo grosor, un 24 mm desplaza la luz de la esquina unas 2.1 veces más que un 50 mm. La tabla no dice «esto va a viñetear» o «no»; el límite real depende de la lente frontal, de la parasol y del diámetro interior del aro del filtro. Lo que permite es comparar. Si un filtro va bien con un objetivo, añadir otro aumenta el desplazamiento. Si cada filtro tiene 8 mm de grosor, cada uno extra suma unos 7.2 mm a 24 mm y unos 3.5 mm a 50 mm.
 
-Un solo filtro rara vez muestra un cambio de color visible, pero combinar un ND económico con un CPL económico sí suele hacerlo. Un ND1000 con un recubrimiento fino que tira ligeramente a magenta, apilado con un CPL que tira ligeramente a cian, puede dejar las sombras con un tono verde-violeta turbio, difícil de corregir del todo después. Como esa dominante queda grabada en el propio trayecto de la luz y no es un simple error de exposición, disparar en RAW y fijar un balance de blancos personalizado en el lugar —con una tarjeta gris, o un fotograma de referencia sin ningún filtro— te da algo fiable con lo que corregir más tarde. Más superficies de cristal también significan más reflejos internos al disparar hacia una fuente de luz, así que los reflejos fantasma y el destello empeoran notablemente con cada filtro añadido; mantén el parasol puesto siempre que el sol esté dentro o cerca del encuadre, y retira los filtros que no sean estrictamente necesarios para esa toma.
+En un cuerpo APS-C el mismo objetivo ve un campo más estrecho. Un 24 mm en un sensor de unos 26.8 mm de diagonal tiene unos 58° de visión diagonal, parecido a unos 38 mm en fotograma completo, así que hay más margen. En cambio, con un zoom ultra gran angular en fotograma completo, mira primero la distancia focal más corta. Existen filtros de montura delgada justo por esto.
 
-## Cuando de verdad necesitas apilar: elegir un sistema
+## En qué orden ponerlos
 
-Si te encuentras necesitando tres efectos a la vez de forma habitual, vale la pena considerar un sistema de portafiltros cuadrado de 100mm en lugar de apilar varios circulares de rosca. Estos soportes montan un CPL circular de perfil bajo en la ranura más trasera, con los ND graduados deslizándose en ranuras delante de él, dejando casi ningún espacio de aire entre filtros — lo que reduce tanto el viñeteado como los reflejos internos frente a un apilado económico. Los sistemas de filtros magnéticos también se han vuelto más comunes; sus marcos más finos y el cambio rápido convienen a quien alterna combinaciones de filtros con frecuencia, aunque el precio más alto solo se justifica si de verdad vas a aprovechar esa flexibilidad con regularidad.
+Pon por fuera el filtro que tienes que girar. Es el CPL, que giras mientras disparas para encontrar el efecto máximo; si estuviera por dentro, tendrías que desenroscar los de fuera para girarlo. Con un gran angular, donde el problema es el grosor, a menudo es mejor dejar el CPL fuera, porque el oscurecimiento de las esquinas cuesta más de lo que gana la reducción de reflejos.
 
-## Lista de verificación rápida
+Para filtros de rosca:
 
-- Si vas a apilar dos o más filtros en un objetivo de 24mm o más angular, confirma primero que sean de perfil bajo
-- Monta siempre el CPL como el filtro más exterior para poder girarlo con libertad
-- Si mezclas marcas en un mismo apilado, prueba el ajuste de la rosca antes de salir a disparar
-- Dispara en RAW y registra un balance de blancos personalizado o un fotograma de referencia siempre que apiles filtros
-- Mantén el parasol puesto cuando el sol esté cerca del encuadre para limitar reflejos fantasma y destellos
-- Si apilas con frecuencia, considera un portafiltros cuadrado o un sistema magnético en lugar de filtros de rosca sueltos
+1. Mezclar marcas puede significar pasos de rosca ligeramente distintos, y los filtros se atascan o se aflojan. Quédate con la misma marca y serie.
+2. Si tus filtros son más grandes que la rosca del objetivo, pon un solo anillo adaptador en el objetivo y apila desde ahí. Varios anillos añaden grosor y holgura.
+
+## Cómo cambia la exposición
+
+Los pasos se suman. Un ND de 6 pasos (64×) más un CPL, que suele costar de 1 a 2 pasos, hacen unos 7.5 a 8 pasos, o de unas 181 a 256 veces. Una escena que daba 1/60 s sin filtros pasa a unos 3 o 4 segundos. La pérdida exacta del CPL varía según el producto, así que mira la marca del filtro. Para calcular tiempos, usa la [calculadora de pasos de exposición](/tools/exposure-stops-calculator).
+
+Un ND graduado es distinto. Solo oscurece el cielo, así que el tiempo de exposición total no cambia; reduce la diferencia entre cielo y suelo. Mide para el primer plano y comprueba que el cielo no se quema.
+
+Cuando los pasos se acercan a 10, el visor se queda casi negro y el autoenfoque sufre. Encuadra y enfoca antes de añadir filtros, bloquea el enfoque en manual y ponlos después.
+
+## Dominantes de color y reflejos fantasma
+
+Un filtro apenas toca el color, pero ND y CPL baratos juntos pueden sumar sus tintes. Si uno tira a magenta y el otro a cian, las sombras pueden coger una dominante irregular, difícil de corregir del todo después. Dispara en RAW cuando apiles, y haz un fotograma de una carta gris con los filtros puestos para fijar fácilmente el balance de blancos luego.
+
+Los reflejos fantasma tienen una causa que se puede calcular. Una superficie de vidrio sin tratar refleja alrededor del 4 % de la luz con incidencia normal: con índice 1.5, (1.5 − 1)² ÷ (1.5 + 1)² = 0.04. Cada filtro tiene dos superficies, así que tres filtros suman seis. Los buenos tratamientos lo reducen mucho, pero nunca a cero. Cuando el sol está dentro o cerca del encuadre, usa parasol y quita los filtros que no necesites.
+
+## Cuando los filtros de rosca se quedan cortos
+
+Si necesitas a menudo los tres efectos, quizá te convenga más un sistema de filtros cuadrados. El portafiltros tiene varias ranuras, así que puedes deslizar el ND graduado arriba o abajo para poner su borde sobre el horizonte, y un CPL circular fino puede montarse detrás. Además, reduce lo que sobresale el conjunto frente a amontonar filtros de rosca. Los sistemas magnéticos facilitan cambiar de combinación, aunque cuestan más, así que valora cuánto los usarías.
+
+Una advertencia: con un ND oscuro en un portafiltros, la luz puede colarse entre el portafiltros y el objetivo y dejar una banda brillante en la parte inferior de la imagen. Coloca bien el sellado trasero y haz una toma de prueba la primera vez que uses una combinación.
+
+## Antes de apilar
+
+1. Cuenta cuántos efectos necesita realmente la escena. Si bastan dos, no uses tres.
+2. Con gran angular, haz un fotograma a la distancia focal más corta con los filtros puestos y mira las esquinas.
+3. Encuadra y enfoca primero, bloquea el enfoque en manual y luego añade los filtros.
+4. Pon el CPL por fuera, y solo si necesitas polarización.
+5. Guarda una carta gris o un fotograma de referencia con los filtros puestos.
+6. Si el sol está cerca, usa parasol y busca fantasmas alrededor de los puntos brillantes.
+
+## De dónde salen los números
+
+- [Cambridge in Colour: Using Neutral Density Filters](https://www.cambridgeincolour.com/tutorials/neutral-density-filters.htm). Pasos, multiplicadores y conversiones de tiempo de exposición de los filtros ND.
+- La tabla de viñeteo usa una diagonal de fotograma completo de 43.27 mm: campo de visión = 2 × atan(43.27 ÷ 2 ÷ distancia focal), y desplazamiento = grosor del filtro × tan(la mitad de ese ángulo). Los límites reales dependen del diseño del objetivo.

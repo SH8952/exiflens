@@ -1,7 +1,8 @@
 ---
-title: "Usando la calculadora de DoF para lograr nitidez de primer plano a horizonte en paisajes"
-description: "Enfocar al infinito desecha la mitad de tu profundidad de campo utilizable, y cerrar el diafragma más allá de cierto punto cuesta nitidez en vez de ganarla. Así se usa la distancia hiperfocal y una calculadora de profundidad de campo para lograr un paisaje nítido desde la roca en primer plano hasta el horizonte."
+title: "Nitidez de paisaje de punta a punta con la calculadora de profundidad de campo"
+description: "Enfocar al infinito desperdicia la mitad de tu profundidad de campo útil, y cerrar demasiado la cambia por blandura de difracción. Cómo la hiperfocal y una calculadora dejan nítido un paisaje desde la roca del primer plano hasta el horizonte."
 publishedAt: "2026-09-25"
+updatedAt: "2026-12-01"
 tags: ["calculadora-dof", "fotografía de paisaje", "distancia hiperfocal"]
 category: "Fundamentos de cámara y exposición"
 image: "/guides/images/dof-calculator-landscape-sharpness.webp"
@@ -9,32 +10,54 @@ imageCredit: "Igor Karimov"
 imageCreditUrl: "https://unsplash.com/@ingvar_erik?utm_source=ExifLens&utm_medium=referral"
 ---
 
-Enfocas un paisaje gran angular al infinito esperando la máxima nitidez en todo el encuadre, y la roca en primer plano a un metro del objetivo sigue saliendo visiblemente borrosa. Eso no es un defecto del objetivo — es un error de enfoque que desecha aproximadamente la mitad de la profundidad de campo que esa apertura es realmente capaz de dar.
+Empiezo por el número y lo explico después: si enfocas un objetivo de 24 mm a f/11 al infinito, una roca a 1 m delante de ti no saldrá nítida. Enfoca en cambio a unos 1.77 m y sí. El objetivo no cambió; solo dónde pusiste el enfoque. La [calculadora de profundidad de campo](/tools/dof-calculator) produce esos 1.77 m a partir de un sensor, una distancia focal y una apertura, y esta guía explica de dónde sale, cómo se mueve con los ajustes y cómo lo uso sobre el terreno.
 
-## Por qué enfocar al infinito desperdicia profundidad de campo
+## Qué te dice la distancia hiperfocal
 
-Cada combinación de objetivo y apertura tiene una distancia hiperfocal: el punto de enfoque más cercano que aún mantiene el horizonte aceptablemente nítido. Enfoca exactamente a esa distancia y todo desde aproximadamente la mitad de la distancia hiperfocal hasta el infinito queda enfocado. Enfoca al infinito en cambio, y el borde cercano de la zona enfocada se desplaza hasta la distancia hiperfocal completa — es decir, toda la zona entre la mitad de esa distancia y la distancia completa, que habría estado nítida, se pierde sin ningún beneficio, ya que el infinito estaba nítido de todos modos.
+La distancia hiperfocal (H) es la distancia de enfoque más cercana a la que todo hasta el infinito sigue contando como aceptablemente nítido. La fórmula es H = distancia focal² ÷ (número f × círculo de confusión) + distancia focal, con el círculo de confusión habitualmente fijado en 0.03 mm en fotograma completo.
 
-## Los números, en un montaje de paisaje típico
+Enfoca en H y la zona nítida va de la mitad de H hasta el infinito. Enfoca al infinito y solo va de H hacia fuera. El límite cercano pasa de H/2 a H, así que el tramo intermedio se tira por nada.
 
-Un objetivo de 24mm a f/11 en full-frame tiene una distancia hiperfocal de unos 1.77m. Enfoca ahí, y todo desde unos 0.89m hasta el infinito queda aceptablemente nítido — cubriendo cómodamente una roca o planta en primer plano cerca del objetivo. Enfoca al infinito en cambio, con el mismo objetivo y apertura, y solo lo que está más allá de 1.77m se mantiene nítido, dejando borroso todo lo más cercano, incluida esa misma roca en primer plano.
+## Los números por distancia focal y apertura
 
-## La apertura cambia la distancia hiperfocal más de lo que la intuición sugiere
+Fotograma completo, círculo de confusión 0.03 mm. Cada celda muestra la distancia hiperfocal / el límite cercano al enfocar en H, en metros.
 
-Cerrar el diafragma sí acerca la distancia hiperfocal, pero la relación no es lineal — es aproximadamente inversa al número f. El mismo objetivo de 24mm tiene una distancia hiperfocal de unos 2.42m a f/8, baja a unos 1.77m a f/11, y llega a unos 1.22m a f/16. Pasar de f/8 a f/16 — dos pasos — casi duplica lo cerca que puede estar tu punto de enfoque cercano, un cambio práctico mayor de lo que la mayoría de fotógrafos esperaría de "cerrar un poco más el diafragma".
+| Distancia focal | f/8 | f/11 | f/16 |
+|---|---|---|---|
+| 16 mm | 1.08 / 0.54 | 0.79 / 0.40 | 0.55 / 0.27 |
+| 24 mm | 2.42 / 1.21 | 1.77 / 0.88 | 1.22 / 0.61 |
+| 35 mm | 5.14 / 2.57 | 3.75 / 1.87 | 2.59 / 1.29 |
+| 50 mm | 10.47 / 5.23 | 7.63 / 3.81 | 5.26 / 2.63 |
 
-## El error de cerrar demasiado el diafragma
+Destacan tres cosas. La distancia hiperfocal crece más o menos con el cuadrado de la distancia focal: 1.77 m a 24 mm f/11 pasa a 7.63 m a 50 mm. Un paso de cierre la acorta a unas 0.7×, y dos pasos más o menos a la mitad. Y un 16 mm y un 50 mm a la misma apertura difieren casi en un factor de diez, así que hay que volver a mirar la cifra cada vez que cambies de objetivo.
 
-Es tentador seguir cerrando el diafragma para acercar aún más la distancia hiperfocal, pero cada objetivo tiene un punto — típicamente entre f/11 y f/16 en full-frame, a menudo antes en sensores más pequeños — a partir del cual la difracción empieza a suavizar toda la imagen, tanto el primer plano como el horizonte. Ganar unos centímetros de margen de enfoque cercano a f/22 no compensa si todo el encuadre pierde resolución por difracción; consulta [nuestra guía sobre difracción y apertura óptima](/guides/diffraction-and-optimal-aperture) para saber dónde suele caer ese límite en tu formato.
+## Aplicándolo a una foto que ya hice
 
-## Usar la calculadora en el campo
+En mi [entrada del festival de luces nocturno](/blog/night-light-festival-photography-shutter-speed-aperture) (en inglés), la segunda foto se hizo con una Canon EOS R7 a 15 mm y f/11. En APS-C uso un círculo de confusión de unos 0.019 mm, así que H = 15² ÷ (11 × 0.019) + 15 ≈ 1092 mm, o unos 1.09 m. Enfocar cerca de 1.1 m pondría la zona nítida desde unos 0.55 m hasta el infinito, un punto de partida útil para una escena que va desde un sendero sinuoso en primer plano hasta luces lejanas. La entrada no registra la distancia de enfoque real, así que es un cálculo con los mismos ajustes, no una afirmación sobre esa toma.
 
-La Calculadora de profundidad de campo (DoF) y distancia hiperfocal de ExifLens (/tools/dof-calculator) toma tu sensor, distancia focal y apertura, y devuelve la distancia hiperfocal directamente, junto con los límites cercano y lejano a la distancia de sujeto que introduzcas. En lugar de memorizar tablas hiperfocales para cada combinación de objetivo y apertura, comprueba el número en el campo, enfoca a esa distancia (o justo más allá) — usando una marca de distancia manual, enfoque por botón trasero y recomposición, o enfocando un objeto que calcules que está a esa distancia — y confía en que tanto el primer plano como el horizonte quedarán dentro de la zona nítida. Para la fórmula completa y más ejemplos, consulta [nuestra guía de distancia hiperfocal](/guides/hyperfocal-distance-explained).
+## Un primer plano a un metro
 
-## Lista de verificación de campo
+Toma 24 mm a f/11, o sea H = 1.77 m, con una flor a 1 m y montañas detrás. Enfocado al infinito, el límite cercano es 1.77 m y la flor queda fuera. Enfocado a 1.77 m, el límite cercano es 0.88 m y caben la flor y las montañas.
 
-- Enfocar al infinito descarta la mitad cercana de tu profundidad de campo disponible — enfoca a la distancia hiperfocal en su lugar.
-- Recalcula la distancia hiperfocal en cada cambio de apertura; la relación no es lineal, y dos pasos pueden casi duplicar tu margen.
-- No cierres el diafragma más allá del límite de difracción de tu formato solo para acercar un poco más el punto de enfoque cercano — perderás más nitidez de la que ganas.
-- Un objetivo más ancho tiene una distancia hiperfocal mucho más cercana que uno más largo a la misma apertura — vuelve a comprobar el número tras cambiar de objetivo.
-- Usa un elemento real de primer plano (una roca, una planta, un sendero) en o más allá del límite cercano calculado para confirmar el enfoque antes de disparar.
+Si la distancia importa menos, puedes enfocar más cerca, digamos a 1.2 m. Límite cercano = H × s ÷ (H + s) y límite lejano = H × s ÷ (H − s) dan de unos 0.72 m a unos 3.7 m. La flor está más segura, pero todo lo que quede más allá de 3.7 m está fuera de la zona. Dónde pones el enfoque depende de cuál de las dos cosas no puedes permitirte perder.
+
+## Hasta qué punto fiarse de estas cifras
+
+0.03 mm supone un tamaño de visionado normal. Para copias grandes o para revisar al 100 %, se usa la mitad, unos 0.015 mm, y entonces la hiperfocal de 24 mm f/11 pasa a ser unos 3.5 m en lugar de 1.77 m. La misma foto se juzga con un estándar distinto según cómo se vea.
+
+Además, enfocar en H deja el infinito justo en el borde de la zona aceptable. Si una cresta lejana tiene que ser lo más nítido, enfoca algo más allá de H, aceptando que el límite cercano se aleja un poco.
+
+## ¿Cerrar más lo arregla?
+
+Es tentador ir a f/22 para acercar el límite cercano. Entonces la difracción ablanda todo el encuadre, y la pérdida de resolución global suele pesar más que los pocos centímetros ganados, antes en sensores más pequeños. [Difracción y apertura óptima](/guides/diffraction-and-optimal-aperture) trata dónde está ese límite.
+
+## Cómo lo aplico sobre el terreno
+
+1. Estima la distancia al elemento de primer plano más cercano que quieras nítido, a ojo o a pasos.
+2. Introduce distancia focal y apertura en la calculadora o en la [tabla de hiperfocal](/tools/dof-hyperfocal-table) y lee el límite cercano. Si el primer plano está más cerca, cierra más o cambia la composición.
+3. Enfoca cerca de la distancia hiperfocal (enfoque manual, o enfoque con botón trasero y luego reencuadre), amplía la imagen y mira tanto el primer plano como el fondo.
+4. Si un fotograma no lo cubre, dispara el primer plano y la escena lejana por separado y fusiónalos.
+
+## Base del cálculo
+
+H = f² ÷ (N × c) + f, límite cercano = H ÷ 2 al enfocar en H, c = 0.03 mm en fotograma completo y unos 0.019 mm en APS-C. Las fórmulas y más ejemplos están en la [guía de la distancia hiperfocal](/guides/hyperfocal-distance-explained).

@@ -1,7 +1,8 @@
 ---
-title: "Cómo usar el eliminador de EXIF antes de enviar fotos a bancos de imágenes"
-description: "Las guías de Adobe Stock y Shutterstock detallan los estándares de calidad y la propiedad intelectual, pero no dicen nada sobre si las coordenadas GPS o los metadatos de cámara incrustados llegan intactos al archivo que descarga el comprador. Por eso la eliminación selectiva, y no la total, es el hábito más seguro para archivos de contribuidor."
+title: "Limpiar los metadatos antes de subir fotos a un banco de imágenes"
+description: "Las normas de colaboración de los bancos de imágenes detallan calidad y derechos, pero qué pasa con el GPS y los datos de cámara dentro del archivo varía según la agencia. Por qué suele ser más seguro quitar de forma selectiva y cómo limpiar un lote con el eliminador de EXIF."
 publishedAt: "2026-10-02"
+updatedAt: "2026-12-01"
 tags: ["eliminador de EXIF", "banco de imágenes", "privacidad de metadatos"]
 category: "EXIF y compartir"
 image: "/guides/images/exif-remover-stock-photo-submission.webp"
@@ -9,32 +10,60 @@ imageCredit: "William Bayreuther"
 imageCreditUrl: "https://unsplash.com/@wbayreuther?utm_source=ExifLens&utm_medium=referral"
 ---
 
-Las guías para contribuidores de agencias como Adobe Stock y Shutterstock explican con bastante detalle los estándares técnicos de calidad y los requisitos de propiedad intelectual, pero ninguna de las dos documenta qué pasa con los metadatos ya incrustados en el archivo una vez aceptado. Ese silencio significa que decidir qué se queda y qué se elimina del archivo depende de ti antes de subirlo, no de algo que el proceso de revisión de la plataforma resuelva por ti. El [eliminador de EXIF](/tools/exif-remover) procesa los archivos enteramente en tu navegador, y en el caso de envíos a bancos de imágenes, qué campos elijas eliminar importa más que en una publicación casual en redes sociales.
+Antes de subir una serie a un banco de imágenes, alguien tiene que decidir qué se queda dentro de los archivos. Las guías para colaboradores de las agencias dedican casi todas sus palabras a la calidad técnica y a los derechos, y cómo se tratan el GPS o los datos de cámara incrustados puede diferir de una agencia a otra. Así que lo sensato es decidir tú mismo qué lleva cada archivo antes de que salga de tu ordenador. Esta guía usa el [eliminador de EXIF](/tools/exif-remover) de este sitio para repasar qué mirar.
 
-## Las coordenadas GPS son el riesgo más delicado en trabajo de stock con ubicación
+## La ubicación es el primer problema
 
-Una sesión de estilo de vida en la cocina de alguien, un set de interiores inmobiliarios o una serie de viajes sobre un "mercado local" incrustan todos coordenadas GPS precisas a pocos metros, suficiente para identificar una casa o un negocio concreto, no solo una ciudad. A diferencia de un monumento público, se trata a menudo de direcciones privadas que el propietario, el cliente o el comercio nunca aceptó que quedaran vinculadas a un archivo que ahora se distribuye a compradores desconocidos. Pasar el lote por la opción "Eliminar solo ubicación GPS" de la herramienta antes de la sesión de envío quita solo las coordenadas sin tocar el resto del archivo.
+Una foto de estilo de vida en la cocina de alguien, una serie de interiores inmobiliarios, un reportaje de un mercado de barrio: cada fotograma puede llevar coordenadas precisas a unos metros, suficientes para señalar una casa o una tienda. El propietario nunca aceptó que esa ubicación viajara con un archivo que va a compradores desconocidos. Qué precisión tienen las coordenadas de tus fotos y quién puede leerlas está en [datos GPS en las fotos](/guides/gps-data-in-photos-privacy).
 
-## Conserva el copyright y los datos de leyenda — aquí es donde el stock se diferencia de las redes sociales
+## Tres formas de usar la herramienta
 
-Para una publicación en redes sociales, eliminarlo todo suele estar bien. Para un envío a un banco de imágenes, no lo está: el aviso de copyright IPTC y la leyenda que incrustaste son lo que vincula un posible conflicto de licencia contigo como creador original, y la mayoría de agencias conservan los campos IPTC que aporta el contribuidor en lugar de sobrescribirlos. Desactivar "Eliminar solo ubicación GPS" para pasar a la eliminación total borraría esto junto con la ubicación, así que dejar ese interruptor activado y evitar la eliminación total es la decisión más importante en este caso concreto.
+Conocer bien las opciones facilita la elección.
 
-## Prepara el lote de envío en tandas, no archivo por archivo
+| Objetivo | Ajuste | Resultado |
+|---|---|---|
+| Borrar solo las coordenadas; conservar datos de cámara, objetivo y exposición | Activar «quitar solo la ubicación GPS» (solo JPEG) | Solo se eliminan las coordenadas GPS |
+| Quitar la ubicación con fiabilidad pero conservar la información de copyright | Desactivar solo-GPS, desactivar «quitar IPTC» | Se eliminan EXIF y XMP, se conserva IPTC |
+| Quitarlo todo | Ajuste por defecto («quitar IPTC» activado) | Se eliminan EXIF, XMP, IPTC y comentarios |
 
-Un set de 60 fotos de viaje no necesita pasar por la herramienta una por una: se pueden procesar hasta 20 archivos juntos y descargarlos como un único ZIP, así que un set de 60 fotos son tres tandas antes incluso de abrir el portal de contribuidor. Hacer esta pasada antes de subir las fotos significa que todo el lote llega a la cola de envío con el mismo tratamiento de metadatos, en lugar de descubrir unos cuantos archivos sueltos sin procesar más adelante.
+«Quitar IPTC» viene activado por defecto. Si quieres que se queden los avisos de copyright y los pies de foto guardados en IPTC, desactívalo tú. Algunos programas de edición copian las coordenadas GPS también a XMP, así que para una limpieza fiable de la ubicación usa la eliminación completa en lugar de solo-GPS. Si tu línea de copyright está en XMP, puede desaparecer con todo lo demás, así que abre un archivo de resultado y confirma que lo que debía quedar sigue ahí.
 
-## Eliminar metadatos aquí no añade riesgo de rechazo técnico
+## Lotes
 
-Cuando una agencia rechaza por motivos técnicos, revisa enfoque, ruido y artefactos de compresión, y una herramienta que recomprime el JPEG mientras elimina metadatos puede introducir justo esos artefactos en un archivo que antes estaba limpio. Esta herramienta solo recorta la región de metadatos byte a byte y nunca toca los datos de píxeles, así que pasar todos los archivos por ella antes del envío no añade ningún riesgo extra a la revisión técnica.
+Una serie de viaje de 60 fotos no hay que hacerla imagen por imagen. La herramienta procesa hasta 20 imágenes a la vez y devuelve un único ZIP, así que 60 archivos son tres lotes. Procesar todo con los mismos ajustes antes de subir deja todos los archivos en el mismo estado y reduce el riesgo de saltarte unos pocos y tener que rehacerlos luego.
 
-## Las exportaciones en HEIC necesitan convertirse primero
+## Qué se elimina depende del formato
 
-ProRAW y HEIC, los formatos de captura predeterminados en muchos teléfonos, todavía no son compatibles, así que los archivos en cualquiera de los dos formatos aparecen como no reconocidos. Cambiar el formato de captura de la cámara a JPEG, o volver a exportar con la opción "Más compatible" antes del lote, evita descubrir este problema a mitad de la preparación del envío, cuando ya llevas una docena de archivos procesados.
+En JPEG se eliminan los segmentos que contienen EXIF y XMP, el segmento IPTC y los comentarios de texto. La cabecera JFIF y el perfil de color ICC se dejan, así que los colores no cambian tras el procesado. En PNG se van los fragmentos de texto, los de EXIF y los datos de hora de modificación; en WebP, los fragmentos EXIF y XMP. Como las imágenes de banco no deben cambiar de color, conviene saber que el perfil se conserva.
 
-## Lista de verificación práctica
+Tras el procesado, cada foto muestra qué se eliminó, ordenado en información de cámara y objetivo, ajustes de disparo, ubicación GPS, fecha y hora de captura y otros datos EXIF/XMP, además de cuánto se redujo el archivo.
 
-- Usa "Eliminar solo ubicación GPS" para envíos a bancos de imágenes, no la eliminación total, para que sobrevivan el copyright y la leyenda IPTC.
-- Trata la eliminación de metadatos como tu propia responsabilidad; las guías publicadas para contribuidores no documentan si ocurre automáticamente.
-- Procesa hasta 20 archivos a la vez en lote y descárgalos como un único ZIP antes de una sesión de envío.
-- Pasa la herramienta antes de subir, no después de un rechazo, ya que no recomprime y no afecta a la revisión técnica.
-- Convierte primero a JPEG las capturas en HEIC o ProRAW si la herramienta las muestra como no compatibles.
+## La calidad de imagen no cambia
+
+Una herramienta que vuelve a comprimir los JPEG al quitar los metadatos puede añadir artefactos de compresión nuevos a un archivo limpio. Esta no recodifica. Corta los segmentos de metadatos a nivel de bytes y copia los datos de píxeles sin cambios, así que la imagen se ve igual antes y después. La pantalla de resultados muestra el cambio de tamaño y los elementos eliminados.
+
+## Limpiar una serie de 60 fotos
+
+1. Deja intacta la carpeta original y crea una carpeta aparte para las copias de envío. Los originales conservan su GPS y sus datos de disparo por si los necesitas.
+2. Sube en tres grupos de 20. Cada foto muestra si lleva información de cámara y GPS.
+3. Cuenta los archivos con datos de ubicación y elige la opción: quitar solo las coordenadas y conservar los datos de disparo, o quitar a fondo la ubicación.
+4. Descarga el ZIP y descomprímelo en la carpeta de envío.
+5. Vuelve a subir unos cuantos archivos al azar a la herramienta de análisis y confirma que los campos de GPS están vacíos.
+
+Saltarte el último paso puede ocultar un descuido de ajustes que dejó coordenadas en algunos archivos. Reabrir unos pocos lleva un minuto y quita la duda.
+
+## Mira las normas de la propia agencia
+
+Las guías para colaboradores difieren y cambian. Que la agencia lea títulos y palabras clave de los metadatos del archivo, o que lea datos IPTC, varía. Consulta las indicaciones de la agencia a la que subes antes de decidir qué conservar. Esta guía no trata de lo que una agencia hace con los archivos; trata de decidir en qué estado están tus archivos antes de que salgan de ti.
+
+## Cuándo convertir antes a JPEG
+
+Los formatos admitidos son JPEG, PNG y WebP. HEIC, el formato por defecto de los iPhone, y TIFF no se admiten y salen como no procesables. Cambia la app de cámara a JPEG, o exporta con una opción de compatibilidad antes de lanzar el lote, y te ahorras descubrirlo a mitad de camino. Todo el procesado se hace en el navegador y las fotos nunca se envían a un servidor.
+
+## Antes de subir
+
+1. Mira en la pantalla qué archivos llevan datos de ubicación antes de procesar.
+2. Decide si conservar los datos de copyright y los pies de foto y ajusta «quitar IPTC» en consecuencia.
+3. Procesa en lotes de 20 y descarga el ZIP.
+4. Abre un archivo de resultado y confirma qué debe quedar y qué debe haberse ido.
+5. Sube las copias limpias y deja los originales en paz. La herramienta te da archivos nuevos para descargar, así que los originales nunca se modifican.

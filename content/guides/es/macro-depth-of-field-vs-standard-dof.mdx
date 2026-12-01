@@ -1,7 +1,8 @@
 ---
-title: "Por qué la profundidad de campo en macro no se comporta como la profundidad de campo estándar"
-description: "Las fórmulas de profundidad de campo que funcionan perfectamente en paisajes y retratos dejan de dar números útiles al acercarte a un aumento cercano a 1:1. Así cambian las reglas en macro, y en qué basarte en su lugar."
+title: "Profundidad de campo en macro: por qué la fórmula de siempre deja de servir"
+description: "Dónde falla la fórmula habitual de profundidad de campo a corta distancia y qué la sustituye. La ecuación basada en el aumento, una tabla por apertura, una comprobación con tomas de comida a 0.21× y cómo planificar un apilado de enfoque."
 publishedAt: "2026-09-28"
+updatedAt: "2026-12-01"
 tags: ["macro", "profundidad-de-campo", "apertura"]
 category: "Guías por género fotográfico"
 image: "/guides/images/macro-depth-of-field-vs-standard-dof.webp"
@@ -9,28 +10,55 @@ imageCredit: "Егор Камелев"
 imageCreditUrl: "https://unsplash.com/@ekamelev?utm_source=ExifLens&utm_medium=referral"
 ---
 
-La [teoría estándar de profundidad de campo](/guides/understanding-depth-of-field) que usan la mayoría de calculadoras — incluida la nuestra — asume que la distancia de enfoque es mucho mayor que la distancia focal. Esa suposición se cumple en casi cualquier paisaje, retrato o foto callejera. Se rompe por completo al acercarte a un aumento cercano a 1:1, que es justo donde [la profundidad de campo macro](/guides/macro-photography-basics) ya se reduce a unos pocos milímetros. Los números que da una calculadora estándar cerca de 1:1 no son solo imprecisos — la fórmula en la que se basan ya no describe lo que realmente ocurre.
+En mi entrada de fotografía de comida escribí que a 0.21× de aumento y f/2.8 en un cuerpo APS-C, la zona nítida es de unos 3 mm ([trucos de fotografía de comida, del plano general al primer plano](/blog/food-photography-tips-full-shot-to-close-up-distance-composition), en inglés). ¿De dónde salieron esos 3 mm? La [fórmula de profundidad de campo](/guides/understanding-depth-of-field) que se usa en paisaje y retrato lleva dentro la distancia de disparo, y la distancia no apareció en ningún momento al hacer esta cuenta. A corta distancia, la profundidad de campo se calcula a partir del aumento, no de la distancia.
 
-## La profundidad de campo estándar depende de la distancia; la macro, del aumento
+Esta guía sigue ese cálculo: dónde empieza a fallar la fórmula estándar, qué la sustituye y cómo el resultado entra en las decisiones de la [fotografía macro](/guides/macro-photography-basics).
 
-Una fórmula típica de profundidad de campo trata los límites cercano y lejano de enfoque como función de la distancia focal, el diafragma, el círculo de confusión y la distancia al sujeto. En trabajo macro, la distancia al sujeto es de solo unos centímetros y el aumento se acerca o supera 1:1, así que la profundidad de campo se describe mejor directamente en términos de aumento y diafragma que de distancia. Dos objetivos de distancias focales muy distintas, ajustados al mismo aumento y diafragma, terminan con una profundidad de campo casi idéntica — algo que la fórmula estándar basada en distancia no capta bien.
+## La ecuación que cambia la distancia por el aumento
 
-## El reparto cercano/lejano se invierte
+La aproximación habitual supone que el sujeto está lejos comparado con la distancia focal. Donde eso se rompe, con el sujeto cerca y un aumento alto, esto funciona mejor:
 
-En fotografía normal, la profundidad de campo es asimétrica: aproximadamente un tercio se extiende delante del punto de enfoque y dos tercios detrás, que es justo por qué funciona la técnica de la distancia hiperfocal — enfocar un poco antes del infinito mantiene nítidos los sujetos lejanos. Cerca de 1:1, esa asimetría desaparece. Los límites cercano y lejano de la profundidad de campo macro se reparten de forma casi pareja, mitad delante y mitad detrás del punto de enfoque. Aplicar el hábito de "enfocar a un tercio" del paisaje a una toma macro no ayuda de la misma manera que a distancias normales.
+profundidad de campo ≈ 2 × N × c × (1 + m) ÷ m²
 
-## Cuán delgada se vuelve en la práctica
+N es el número f, c el círculo de confusión en mm y m el aumento. Para c, 0.03 mm es habitual en fotograma completo y unos 0.019 mm en APS-C. No aparecen ni la distancia focal ni la distancia. Dos objetivos de distinta distancia focal con el mismo aumento y apertura dan casi la misma profundidad. Un macro de 100 mm y uno de 60 mm que fotografían un sujeto del mismo tamaño con el mismo aumento se comportan igual, y por eso, al comparar objetivos macro, importan más el aumento máximo y la distancia de trabajo que la distancia focal.
 
-A 1:1, incluso a f/11 la profundidad de campo total en muchos objetivos es bastante inferior a un milímetro — a veces cerca de medio milímetro. Por eso el ojo de un insecto puede salir nítido mientras sus antenas, a solo unos milímetros de distancia, ya se ven desenfocadas, sin importar cuán cuidadosamente se elija el diafragma. Cerrar más el diafragma sí extiende esto un poco, pero como se explica en [difracción en macro](/guides/macro-photography-diffraction-explained), cerrar el diafragma a alto aumento entra en territorio de difracción mucho antes, así que hay un techo claro para cuánto puede ayudar el diafragma por sí solo.
+Un punto más: mete la misma situación en la aproximación basada en la distancia y sale (1 + m) veces mayor, el doble a 1:1 y 1.5× a 0.5×. Por eso una calculadora de profundidad de campo estándar es demasiado optimista para macro. La ecuación supone un objetivo simétrico, así que los reales varían un poco.
 
-## Qué usar en vez de una calculadora estándar de profundidad de campo cerca de 1:1
+## ¿Cuánto de fina es?
 
-Ya que los números estándar basados en la distancia hiperfocal dejan de ser fiables cerca de 1:1, el enfoque más útil para planear una toma macro es pensar directamente en términos de aumento y diafragma: a un aumento dado, la profundidad de campo total escala aproximadamente de forma lineal con el número f, así que duplicar el número de diafragma (por ejemplo de f/8 a f/16) aproximadamente duplica la profundidad de campo — a la vez que empuja la apertura efectiva más adentro de la difracción. En vez de confiar en una calculadora basada en distancia, quienes hacen macro suelen decidir cuántos planos de enfoque necesita el sujeto y, o bien aceptan un único plano delgado, o planean una secuencia de [apilamiento de enfoque](/guides/focus-stacking-for-macro-photography) con el número de fotogramas que esa profundidad realmente requiere.
+Fotograma completo (c = 0.03 mm), profundidad total en mm, delante y detrás juntas:
 
-## Lista de comprobación
+| Aumento | f/2.8 | f/5.6 | f/8 | f/11 | f/16 |
+|---|---|---|---|---|---|
+| 1:1 | 0.34 | 0.67 | 0.96 | 1.32 | 1.92 |
+| 1:2 | 1.01 | 2.02 | 2.88 | 3.96 | 5.76 |
 
-- Las fórmulas estándar de profundidad de campo asumen que la distancia al sujeto es mucho mayor que la distancia focal — esa suposición falla cerca de 1:1.
-- La profundidad de campo macro depende sobre todo del aumento y el diafragma, no de la distancia al sujeto o la distancia focal como en la profundidad de campo normal.
-- El reparto de profundidad de campo se vuelve casi simétrico cerca de 1:1, a diferencia del reparto de un tercio delante y dos tercios detrás en el que puedes confiar a distancias normales.
-- Espera que la profundidad de campo total a 1:1 sea una fracción de milímetro incluso con diafragmas moderadamente cerrados.
-- Cuando un solo fotograma no cubra la profundidad que necesita el sujeto, planea una secuencia de apilamiento de enfoque en vez de confiar en los números de una calculadora estándar cerca de 1:1.
+Incluso a f/11, 1:1 da solo algo más de 1.3 mm. Por eso, al enfocar el ojo de un insecto, las antenas a unos milímetros ya salen blandas. En APS-C c es menor, así que los valores se reducen; 1:1 a f/11 son unos 0.84 mm.
+
+Los números de la comida se comprueban igual. APS-C (c = 0.019 mm), 0.21×, f/2.8 da 2 × 2.8 × 0.019 × 1.21 ÷ 0.0441, unos 2.9 mm, que coincide con los «unos 3 mm» de la entrada. Cerrando a f/8 con el mismo aumento son unos 8.3 mm, suficiente para mantener una sola gamba en un fotograma.
+
+## El reparto delante y detrás también cambia
+
+En paisaje, la nitidez se extiende más o menos un tercio por delante del punto de enfoque y dos tercios por detrás. Esa asimetría es lo que hace funcionar el enfoque a la hiperfocal. Al subir el aumento la asimetría se reduce, y cerca de 1:1 el reparto es casi mitad y mitad. Así que el hábito de paisaje de enfocar a un tercio de la distancia no ayuda en macro. Pon el enfoque en el borde nítido más cercano que quieras que note el espectador.
+
+## Por qué cerrar el diafragma no da tanto como esperas
+
+Si la profundidad es fina, ¿cierro el diafragma? La ecuación lleva N, así que pasar de f/8 a f/16 duplica la profundidad. Pero con aumento alto el número f del objetivo subestima lo que ve el sensor: la apertura efectiva es N × (1 + m). A 1:1, f/11 se comporta como f/22.
+
+Añade la difracción. El diámetro del borrón (el disco de Airy) es más o menos 2.44 × longitud de onda × apertura efectiva, y con luz verde de 0.55 µm, f/22 efectivo da unos 29.5 µm. Es casi el círculo de confusión de 30 µm de fotograma completo y, en un sensor de píxeles de 6 µm, unos 5 píxeles de ancho. Cierra a f/16 para tener más profundidad y f/32 efectivo da unos 43 µm de borrón: la profundidad crece, pero el propio plano enfocado se ablanda. El mecanismo está en [por qué la difracción llega pronto en macro](/guides/macro-photography-diffraction-explained).
+
+## Entonces, ¿en qué basas la decisión?
+
+Usa el aumento y la apertura, no la distancia, y decide si un solo fotograma puede hacer el trabajo.
+
+1. Mide la profundidad que el sujeto necesita nítida, por ejemplo 5 mm desde la cabeza de un insecto hasta la punta de una antena.
+2. Calcula la profundidad para tu aumento y apertura. Fotograma completo a 1:1 y f/8 son unos 0.96 mm.
+3. 5 ÷ 0.96 son unos 5.2, así que un fotograma no basta. Usa [apilado de enfoque](/guides/focus-stacking-for-macro-photography). Con un solapamiento de un 30 % entre planos, avanzarías 0.67 mm cada vez, lo que supone unos 8 fotogramas.
+
+El 30 % de solapamiento es una suposición mía; el solapamiento real necesario depende de la forma del sujeto y de tu programa de fusión. Lo importante es poder estimar los fotogramas necesarios antes de disparar. Si basta uno, abre el diafragma para tener más margen en difracción y exposición; si no, añade fotogramas.
+
+## Fórmulas y suposiciones
+
+- Profundidad = 2Nc(1 + m) ÷ m². Apertura efectiva = N(1 + m). Diámetro del disco de Airy ≈ 2.44 × λ × apertura efectiva, con λ = 0.55 µm.
+- El círculo de confusión es 0.03 mm en fotograma completo y unos 0.019 mm en APS-C. Dependen del tamaño de visionado y del estándar, así que tómalos como valores de comparación y no como absolutos.
+- Todo esto supone un objetivo de diseño simétrico, así que es una aproximación y los objetivos macro reales pueden diferir algo.

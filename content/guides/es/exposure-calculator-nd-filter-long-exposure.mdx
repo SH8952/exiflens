@@ -1,7 +1,8 @@
 ---
-title: "Cómo calcular al revés la velocidad de obturación con la calculadora de filtro ND para exposición larga"
-description: "La mayoría de los cálculos de filtro ND van en una sola dirección: introduces la velocidad base y obtienes el tiempo de exposición larga. Hacerlo al revés — partir del tiempo de exposición deseado para obtener la velocidad base necesaria — es lo que realmente te evita disparos desperdiciados en el campo."
+title: "Calcular al revés la exposición con un filtro ND: de los segundos que quieres a los pasos"
+description: "Parte del tiempo de exposición que quieres y averigua la densidad del ND que necesitas. Una sola fórmula, tres casos resueltos, por qué un filtro de 15 pasos a veces es demasiado fuerte y el orden de trabajo para ahorrar fotos de prueba."
 publishedAt: "2026-09-26"
+updatedAt: "2026-12-01"
 tags: ["filtro-nd", "larga-exposicion", "calculadora-de-exposicion"]
 category: "Filtros ND y exposición larga"
 image: "/guides/images/exposure-calculator-nd-filter-long-exposure.webp"
@@ -9,28 +10,64 @@ imageCredit: "Stephen"
 imageCreditUrl: "https://unsplash.com/@srkraakmo?utm_source=ExifLens&utm_medium=referral"
 ---
 
-La forma habitual de usar una calculadora de filtro ND es sencilla: introduces tu velocidad de obturación sin filtro y el número de pasos del filtro, y te dice el tiempo de exposición resultante. La pregunta más útil en el campo suele ser la contraria — ya sabes el tiempo de exposición que quieres para el efecto que buscas, y necesitas saber cómo deben quedar los ajustes de tu cámara antes incluso de colocar el filtro.
+Antes de enroscar el filtro, ya has decidido algo: cuántos segundos quieres que corra el agua, cuánto quieres arrastrar las nubes. Si te enteras de que es demasiado o poco después del primer fotograma, has gastado una toma. Esta guía hace la cuenta en sentido contrario. Partes del tiempo que quieres y averiguas la densidad que necesitas y cuánto tiene que marcar tu velocidad sin filtro.
 
-## Por qué el cálculo directo no basta por sí solo
+## Una sola fórmula
 
-Un filtro de 6, 10 o 15 pasos solo multiplica la velocidad de obturación que le des — no puede acortar una exposición que ya es demasiado larga, y apilar un segundo filtro para oscurecer más suele costarte calidad de imagen por viñeteado y dominante de color. Si calculas hacia adelante después de colocar el filtro en el objetivo, y la exposición resultante sale de cuatro minutos en vez de los 30 segundos que querías, has perdido la toma, no solo el cálculo. Invertir el cálculo primero te dice si tu filtro y la luz disponible pueden realmente alcanzar el tiempo de exposición que planeas.
+Los pasos que necesitas son log₂(tiempo objetivo ÷ velocidad sin filtro). Si los logaritmos no te son familiares, recuérdalo así: cada duplicación del tiempo es 1 paso, de modo que 10 pasos es 2 multiplicado por sí mismo diez veces, o 1024×.
 
-## Ejemplo inverso: ajustar un look concreto de cascada
+Para comprobarlo con una herramienta sirve la [calculadora de pasos de exposición](/tools/exposure-stops-calculator): pon como base la velocidad sin filtro, cambia el obturador al tiempo objetivo y verás la diferencia en pasos. Ese número es la densidad de ND que necesitas.
 
-Supón que quieres unos 2 segundos de exposición para difuminar el agua en movimiento en un trazo suave sin convertirla en una sábana blanca plana, y el único filtro ND en tu bolsa es un 6 pasos (ND64). Calculando hacia atrás, la velocidad de obturación base (sin filtro) que necesitas antes de colocar el filtro es 1/32s. Si tu lectura de luz ambiente en ese lugar está más cerca de 1/500s, vas 4 pasos demasiado rápido — la solución es cerrar la apertura, bajar al ISO base, o esperar a que haya un poco menos de luz, no colocar el filtro y esperar que funcione. Conocer la velocidad base objetivo de antemano te dice exactamente cuántos pasos te faltan antes de desperdiciar un fotograma averiguándolo.
+| Velocidad sin filtro | Tiempo objetivo | Multiplicador | Pasos necesarios | Filtro correspondiente |
+|---|---|---|---|---|
+| 1/60 s | 1 s | 60× | unos 5.9 | 6 pasos (ND64) |
+| 1/250 s | 4 s | 1000× | unos 10.0 | 10 pasos (ND1000) |
+| 1/1000 s | 30 s | 30 000× | unos 14.9 | 15 pasos |
 
-## Ejemplo inverso: detectar un desajuste entre filtro y luz
+Las etiquetas de los filtros varían según la marca: algunas usan pasos, otras multiplicadores como ND1000 y otras densidad óptica como 3.0. Es el mismo filtro. 10³ es 1000, así que la densidad 3.0 son unos 9.97 pasos, que se suelen llamar 10.
 
-Para una exposición de 30 segundos con trazos de nubes usando un filtro de 15 pasos (ND32000), la velocidad de obturación base que necesitarías es de unos 1/1092s — más rápida de lo que la mayoría de lecturas base en luz diurna te van a dar. Introduce en cambio una base más realista de 1/125s en ese mismo filtro de 15 pasos y la exposición resultante sale a unos 262 segundos, bastante más de 4 minutos, no los 30 segundos previstos. Invertir el cálculo primero muestra que ese filtro es simplemente demasiado fuerte para esa luz y ese tiempo objetivo — cambiar a un filtro de 10 pasos (ND1000) en cambio lleva la velocidad base necesaria a unos 1/34s, algo que una apertura ligeramente más cerrada o un momento del día un poco más oscuro puede alcanzar de forma realista.
+## Quieres 2 segundos pero solo tienes un filtro de 6 pasos
 
-## Usar la calculadora para planificar antes de colocar el filtro
+Supón que solo tienes un ND64 y el objetivo son 2 segundos. 2 ÷ 64 es 1/32 s. Por tanto, la escena sin filtro tiene que marcar 1/32 s para que un ND64 dé 2 segundos.
 
-La Calculadora de filtro ND de ExifLens, en la página de inicio, calcula en ambas direcciones: introduce una velocidad de obturación base y la fuerza del filtro para ver el tiempo de exposición resultante, o trabaja los números al revés desde un tiempo de exposición objetivo para ver qué combinación de velocidad base y filtro te lleva hasta ahí. Este paso de planificación importa especialmente porque, una vez que un filtro de 10 pasos o más fuerte está colocado, normalmente no puedes componer ni medir la luz a través de un visor óptico o una pantalla sin espejo — el flujo de trabajo estándar es componer y medir primero, decidir después el filtro y los ajustes, y solo entonces colocarlo y disparar.
+Digamos que mides y sale 1/500 s. De 1/500 a 1/32 hay unos 4 pasos (500 ÷ 32 es 15.6×). Tus opciones:
 
-## Lista de verificación de campo
+1. Cambiar a un filtro de 10 pasos. 1/500 s × 1024 son unos 2.05 s.
+2. Esperar a que el sol se vaya tras una nube o a que baje la luz.
+3. Apilar un ND64 con un ND16 de 4 pasos: 64 × 16 = 1024×. Apilar trae oscurecimiento de esquinas y dominantes, así que lee antes [apilar filtros](/guides/filter-stacking-guide).
 
-- Decide primero tu tiempo de exposición objetivo, y luego calcula hacia atrás la velocidad de obturación base que necesitas — no coloques el filtro y esperes que funcione.
-- Si la velocidad de obturación base necesaria es más rápida de lo que permite tu luz ambiente, cierra la apertura o baja el ISO antes de buscar un filtro más fuerte.
-- Un filtro demasiado fuerte para la luz disponible produce exposiciones varias veces más largas de lo previsto — comprueba el cálculo antes de comprometer varios minutos a un solo fotograma.
-- Llevar dos fuerzas de filtro (por ejemplo un 6 pasos y un 10 pasos) cubre un rango mucho más amplio de tiempos de exposición objetivo que un solo filtro fuerte.
-- Compón, enfoca y mide la luz antes de colocar un filtro de 10 pasos o más fuerte — generalmente no podrás hacer nada de eso a través del visor una vez puesto.
+Cerrar el diafragma cuatro pasos (de f/8 a f/32) también funciona sobre el papel, pero tan abajo la difracción cuesta más nitidez de la que compensa.
+
+## Un filtro de 15 pasos no siempre es la respuesta
+
+Supón que quieres 30 segundos de movimiento de nubes. Un filtro de 15 pasos es 32 768×. Si la escena marca 1/125 s sin filtro, 32 768 ÷ 125 son unos 262 s, es decir, 4 minutos y 22 segundos. Querías 30 segundos y te salen más de cuatro minutos. Para obtener 30 s con un filtro de 15 pasos, la velocidad sin filtro tendría que ser 30 ÷ 32 768, unos 1/1092 s, algo difícil de lograr incluso a mediodía.
+
+Calcula mejor los pasos para el mismo 1/125 s. 30 × 125 es 3750, y log₂(3750) es unos 11.9. Un filtro de 10 pasos más un ND4 de 2 pasos suman 12 pasos, 4096×, y 1/125 s × 4096 da unos 32.8 s. En esta escena, un filtro de 15 pasos simplemente era demasiado fuerte.
+
+## De dónde sale la velocidad sin filtro
+
+La fuente más precisa es el fotómetro de tu cámara antes de poner el filtro. Si no puedes medir, la regla Sunny 16 en un día despejado da unos 1/100 s a f/16, ISO 100. Abriendo dos pasos a f/8 salen más o menos 1/400 s. La [calculadora Sunny 16](/tools/sunny-16-calculator) da valores para distintos climas.
+
+Usándolo para 30 segundos: 30 × 400 son 12 000×, log₂ ≈ 13.6. Un filtro de 10 pasos más un ND8 de 3 pasos da 13 pasos, unos 20 s; con 4 pasos más son 14 pasos y unos 41 s. Cuál encaja depende de la luz del día. Sunny 16 es una estimación y la luz real puede diferir en un paso, así que conserva el primer fotograma de prueba.
+
+## Orden de trabajo sobre el terreno
+
+1. Encuadra y enfoca sin el filtro. Un ND fuerte deja la pantalla casi negra y el autoenfoque no funciona, así que bloquea el enfoque en manual.
+2. En ese mismo estado, fija apertura e ISO, mide y apunta la velocidad sin filtro. f/8 a f/11 e ISO base son valores razonables.
+3. Calcula los pasos para tu tiempo objetivo y casa con los filtros que tengas.
+4. Monta el filtro, pasa a manual y pon el tiempo calculado. La mayoría de las cámaras se detienen en 30 s, así que para más usa bulb y mide el tiempo con un temporizador o disparador.
+5. Haz un fotograma, mira el brillo y ajusta en pasos de 1 duplicando o reduciendo a la mitad el tiempo.
+
+Si tu cámara tiene visor óptico, tapa el ocular durante las larga exposición para que no entre luz.
+
+## Cuando la cuenta está bien pero la foto no
+
+Los filtros más fuertes suelen traer dominantes más fuertes. Si el fotograma sale azul o rojo a pesar del tiempo correcto, el problema es el filtro, no la exposición. [Cómo elegir el filtro ND](/guides/choosing-the-right-nd-filter) trata eso. Las larga exposición también salen movidas si el trípode se mueve algo, así que mira [evitar la trepidación](/guides/avoiding-camera-shake-long-exposure).
+
+## Haz esta cuenta también antes de comprar
+
+Apunta tres o cuatro de tus escenas habituales con la velocidad sin filtro y el tiempo que te gustaría. Si las respuestas se agrupan en torno a 6, 10 y 15 pasos, como en la tabla, dos filtros cubren la mayor parte de tu rango, y las combinaciones resuelven el resto. Para las formas de filtro (redondo o cuadrado, sólido o graduado), lee [tipos de filtros ND](/guides/nd-filter-types-explained).
+
+## Fuente
+
+- [Cambridge in Colour: Using Neutral Density Filters](https://www.cambridgeincolour.com/tutorials/neutral-density-filters.htm). Pasos, multiplicadores y marcas de densidad.
