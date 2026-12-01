@@ -1,7 +1,8 @@
 ---
 title: "White Balance Explained: From Kelvin Values to Custom Presets"
-description: "Why the same scene comes out orange or blue depending on your camera settings, and how to work with Kelvin color temperature and white balance presets in real shooting situations."
+description: "Why the same scene comes out orange or blue, how to read Kelvin and mired values, why sliders don't move evenly, and how to set white balance under mixed light, from presets to a custom grey-card reading."
 publishedAt: "2026-09-02"
+updatedAt: "2026-12-01"
 tags: ["white-balance", "color-temperature", "camera-basics"]
 category: "Camera Basics & Exposure"
 image: "/guides/images/white-balance-explained.webp"
@@ -9,32 +10,60 @@ imageCredit: "Alex Devera"
 imageCreditUrl: "https://unsplash.com/@alex_devera?utm_source=ExifLens&utm_medium=referral"
 ---
 
-If you've ever shot under the same indoor lighting and gotten one frame that looks orange and another that looks blue, the culprit isn't your lens or sensor — it's white balance misreading the color temperature of your light source. White balance works by assuming "white should look like this" for a given scene and shifting every color to match that assumption; when the assumption doesn't match the actual light, the whole image ends up with a color cast.
+If one frame in the same room looks orange and the next looks blue, the lens and sensor are rarely to blame. Usually white balance misread the light. The camera assumes what white should look like in this scene and shifts every color to match. When the guess fits the real light, a white wall comes out white. When it doesn't, the whole picture gets a tint. Below I cover how to read Kelvin numbers, why the slider doesn't move the way you'd expect, and the order I follow under mixed light.
 
-## What Kelvin (K) actually measures
+## Kelvin is a number for the color of the light
 
-Color temperature is measured in Kelvin, where lower numbers mean warmer, redder light (candlelight, incandescent bulbs) and higher numbers mean cooler, bluer light (open shade, overcast sky). A candle flame sits around 1900K, a household incandescent bulb around 2700K, direct midday sun near 5500K, and open shade on a clear day can climb to 7000-8000K. Your camera corrects in the opposite direction of the light's actual temperature — a warm, low-Kelvin light source gets blue added to neutralize it, while a cool, high-Kelvin source gets orange added. The part that trips people up is that manually raising the Kelvin setting on your camera makes the image warmer (more orange), not cooler, because you're telling the camera "the light here is this blue," and it compensates by adding warmth.
+Lower numbers are redder and more yellow; higher numbers are bluer. Approximate values:
 
-## Presets and where they fall apart
+| Light source | Color temperature (K) |
+|---|---|
+| Candle flame | about 1,900 |
+| Incandescent bulb | about 2,700 |
+| Tungsten preset | about 3,200 |
+| Fluorescent preset | about 4,000 |
+| Midday sun | about 5,500 |
+| Overcast sky | about 6,500 |
+| Open shade on a clear day | about 7,500 |
 
-Daylight (roughly 5500K), Cloudy (roughly 6500K), Shade (roughly 7500K), Tungsten (roughly 3200K), and Fluorescent (roughly 4000K) presets each assume an average value for that lighting type, so they drift when your actual source doesn't match. Mixed lighting is where this becomes a real problem — shoot a portrait near a window with an incandescent lamp also lighting the room, and you're mixing roughly 5500K daylight with roughly 3200K tungsten in a single frame. No single preset fixes both sides evenly, so one side of the face reads warm while the other reads cool. In that situation, a custom white balance reading is far more reliable than guessing between presets.
+One point trips people up. If you lower the Kelvin value in the camera menu, the picture gets bluer. The number tells the camera how warm the light is, so it adds the opposite, blue, to cancel it. Raise the value and the picture turns more yellow. To make a photo warmer, raise the number.
+
+## Equal numbers aren't equal changes
+
+Move a Kelvin slider and the low end changes color dramatically with small steps, while the high end barely changes with large ones. Our eyes respond to color shifts more like the reciprocal of Kelvin, the mired (1,000,000 ÷ K).
+
+| Range | Kelvin difference | Mired difference |
+|---|---|---|
+| 2,000K → 3,000K | 1,000 | about 167 |
+| 3,200K → 5,500K | 2,300 | about 131 |
+| 5,500K → 6,500K | 1,000 | about 28 |
+| 6,500K → 7,500K | 1,000 | about 21 |
+
+The same 1,000 K difference from 2,000 to 3,000 is nearly eight times the change from 6,500 to 7,500. That's why 50–100 K is noticeable with candles or incandescent bulbs, while in daylight and shade you need to move 200–300 K at a time before you see it. It helps when you aren't sure how far to push a slider in editing.
+
+## Presets are averages, and mixed light means giving up one side
+
+Presets for sunny, cloudy, shade, tungsten and fluorescent assume the average of that environment, so when the real light differs, color drifts. The hardest case is two or more light sources. Photograph a person by a window under indoor incandescent lamps and you have daylight outside (about 5,500 K) and room light (about 3,200 K) in one frame. Whatever preset you choose, one side of the face comes out warm and the other cool. There are two ways out: balance for one source and accept color cast from the other, or turn off or block one light so only one remains.
 
 ## Setting a custom white balance
 
-Most cameras let you photograph a white or 18% gray card and use that frame as the reference for white balance calculation. Fill the frame with the card or a sheet of white paper under the same light you'll actually be shooting in, then use your camera's "set white balance from this image" function. This is especially worth doing for studio lighting, events with mixed colored lighting, and unusual sources presets can't handle well — sodium vapor or mercury vapor street lighting being a common example that trips up every preset.
+1. Put a grey card in the same light as your subject. A sheet of white paper can substitute, but copy paper often leans blue from optical brighteners, which limits how accurate a reference it is.
+2. Take a frame with the card filling the picture. It doesn't need to be in focus.
+3. In the camera menu, set that frame as the white balance reference.
+4. Keep the setting while the light stays the same, and reshoot to update it when the light changes.
 
-## RAW keeps white balance reversible
+For studio lights, mixed event lighting, or street lights such as sodium and mercury lamps that presets don't fit, this is far more accurate than judging by eye.
 
-Shoot RAW and white balance is stored as metadata rather than baked into the pixel data, so even an imperfect in-camera white balance can be corrected precisely later using the Kelvin slider in your RAW processor. Shoot JPEG and white balance gets applied directly to the pixel values at capture time, which makes a badly off color cast much harder to fully recover afterward. If you know you're heading into tricky mixed or colored lighting, shooting RAW takes real pressure off getting the in-camera setting perfect.
+## RAW can be corrected afterward, JPEG is harder
 
-## A common mistake worth avoiding
+In a RAW file, white balance isn't baked into the sensor data; it's stored as a setting. If it was wrong at the shoot, you can fix it later with the Kelvin slider. In a JPEG, white balance is applied to the pixel values, so a badly shifted color is hard to recover completely. In tricky light, RAW takes the pressure off. The two formats are compared in [RAW vs JPEG](/guides/raw-vs-jpeg-which-should-you-shoot).
 
-Leaving Auto White Balance (AWB) on across a series of shots in the same session often produces slightly different color casts frame to frame, which adds extra work when you're trying to match colors across a set in post. AWB is also prone to "correcting away" warm color that's actually the point of the shot — sunrise and sunset scenes especially — treating that warmth as an unwanted cast rather than the subject. For scenes where color itself is the subject, locking to the Daylight preset usually preserves more of what you actually saw.
+## Don't leave color-led scenes to auto
 
-## One last checklist
+For sunsets and sunrises the warm color is the subject. Auto white balance (AWB) tends to read it as a cast to neutralize and wipe it out. For these scenes, I suggest locking the daylight preset or a value around 5,500 K. Night scenes are similar: with the orange of street lamps and signs mixed with blue light, AWB tends to pick a different value for each frame. One approach is to start between 3,500 and 4,500 K and adjust while looking at the screen, though that's a starting point, not an answer.
 
-- In mixed lighting (window light plus indoor lamps), reach for custom white balance before cycling through presets.
-- For sunrise, sunset, and other color-driven scenes, lock the Daylight preset instead of relying on AWB.
-- Shoot RAW under tricky or unusual light sources so you can correct precisely afterward.
-- Lock white balance for any set of images you plan to edit together, to save time matching colors later.
-- Checking the white balance setting recorded in a shot's EXIF is often the fastest way to figure out why one frame's color doesn't match the rest of the set.
+For how color temperature shifts mood in editing, see my post on [one photo retouched two ways](/blog/same-photo-different-mood-retouching). Going bluer reads cool and quiet, going yellower reads warm and cozy. In the [snowy night post](/blog/snowy-night-emotional-photography-warm-lamp-cold-snow), one of the eight photos was edited toward blue and the other seven toward warm, and that post explains how the difference came from the editing direction, not the shooting settings.
+
+## Set one number for a series you'll edit together
+
+Shooting continuously on AWB makes color wobble as the scene changes slightly, and matching it later takes time. When you take several frames from the same spot under the same light, fix the Kelvin value once. To check what a photo was shot with, EXIF shows auto or manual, and how to read it is in [reading EXIF data](/guides/understanding-exif-iso-shutter-aperture). Sometimes the color problem isn't white balance but color space, so see [sRGB vs Adobe RGB](/guides/color-space-srgb-vs-adobe-rgb) as well.

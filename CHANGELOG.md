@@ -1,4 +1,11 @@
-## 2026-12-01 — 영어 가이드 재작성 4차: 10편을 영어 독자 기준으로 새로 작성(번역 아님) (푸시 대기)
+## 2026-12-01 — 영어 가이드 재작성 5차(마지막): 4편을 영어 독자 기준으로 새로 작성(번역 아님) — 영어 39편 완료 (푸시 대기)
+- 대상(공백 제외 분량): studio-lighting-basics(4,436), timelapse-calculator-interval-shooting(4,513), timelapse-calculator-storage-planning(4,058), white-balance-explained(4,396). 모두 updatedAt 2026-12-01. 4차 상태도 "푸시 완료"로 갱신.
+- 방침: 1~4차와 같음. 한국어 재작성본의 검증된 수치를 사실 기준으로 삼고 파이썬으로 재계산(소프트박스 각도, 역제곱 스탑 차, 광량비, 셔터 각도, 용량·카드 매수, 미레드 차이).
+- 사례: 영어 블로그에 이미 실린 내용만 인용(같은 사진 두 가지 보정 글, 눈 오는 밤 글). 새 경험담 없음.
+- 검증: MDX 컴파일 4/4, 링크 전부 존재, 금칙어 0, 박스 키워드 없음, tsc 오류 0.
+- 백업: _backups/en-voice-batchH_20261201_131019. 롤백: `git revert` 또는 백업 복원.
+
+## 2026-12-01 — 영어 가이드 재작성 4차: 10편을 영어 독자 기준으로 새로 작성(번역 아님) (푸시 완료)
 - 대상(공백 제외 분량): back-button-focus-explained(4,226), dof-calculator-landscape-sharpness(3,886), dof-calculator-portrait-background-blur(4,319), exif-remover-stock-photo-submission(4,210), how-to-add-exif-frame-to-photos(4,281), print-resolution-calculator-poster(3,852), print-resolution-calculator-album(3,682), storage-calculator-raw-vs-jpeg(4,005), storage-calculator-trip-planning(4,048), street-photography-exposure-settings(4,674). 모두 updatedAt 2026-12-01.
 - 방침: 1~3차와 같음(1인칭 사진가 어조, 영어 용어, 미터법+피트·인치 병기, 글마다 구조 변화). 한국어 재작성본의 검증된 수치와 구조를 사실 기준으로 삼음.
 - 사례: 영어 블로그에 이미 실린 내용만 인용(음식 사진 심도 약 3mm, 야간 조명 축제 R7 15mm f/11, 도시 거리 f/2.8 ISO100 1/320~1/4000초, 한낮 골목 약 3스탑, 블로그 프레임 설정). 새 경험담 없음.

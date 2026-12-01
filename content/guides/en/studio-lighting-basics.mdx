@@ -1,7 +1,8 @@
 ---
 title: "Studio Lighting Basics: Shaping Depth with Three-Point Lighting and Lighting Ratios"
-description: "One light left half the face buried in shadow, and adding more lights just flattened everything out? Here's how key, fill, and back lights split the work, how the inverse-square law predicts exposure shifts, and how to calculate a lighting ratio that actually adds dimension."
+description: "Building a studio setup one light at a time, with the numbers at each step: how softbox distance sets shadow edges, what the inverse-square law does to exposure, how to read key-to-fill ratios, and how to separate subject from background."
 publishedAt: "2026-09-23"
+updatedAt: "2026-12-01"
 tags: ["studio-lighting", "three-point-lighting", "softbox"]
 category: "Lighting & Flash"
 image: "/guides/images/studio-lighting-basics.webp"
@@ -9,37 +10,63 @@ imageCredit: "Alexander Dummer"
 imageCreditUrl: "https://unsplash.com/@4dgraphic?utm_source=ExifLens&utm_medium=referral"
 ---
 
-Anyone setting up studio lights for the first time has hit one of two walls: fire a single light and one side of the face disappears into shadow, or turn on every light in the kit and the whole shot goes flat with no sense of depth at all. Studio lighting gives you full control over the position, distance, and number of light sources — a huge advantage over natural light — but that same control means a shoot can end up looking worse than daylight if you don't understand the fundamentals behind it.
+Turn on one light and half the face disappears into shadow. Turn on every light and the picture goes flat. Unlike daylight, a studio lets you choose position, distance and power, so once you know the basics you can repeat a result on demand. I'll build the setup from one light upward and attach a number you can calculate at each stage.
 
-## Splitting the work: key, fill, and back light
+## Start with the key light alone
 
-The standard three-light setup is a key light (the main source), a fill light (softens shadows), and a back light (separates the subject from the background, sometimes called a hair light). Position the key light 30-45 degrees off-axis from the camera and slightly above eye level to establish the dominant shadow direction. The fill light sits on the opposite side of the camera, dialed down below the key light's output — match it to the key light exactly and the opposing shadow vanishes entirely, leaving a flat face with no sense of form. The back light sits behind and above the subject, grazing the hair or shoulders just enough to pull them away from a dark background.
+The first light you place is the key. A common starting point is 30–45 degrees to one side of the face and a little above eye level. One side of the face is lit, the other falls into shadow, and that is where the sense of depth comes from.
 
-## The inverse-square law: why moving a light a little changes exposure a lot
+How soft the shadow edge looks depends not on the light's physical size but on how large it appears from the subject, meaning the angle it covers. Take a 60 cm (24 in) wide softbox:
 
-Double the distance between a light and your subject and the light falling on them drops to a quarter — that's the inverse-square law in action. Say you've metered f/8 at ISO 100 with a softbox 1m from the subject; push that same light out to 2m and the output drops to a quarter of what it was, roughly a 2-stop loss, meaning you'd need to open up to f/4 or quadruple the light's power output to hold the same exposure. Move it the other way, from 1m down to 50cm, and the light quadruples — another 2 stops, gained. That's why nudging a light just 10-20cm closer or farther can throw your meter reading off more than you'd expect.
+| Distance from subject | Angle the softbox covers | Shadow edge |
+|---|---|---|
+| 2 m (6.6 ft) | about 17° | fairly crisp |
+| 1 m (3.3 ft) | about 33° | medium |
+| 50 cm (20 in) | about 62° | very soft |
 
-## Calculating a lighting ratio to shape facial depth
+The same softbox at half the distance covers a much wider angle, and the shadow edge softens. For softer light, use a bigger source or bring it closer. For contrast, move it back or use a smaller source. A softbox gives you reasonable control over where the light goes, while a shoot-through umbrella spreads wider and leaks more light onto the background, so watch for flare.
 
-The stop difference between your key and fill light output is called the lighting ratio, and it does more to set the mood of a shot than almost anything else. Set both lights to the same output (a 1:1 ratio) and you get the nearly shadowless, flat look common in beauty retouching shots. Push the key light 2 stops brighter than the fill — a 4:1 ratio, say f/11 on the key against f/5.6 on the fill — and the shadows deepen dramatically, carving out much more defined contours on the face. Most portrait work starts somewhere between 2:1 and 4:1 and gets fine-tuned from there depending on face shape and the mood you're after.
+## What changing distance does to exposure
 
-## Softbox vs. umbrella: light quality and shadow edges
+Light intensity falls with the square of distance, the inverse-square law. Double the distance and the light drops to a quarter, two stops darker. Halve it and you gain two stops.
 
-A softbox's internal diffuser and side panels give you some control over where the light actually lands, producing a soft-edged shadow with relatively little spill onto the background — useful when you need light aimed precisely. A shoot-through umbrella spreads light far more broadly; it's soft too, but it throws light everywhere, so watch for spill hitting the backdrop or flaring into the lens. The rule that holds across both: the bigger the light source relative to the subject, and the closer it sits, the softer the shadow edge — halve the distance between a softbox and your subject and the shadow transition visibly softens, even with the same softbox.
+The guide number makes this concrete. A guide number is distance in meters times the f-number at ISO 100. A light with a guide number of 32 is correctly exposed at f/16 from 2 m and at f/8 from 4 m. Moving from 2 m to 4 m means opening the aperture two stops (f/16 to f/8) for the same brightness. You can try values in the [flash guide number calculator](/tools/flash-guide-number-calculator), and the idea is explained in the [guide number guide](/guides/flash-guide-number-calculator-guide).
 
-## Separating subject from background
+One more point for strobes. Within the sync speed, shutter speed does not change how bright the flash exposure is, because the flash burst is over in a tiny instant. The subject's brightness is set by aperture, ISO, flash power and distance, while shutter speed decides how much ambient light such as room lamps gets mixed in. To suppress ambient light, raise the shutter speed up to the sync speed.
 
-Stand a subject too close to a dark backdrop and key light spill often bleeds onto it, blurring the subject's silhouette into the background. Push the subject 1.5-2m or more away from the backdrop and the key light's throw falls off before it reaches it, letting the background sit naturally darker on its own — add a dedicated background light or back light on top of that and the subject's outline separates cleanly.
+The law assumes a point source. A large softbox right next to the subject can behave a little differently from the calculation, so shoot one frame after moving a light and check the exposure again.
 
-## A common mistake: sloppy light placement
+## Add a fill light to set the shadow depth
 
-Aim the key light too high above the face and you'll dig deep shadows under the eyes and nose — the classic "raccoon eyes" look. Drop it below eye level instead and the result reads as unnaturally harsh, almost horror-movie lighting. It's also worth checking for catchlights — the small highlight reflected in the eyes from the light source — since a portrait without them tends to look lifeless; make checking the catchlight's shape and position part of your routine before you commit to a light's placement.
+A fill light doesn't erase the shadow; it keeps detail in it. It goes opposite the key and weaker than the key. If both lights are equal, the shadow nearly vanishes and so does the dimension.
 
-## A checklist to keep handy
+Key-to-fill difference is expressed in stops and converted to a ratio. Sources write ratios differently, which causes confusion, so I list both.
 
-- Set the key light's shadow direction first, then bring in the fill at a lower output to soften — not erase — those shadows.
-- Re-meter after any light move: shifting distance by just 10-20cm can shift exposure noticeably under the inverse-square law.
-- Dial the lighting ratio between 2:1 (natural portraits) and 4:1 (dramatic portraits) depending on the mood you want.
-- For softer shadow edges, move the light closer to the subject or switch to a larger diffuser.
-- Keep 1.5-2m or more between subject and backdrop, and use a dedicated back light to separate them.
-- Check catchlight position and shadow shape on the face before you press the shutter.
+| Key vs fill | Key:fill ratio | Lit side vs shadow side on the face |
+|---|---|---|
+| 0 stops | 1:1 | 2:1 |
+| 1 stop | 2:1 | 3:1 |
+| 2 stops | 4:1 | 5:1 |
+| 3 stops | 8:1 | 9:1 |
+
+The right-hand column compares the side lit by key plus fill with the side lit by fill alone, assuming fill reaches both sides equally. If the key reads f/11 and the fill f/5.6, the difference is two stops, so key:fill is 4:1 and the ratio across the face is 5:1. For ordinary portraits, start between one and two stops and adjust for face shape and mood. Widen the gap for drama, narrow it for a bright, open look.
+
+## The back light and separating the background
+
+A light behind and above the subject that rims the hair and shoulders is a back light, or hair light. Against a dark background it separates the outline of the subject.
+
+The light reaching the background also follows the inverse-square law. Say the key is 1.5 m from the subject and the background is 2 m behind it. With light, subject and background in a line, the background is about 3.5 m from the light. (3.5 ÷ 1.5)² is about 5.4, so the background is about 2.4 stops darker than the subject. With the background 1 m behind, (2.5 ÷ 1.5)² is about 2.8, only about 1.5 stops darker. To darken the background more, pull the subject further from it. To lighten it deliberately, put a separate light on it.
+
+## Light positions that look wrong on a face
+
+A key set too high leaves deep shadows in the eye sockets and under the nose, and light from below eye level reads as unnatural. Without a small highlight in the eyes, the catchlight, a portrait looks lifeless, so when you place a light, check its reflection in the eyes as well. If you're using flash, the [sync speed guide](/guides/flash-sync-speed-explained) covers the shutter limits.
+
+## Order of work before pressing the shutter
+
+1. Place the key light, take one frame, and look at the direction and edge of the shadow.
+2. If you changed the distance, reset the exposure.
+3. Add a fill one to two stops weaker than the key and check that the shadow side keeps detail.
+4. Set the distance between subject and background, and add a back light if needed.
+5. Finally, check the catchlights and the shape of the shadows on the face.
+
+When you need to work out stop differences quickly, the [exposure stops calculator](/tools/exposure-stops-calculator) does it directly.
