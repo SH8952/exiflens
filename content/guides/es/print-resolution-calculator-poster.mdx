@@ -1,7 +1,8 @@
 ---
-title: "Qué revisar antes de imprimir un póster grande con la calculadora de resolución de impresión"
-description: "No adivines si una foto tiene píxeles suficientes para un póster grande, ni qué DPI usar como referencia. Así se usa la calculadora de resolución de impresión para saber el tamaño máximo seguro y si necesitarás escalar la imagen."
+title: "Imprimir un póster grande: qué calcular antes con la calculadora de resolución"
+description: "La imprenta avisa de que la resolución «puede ser insuficiente» sin decir dónde está el límite. Cuánto puede imprimir una foto de 24 MP a 150, 200 y 300 DPI, cómo leer la valoración de ampliación y por qué los recortes y la proporción cuestan más píxeles de lo que parece."
 publishedAt: "2026-09-29"
+updatedAt: "2026-12-01"
 tags: ["resolución de impresión", "impresión de pósteres", "DPI"]
 category: "Impresión y salida"
 image: "/guides/images/print-resolution-calculator-poster.webp"
@@ -9,32 +10,65 @@ imageCredit: "Bank Phrom"
 imageCreditUrl: "https://unsplash.com/@bank_phrom?utm_source=ExifLens&utm_medium=referral"
 ---
 
-Si alguna vez mandaste a imprimir como póster grande una foto tomada con una cámara de 24MP y la imprenta te devolvió un aviso vago de que "la resolución podría ser insuficiente", es porque ese criterio no es nada obvio. Nuestra [calculadora de resolución de impresión](/tools/print-resolution-calculator) toma las dimensiones en píxeles de tu foto y un DPI objetivo y calcula el tamaño máximo al que puedes imprimir, o funciona al revés: introduces el tamaño de impresión que quieres y te dice cuántos píxeles necesitas y cuánto habría que escalar tu foto actual.
+Cuando una imprenta te dice que la resolución «puede ser insuficiente», no dice dónde está el límite. ¿Qué tamaño de póster da de verdad una foto de 24 megapíxeles? Se puede calcular. Usé la [calculadora de resolución de impresión](/tools/print-resolution-calculator) para los números de abajo y puse al lado las fórmulas a mano.
 
-## Las dos cosas que resuelve la calculadora
+## La cuenta es píxeles entre DPI
 
-La calculadora funciona en ambas direcciones. Introduce el ancho y alto en píxeles de tu foto junto con un DPI objetivo (se ofrecen los ajustes preestablecidos 150/200/300/600) y te muestra el tamaño máximo, en pulgadas y centímetros, al que puedes imprimir manteniendo ese DPI. Una foto de 6000×4000px (24MP) se puede imprimir hasta 20×13,3in (unos 50,8×33,9cm) a 300 DPI, o hasta 40×26,7in (unos 101,6×67,7cm) a 150 DPI. Al revés, elige primero el tamaño de impresión que quieres —un preajuste como 4×6, 8×10 o 20×30, o tus propias medidas— y la calculadora resuelve hacia atrás para decirte cuántos píxeles y megapíxeles necesita esa combinación de tamaño y DPI.
+El tamaño máximo de impresión en pulgadas es el ancho en píxeles dividido entre los DPI, y lo mismo con el alto. Para una foto de 6000 × 4000 px (24 MP), pasado a centímetros:
 
-## El DPI no siempre es 300: depende de la distancia de visión
+| DPI objetivo | Tamaño máximo de impresión (cm) | Pulgadas |
+|---|---|---|
+| 150 | 101.6 × 67.7 | 40 × 26.7 |
+| 200 | 76.2 × 50.8 | 30 × 20 |
+| 300 | 50.8 × 33.9 | 20 × 13.3 |
+| 600 | 25.4 × 16.9 | 10 × 6.7 |
 
-Una foto de carnet que se mira a pocos centímetros de la cara sí necesita 300 DPI de verdad, pero un póster grande colgado en una pared y visto desde varios metros se ve prácticamente igual a 150 DPI. Por eso la calculadora ofrece un ajuste de 150 DPI además del de 300. Si calculas un póster de 20×30in a 300 DPI necesitarías 6000×9000px (54MP), muy por encima de lo que entrega una cámara de 24MP. Si calculas el mismo tamaño a 150 DPI en cambio, solo necesitas 3000×4500px (13,5MP), algo que una cámara de 24MP cubre con holgura y sin recortar nada. Decidir desde qué distancia se va a ver realmente la impresión, antes de introducir un tamaño objetivo, es el primer paso.
+La misma foto, y el tamaño imprimible varía cuatro veces según los DPI. Así que elige los DPI antes que el tamaño.
 
-## Cómo leer la guía de escalado
+## Los DPI dependen de la distancia de visionado
 
-Cuando tu número de píxeles se queda corto para el tamaño de impresión objetivo, la calculadora muestra un factor de escalado junto con una etiqueta de cuatro niveles: suficiente, menor, moderado o grave. Ese factor indica cuánto hay que ampliar cada lado: hasta aproximadamente 1,3x es prácticamente invisible con un remuestreo normal, entre 1,3x y 2x es donde un escalador de IA dedicado empieza a superar claramente al remuestreo simple, y por encima de 2x la pérdida de calidad es difícil de ocultar del todo con cualquier método, así que lo más seguro es volver a fotografiar o elegir un tamaño de impresión menor. El ejemplo anterior de 20×30in a 300 DPI (54MP necesarios, 24MP disponibles) da una relación de área de 54/24 = 2,25, cuya raíz cuadrada equivale a un escalado de aproximadamente 1,5x, situándose en el nivel "moderado", que un escalador de IA suele resolver sin problemas.
+Una persona con visión 20/20 distingue más o menos un minuto de arco (1/60 de grado). De ahí se saca la distancia a la que los puntos individuales desaparecen. A 150 DPI la separación entre puntos es de unos 0.17 mm, y esa separación subtiende un minuto de arco a unos 58 cm.
 
-## Comprueba cuánto te cuesta recortar en realidad
+| DPI | Distancia a la que ya no se ven los puntos |
+|---|---|
+| 150 | unos 58 cm |
+| 200 | unos 44 cm |
+| 300 | unos 29 cm |
+| 600 | unos 15 cm |
 
-Es habitual recortar una foto por composición antes de enviarla a imprimir como póster, pero cortar cada lado a la mitad deja solo el 25% de los píxeles originales. Una foto de 24MP recortada así se queda en unos 6MP, lo que puede convertir un tamaño de impresión que parecía holgado en uno que de repente necesita escalado. Conviene acostumbrarse a volver a introducir en la calculadora las dimensiones en píxeles que quedarán después del recorte mientras aún estás componiendo la toma, en lugar de descubrir el faltante cuando el archivo ya está en la imprenta.
+Un póster en una pared que se mira desde más de un metro no está a una distancia en la que 150 DPI deje ver los puntos. Una foto que sostienes en las manos o que hojeas en un libro a menos de 30 cm es la razón de que 300 DPI sea el objetivo habitual. Es un número teórico solo sobre la visibilidad de los puntos, así que los bordes nítidos y el texto pueden beneficiarse de más DPI. Para un póster fotográfico, empezar en 150–200 DPI es razonable.
 
-## El error que conviene evitar
+## Formatos habituales de póster a tres valores de DPI
 
-El error más común es mirar la cifra de megapíxeles de la ficha técnica de la cámara y asumir que "eso debería bastar" sin comprobar nada más. Dos fotos tomadas ambas a 24MP pueden necesitar cantidades de resolución muy distintas según la relación de aspecto —imprimir un póster casi cuadrado a partir de un sensor 3:2 ya descarta píxeles útiles antes de que entre en juego el recorte— y sumarle encima un recorte de composición puede dejarte con bastante menos de lo que sugiere la ficha técnica. También vale la pena probar el ajuste de 200 DPI para materiales con textura como el lienzo, ya que muchas imprentas lo usan como referencia real en vez de 300.
+Los píxeles necesarios cambian con los DPI. Aquí van dos tamaños muy usados en España, 50 × 70 cm y 70 × 100 cm, y los formatos A2 y A1, calculados igual.
 
-## Checklist práctico
+| Tamaño de impresión | 150 DPI | 200 DPI | 300 DPI |
+|---|---|---|---|
+| 50 × 70 cm | 2953 × 4134 (12.2 MP) | 3937 × 5512 (21.7 MP) | 5906 × 8268 (48.8 MP) |
+| 70 × 100 cm | 4134 × 5906 (24.4 MP) | 5512 × 7874 (43.4 MP) | 8268 × 11 811 (97.7 MP) |
+| A2 (420 × 594 mm) | 2480 × 3508 (8.7 MP) | 3307 × 4677 (15.5 MP) | 4961 × 7016 (34.8 MP) |
+| A1 (594 × 841 mm) | 3508 × 4967 (17.4 MP) | 4677 × 6622 (31.0 MP) | 7016 × 9933 (69.7 MP) |
 
-- Decide primero la distancia de visión: las impresiones de cerca necesitan 300–600 DPI, mientras que los pósteres grandes vistos a distancia se ven bien con 150–200 DPI.
-- Introduce el tamaño de impresión y el DPI objetivo en la calculadora antes de disparar o exportar, para ver de antemano los megapíxeles necesarios.
-- Si hace falta escalar, comprueba si el factor está por debajo de 1,3x o por encima de 2x antes de decidir el método.
-- Si piensas recortar por composición, vuelve a introducir las dimensiones en píxeles esperadas tras el recorte para revisar de nuevo.
-- Para materiales de impresión con textura como el lienzo, compara también con el ajuste de 200 DPI además del de 300.
+Una foto de 24 MP imprime 50 × 70 cm a 150 DPI de sobra y a unos 200 DPI con apenas margen de recorte. A 300 DPI haría falta una imagen de unos 49 MP, que 24 MP no puede dar. Un 70 × 100 cm a 150 DPI coincide casi exactamente con 24 MP, pero a 200 DPI ya pide una ampliación.
+
+## Cómo leer la valoración de ampliación
+
+Cuando no hay píxeles suficientes, la calculadora da un factor de ampliación y lo valora como suficiente, leve, moderado o severo. El factor dice cuánto hay que ampliar cada lado y es igual a la raíz cuadrada de los píxeles necesarios entre los disponibles. Para 50 × 70 cm a 300 DPI hacen falta 48.8 MP, y 48.8 ÷ 24 = 2.03, cuya raíz es 1.43. Son 2.03 veces los píxeles, pero solo 1.43 veces a lo largo de cada lado.
+
+A grandes rasgos, hasta 1.3× un remuestreo normal casi no muestra diferencia visible, entre 1.3× y 2× un ampliador con IA lo hace claramente mejor, y por encima de 2× nada oculta del todo la pérdida, así que imprime más pequeño o vuelve a disparar. Los 1.43× de arriba caen en el segundo tramo. Un A2 a 300 DPI necesita 34.8 MP, y √(34.8 ÷ 24) es unos 1.2×, que cae en el primero.
+
+## Recortar reduce el área
+
+Recortar cada lado a la mitad para apretar una composición deja una cuarta parte de los píxeles: 6000 × 4000 pasa a 3000 × 2000 (6 MP). Ese recorte imprime 50.8 × 33.9 cm a 150 DPI y 25.4 × 16.9 cm a 300 DPI. El póster de 50 × 70 cm a 150 DPI necesita 12.2 MP, así que con 6 MP la ampliación es de unos 1.43×. Un póster que cabía cómodamente antes del recorte necesita ampliación después. Cuando la composición sea definitiva, vuelve a introducir en la calculadora los píxeles tras el recorte.
+
+## Otra proporción cuesta más píxeles
+
+Cuando la proporción de la foto no coincide con la de la impresión, hay que recortar un lado. Una foto vertical de 4000 × 6000 ajustada a una copia de 24 × 30 cm (4:5) tiene que perder altura hasta 5000 px, y queda en 4000 × 5000 (20 MP). El papel de serie A tiene proporción 1:1.414, así que con 4000 px de ancho salen unos 5657 px de alto, alrededor de 22.6 MP. Los megapíxeles de la ficha técnica no son los que acaban en el papel. En materiales con textura, como el lienzo, las imprentas pueden recomendar sus propios DPI, así que prueba los valores de 150, 200 y 300 y compáralos con lo que indique tu imprenta.
+
+## Antes de enviar el archivo
+
+1. Decide dónde se verá la copia. En una pared, desde más de un metro, apunta a 150–200 DPI; en la mano, 300 DPI.
+2. Calcula los píxeles necesarios a partir del tamaño y los DPI.
+3. Si recortaste, compara con los píxeles tras el recorte.
+4. Mira si el factor de ampliación queda por debajo de 1.3× o por encima de 2× y elige el método.
+5. Para un fotolibro, la [guía de resolución de álbumes de boda](/guides/print-resolution-calculator-album) suma a la cuenta las dobles páginas y el sangrado, y [sRGB frente a Adobe RGB](/guides/color-space-srgb-vs-adobe-rgb) cubre el espacio de color.

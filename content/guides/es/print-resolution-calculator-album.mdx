@@ -1,7 +1,8 @@
 ---
-title: "Cómo comprobar la resolución de impresión de un álbum de boda con la calculadora"
-description: "Un álbum de boda o fotolibro no se imprime foto a foto: se imprimen docenas a la vez, y basta con que unas pocas queden cortas de resolución para que se frene la aprobación de todo el álbum. Así se usa la calculadora de resolución de impresión, incluidas las páginas dobles, para revisar cada candidata antes de enviarlas al diseñador."
+title: "Álbum de boda: qué resolución pide cada foto según dónde cae en la maqueta"
+description: "En un álbum la misma cámara produce fotos que ocupan un rincón de una página y otras que cruzan dos, y los píxeles necesarios cambian según el hueco. Cuentas para un álbum de 30 × 30 cm a 300 DPI con sangrado, dobles páginas y recortes."
 publishedAt: "2026-09-30"
+updatedAt: "2026-12-01"
 tags: ["resolución de impresión", "álbum de boda", "fotolibro"]
 category: "Impresión y salida"
 image: "/guides/images/print-resolution-calculator-album.webp"
@@ -9,32 +10,52 @@ imageCredit: "Mockaroon"
 imageCreditUrl: "https://unsplash.com/@mockaroon?utm_source=ExifLens&utm_medium=referral"
 ---
 
-Revisar un póster solo implica comprobar la resolución de una foto, pero un álbum de boda o fotolibro es un problema completamente distinto. Normalmente entregas imágenes para 20 a 40 páginas dobles de una vez, y si aunque sea unas pocas quedan cortas de resolución, el laboratorio puede frenar la aprobación de todo el álbum mientras el diseñador rehace la maqueta. Nuestra [calculadora de resolución de impresión](/tools/print-resolution-calculator) toma las dimensiones en píxeles de tu foto y un DPI objetivo para darte el tamaño máximo de impresión, o funciona al revés: introduces el tamaño de impresión que quieres y te dice los píxeles que necesitas, así puedes filtrar candidatas una por una antes de que lleguen al diseñador.
+Un póster es una sola foto que revisar. Un álbum no. La misma cámara te da tomas que ocupan un rincón de una página y tomas que cruzan dos, y los píxeles necesarios difieren mucho de un hueco a otro. Esta guía toma un álbum cuadrado de 30 × 30 cm, calcula qué pide cada hueco y usa la [calculadora de resolución de impresión](/tools/print-resolution-calculator) para decidir qué fotos mirar primero. Los álbumes se sostienen cerca, así que calculo a 300 DPI.
 
-## Por qué imprimir un álbum es fundamentalmente distinto a imprimir un póster
+## Los puntos conflictivos son previsibles
 
-Un póster se cuelga en la pared y se ve desde varios metros de distancia, así que 150–200 DPI son más que suficientes. Un álbum se sostiene en las manos y se mira de cerca, así que 300 DPI es el punto de partida esperado. El margen que un DPI bajo te da en un póster simplemente no existe en un álbum. Si un póster queda un poco corto, solo tienes que preocuparte de esa imagen — pero un álbum tiene que superar el mismo listón en una docena o más de fotos a la vez, desde la portada hasta cada página doble, y por eso revisar cada foto candidata individualmente antes de la maquetación deja de ser opcional.
+No todas las fotos de un álbum son grandes. Por hueco, a 300 DPI en un álbum de 30 × 30 cm, con un sangrado de 3 mm por cada lado:
 
-## Una foto a página doble hay que comprobarla al tamaño completo de la doble página, no de una sola
+| Hueco | Tamaño (cm) | Píxeles necesarios | Megapíxeles |
+|---|---|---|---|
+| Foto pequeña de 10 × 15 cm | 10 × 15 | 1181 × 1772 | 2.1 MP |
+| Media página | 30 × 15 | 3543 × 1772 | 6.3 MP |
+| Página completa (a corte) | 30 × 30 | 3543 × 3543 | 12.6 MP |
+| Página completa (con sangrado) | 30.6 × 30.6 | 3614 × 3614 | 13.1 MP |
+| Doble página (con sangrado) | 60.6 × 30.6 | 7157 × 3614 | 25.9 MP |
 
-Este es el detalle que más se pasa por alto al preparar los archivos de un álbum. Si una foto ocupa una página doble, el tamaño objetivo que introduces en la calculadora no son las dimensiones de una sola página, sino las de la doble página completa. Para un álbum cuadrado de 12×12in, eso significa comprobar la doble página a 24×12in, no a 12×12in. Un original de 6000×4000px (24MP) recortado a cuadrado deja un máximo de 4000×4000px (16MP). Ese recorte cubre sin problemas una sola página de 12×12in a 300 DPI, llegando hasta 13,3in — pero al estirar el mismo recorte sobre una doble página de 24×12in necesitas 7200px de ancho, aproximadamente un escalado de 1,8x desde los 4000px que tienes, entrando en el nivel "moderado". Cualquier foto que estés considerando para una doble página hay que comprobarla con las dimensiones completas de la doble página, no con el tamaño de una sola página.
+Los huecos pequeños van bien por debajo de 6.3 MP. La carga sube en páginas completas y dobles páginas. Una doble página pide 25.9 MP, así que incluso un original de cámara de 24 MP se queda corto antes de que el recorte a la forma del hueco lo empeore.
 
-## Comprueba cuánto te cuesta realmente un recorte cuadrado
+## Una doble página se calcula a todo su ancho
 
-La mayoría de sensores de cámara disparan en proporción 3:2, pero muchos diseños de álbum tienden a lo cuadrado o casi cuadrado. Recortar una foto de 6000×4000px a cuadrado te deja solo con 4000×4000px, ajustándose al lado más corto — reduciendo un original de 24MP a 16MP antes incluso de tocar la composición. Si además recortas para ajustar el encuadre de una pareja o un detalle del ramo, los píxeles que quedan pueden terminar siendo bastante menos de lo esperado. Cualquier foto destinada a un recorte cuadrado merece revisarse de nuevo introduciendo en la calculadora las dimensiones en píxeles tras el recorte.
+Una foto que cruza dos páginas se dimensiona para la doble página abierta, no para una. Un álbum de 30 × 30 cm se abre a 60 × 30 cm, que a 300 DPI son 7087 × 3543 px (25.1 MP). Una doble página de 60 × 30 cm es 2:1, así que un original 3:2 de 6000 × 4000 px tiene que perder arriba y abajo y queda en 6000 × 3000 px (18 MP).
 
-## El margen de sangrado forma parte del requisito real de resolución
+Llenar 7157 px con 6000 px es una ampliación de 1.19×, que cae en el primer tramo de la calculadora (hasta 1.3×). Dicho de otro modo, imprimir sin ampliar reparte 6000 px a lo largo de 60.6 cm, unos 251 DPI efectivos.
 
-La mayoría de laboratorios exigen entre 0,125 y 0,25 pulgadas de sangrado más allá de la línea de corte. Para un álbum con tamaño de corte de 12×12in, el área de imagen que realmente necesitas cubrir ronda las 12,25–12,5in una vez incluido el sangrado. Esa diferencia se pierde en el margen en una foto con resolución de sobra, pero en una imagen de página doble que ya está cerca del umbral de escalado, puede ser justo lo que hace que el resultado pase de "suficiente" a "leve". Introduce en la calculadora el tamaño de corte más el sangrado que exija tu laboratorio, no el tamaño de corte solo.
+La cámara cambia el margen. Un cuerpo de 6960 × 4640 px (unos 32.5 MP) recortado igual tiene 6960 px de ancho, unos 292 DPI a lo largo de 60.6 cm, un factor de 1.03×. Con 8192 × 5464 px (unos 45 MP) son unos 343 DPI y no hace falta ampliar. En una doble página, los megapíxeles se convierten directamente en margen.
 
-## El error que conviene evitar
+## Introduce los píxeles ya recortados
 
-El error más común es revisar solo las pocas fotos que parecen las favoritas obvias y asumir que el resto están bien porque "la cámara dispara a 24MP". En la práctica, la resolución que realmente necesita cada página depende mucho de si es una página doble, de cuánto se ha recortado y de cuál es el motivo — una foto de detalle de los anillos o el ramo suele recortarse mucho más que una escena completa. Prioriza revisar primero la portada y la página doble de apertura, ya que son las que se imprimen más grandes, y descarta cualquier resultado dudoso antes de que llegue al diseñador — es la forma más fiable de evitar una ronda de rehacer el trabajo.
+La calculadora trabaja con los píxeles necesarios entre los disponibles, con raíz cuadrada, así que juzga solo por el número de píxeles. Una foto que vas a recortar a otra proporción parece más holgada de lo que es si introduces el original. Meter el original de 6000 × 4000 (24 MP) contra los 25.9 MP requeridos da un factor de unos 1.04×. Pero el recorte 2:1 deja 18 MP, y el factor real es de unos 1.2×. En las fotos que vayas a recortar, introduce las dimensiones tras el recorte. Para el tamaño de impresión, usa un tamaño personalizado con el sangrado ya sumado, no uno predefinido.
 
-## Lista de comprobación práctica
+## Qué pasa si olvidas el sangrado
 
-- Para fotos a página doble, introduce en la calculadora el tamaño completo de la doble página (24×12in para un álbum de 12×12in), no las dimensiones de una sola página.
-- Calcula sobre el tamaño de corte más el sangrado que exija tu laboratorio, no sobre el tamaño de corte solo.
-- Para páginas cuadradas o muy recortadas, vuelve a introducir los píxeles esperados tras el recorte para revisar de nuevo.
-- Revisa primero la portada y la página doble de apertura — son las que se imprimen más grandes y las que más importan.
-- Comprueba si el factor de escalado está por debajo de 1,3x o por encima de 2x para decidir si conviene un escalador con IA o elegir otra foto.
+Las imprentas suelen pedir de 3 a 5 mm más allá de la línea de corte. Una página de 30 × 30 cm con sangrado es de 30.6 × 30.6 cm, y los píxeles necesarios pasan de 3543 a 3614, una diferencia de un 2 %. En fotos con margen de sobra no se notará, pero una foto de doble página que ya está en el borde de un tramo de ampliación puede cruzarlo. Las especificaciones de sangrado varían según la imprenta, así que confírmalo antes de fijar el tamaño.
+
+## Los recortes de detalle tienen su propia revisión
+
+Los detalles de anillos y ramos suelen recortarse mucho del original. Supón que un original de 6000 × 4000 se corta a un cuadrado de 2000 × 2000 para una página completa de 30 × 30 cm. Con sangrado esa página necesita 3614 px, y tienes 2000 px, un factor de unos 1.81×. Es el segundo tramo (1.3–2×), donde hace falta un ampliador con IA. En cambio, un hueco de 10 × 15 cm pide solo 1181 × 1772, así que 2000 px sobran. La misma imagen recibe un veredicto distinto según dónde caiga.
+
+## Filtrar candidatas, por orden
+
+1. En la maqueta del álbum, marca qué fotos van a doble página o a página completa.
+2. Para esas, introduce las dimensiones en píxeles tras el recorte.
+3. Introduce el tamaño de impresión con el sangrado sumado y usa 300 DPI.
+4. Con 1.3× o menos, déjalo como está; entre 1.3× y 2×, usa un ampliador; por encima de 2×, plantéate otra foto.
+5. Revisa antes las fotos que van más grandes, como la portada y la primera doble página.
+
+Una regla de maquetación habitual es evitar que las caras caigan sobre el pliegue central de una doble página. Es otra cuestión, aparte de la resolución, pero conviene tenerla presente al elegir el recorte.
+
+## Tres preguntas para la imprenta
+
+Los álbumes varían según la imprenta. Antes de enviar los archivos, confirma los DPI recomendados, el tamaño del sangrado y el espacio de color exigido. Para el espacio de color, mira [sRGB frente a Adobe RGB](/guides/color-space-srgb-vs-adobe-rgb), y para decidir los DPI en impresiones grandes, [resolución de impresión para pósteres](/guides/print-resolution-calculator-poster).

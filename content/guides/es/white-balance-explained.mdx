@@ -1,7 +1,8 @@
 ---
-title: "Balance de blancos explicado: de los valores Kelvin a los ajustes personalizados"
-description: "Por qué la misma escena sale anaranjada o azulada según los ajustes de la cámara, y cómo trabajar con la temperatura de color en Kelvin y los preajustes de balance de blancos en situaciones reales de disparo."
+title: "Balance de blancos: kelvin, mired y ajuste personalizado para que la foto no salga naranja o azul"
+description: "Por qué la misma escena sale naranja o azul, cómo leer kelvin y mired, por qué los controles no se mueven de forma pareja y cómo ajustar el balance de blancos con luz mixta, de los preajustes a una lectura personalizada con carta gris."
 publishedAt: "2026-09-02"
+updatedAt: "2026-12-01"
 tags: ["balance-de-blancos", "temperatura-de-color", "fundamentos-de-camara"]
 category: "Fundamentos de cámara y exposición"
 image: "/guides/images/white-balance-explained.webp"
@@ -9,32 +10,62 @@ imageCredit: "Alex Devera"
 imageCreditUrl: "https://unsplash.com/@alex_devera?utm_source=ExifLens&utm_medium=referral"
 ---
 
-Si alguna vez fotografiaste bajo la misma luz interior y obtuviste un fotograma anaranjado y otro azulado, el problema no es el objetivo ni el sensor: es el balance de blancos interpretando mal la temperatura de color de la fuente de luz. El balance de blancos parte de la suposición de "así debería verse el blanco en esta escena" y ajusta todos los colores a partir de esa referencia; cuando la suposición no coincide con la luz real, toda la imagen queda con un dominante de color.
+Si en la misma habitación un fotograma sale naranja y el siguiente azul, casi nunca tienen la culpa el objetivo ni el sensor. Lo normal es que el balance de blancos haya interpretado mal la luz. La cámara supone cómo debería verse el blanco en esa escena y desplaza todos los colores para que cuadre. Cuando la suposición encaja con la luz real, una pared blanca sale blanca. Cuando no, toda la imagen coge un tinte. Abajo trato cómo leer los kelvin, por qué el control no se mueve como esperarías y el orden que sigo con luz mixta.
 
-## Qué mide realmente el Kelvin (K)
+## El kelvin es un número para el color de la luz
 
-La temperatura de color se mide en Kelvin: los valores bajos indican una luz más cálida y rojiza (velas, bombillas incandescentes), y los valores altos indican una luz más fría y azulada (sombra abierta, cielo nublado). La llama de una vela ronda los 1900K, una bombilla incandescente doméstica los 2700K, el sol directo del mediodía cerca de 5500K, y la sombra abierta en un día despejado puede llegar a 7000-8000K. La cámara corrige en la dirección opuesta a la temperatura real de la luz: si la fuente es cálida (Kelvin bajo), añade azul para neutralizarla; si es fría (Kelvin alto), añade naranja. Lo que suele confundir es que subir manualmente el valor Kelvin en la cámara hace que la imagen se vea más cálida (más anaranjada), no más fría, porque le estás diciendo a la cámara "la luz aquí es así de azul" y ella compensa añadiendo calidez.
+Los números bajos son más rojizos y amarillos; los altos, más azulados. Valores aproximados:
 
-## Los preajustes y dónde fallan
+| Fuente de luz | Temperatura de color (K) |
+|---|---|
+| Llama de vela | unos 1900 |
+| Bombilla incandescente (luz cálida) | unos 2700 |
+| Preajuste tungsteno | unos 3200 |
+| Preajuste fluorescente (luz neutra) | unos 4000 |
+| Sol de mediodía | unos 5500 |
+| Cielo cubierto (luz fría) | unos 6500 |
+| Sombra abierta en día despejado | unos 7500 |
 
-Los preajustes de Luz de día (aprox. 5500K), Nublado (aprox. 6500K), Sombra (aprox. 7500K), Tungsteno (aprox. 3200K) y Fluorescente (aprox. 4000K) asumen un valor promedio para ese tipo de iluminación, así que se desvían cuando tu fuente real no coincide. La iluminación mixta es donde esto se convierte en un problema real: fotografiar un retrato junto a una ventana con una lámpara incandescente encendida en la misma habitación mezcla luz de día de aprox. 5500K con tungsteno de aprox. 3200K en un mismo encuadre. Ningún preajuste corrige ambos lados por igual, así que un lado del rostro sale cálido y el otro frío. En ese caso, una lectura de balance de blancos personalizado es mucho más fiable que ir probando preajustes.
+Los envases de bombillas LED suelen etiquetarse como luz cálida (unos 2700 K), neutra (unos 4000 K) y fría (unos 6500 K), lo que ayuda a ubicar en esta escala la luz de tu casa o de un local.
 
-## Cómo ajustar un balance de blancos personalizado
+Un punto confunde a mucha gente. Si bajas el valor en kelvin en el menú de la cámara, la imagen se vuelve más azul. El número le dice a la cámara lo cálida que es la luz, así que añade lo contrario, azul, para cancelarla. Sube el valor y la imagen se vuelve más amarilla. Para que una foto salga más cálida, sube el número.
 
-La mayoría de las cámaras permiten fotografiar una tarjeta blanca o gris al 18% y usar ese fotograma como referencia para calcular el balance de blancos. Llena el encuadre con la tarjeta o una hoja blanca bajo la misma luz en la que vas a disparar, y luego usa la función "ajustar balance de blancos desde esta imagen" del menú de tu cámara. Vale especialmente la pena hacerlo en iluminación de estudio, eventos con luces de colores mezcladas y fuentes poco habituales que ningún preajuste maneja bien, como el alumbrado público de vapor de sodio o de mercurio.
+## Números iguales no son cambios iguales
 
-## El RAW mantiene el balance de blancos reversible
+Mueve un control de kelvin y en el extremo bajo el color cambia mucho con pasos pequeños, mientras que en el extremo alto apenas cambia con pasos grandes. Nuestros ojos responden a los cambios de color más como el recíproco del kelvin, el mired (1 000 000 ÷ K).
 
-Al disparar en RAW, el balance de blancos se guarda como metadato en lugar de quedar fijado en los datos de píxel, así que incluso un balance de blancos imperfecto en cámara se puede corregir con precisión después usando el control deslizante de Kelvin en tu revelador RAW. Al disparar en JPEG, el balance de blancos se aplica directamente a los valores de píxel en el momento de la captura, lo que hace mucho más difícil recuperar por completo un dominante de color muy desviado más adelante. Si sabes que vas a enfrentarte a luz mixta o de colores complicados, disparar en RAW quita bastante presión sobre acertar el ajuste en cámara.
+| Rango | Diferencia en kelvin | Diferencia en mired |
+|---|---|---|
+| 2000 K → 3000 K | 1000 | unos 167 |
+| 3200 K → 5500 K | 2300 | unos 131 |
+| 5500 K → 6500 K | 1000 | unos 28 |
+| 6500 K → 7500 K | 1000 | unos 21 |
 
-## Un error común que conviene evitar
+La misma diferencia de 1000 K de 2000 a 3000 es casi ocho veces el cambio de 6500 a 7500. Por eso 50–100 K se nota con velas o bombillas incandescentes, mientras que a luz de día y en sombra hay que mover de 200 a 300 K cada vez para verlo. Ayuda cuando no sabes cuánto empujar un control al editar.
 
-Dejar el balance de blancos automático (AWB) activado durante una serie de tomas en la misma sesión suele producir dominantes de color ligeramente distintos de una toma a otra, lo que añade trabajo extra al intentar igualar los colores de todo un conjunto en la edición. El AWB también tiende a "corregir" el color cálido que en realidad es el motivo de la toma, algo especialmente frecuente en amaneceres y atardeceres, tratando esa calidez como un dominante no deseado en lugar de como el sujeto de la foto. Para escenas donde el color en sí es el protagonista, fijar el preajuste de Luz de día suele conservar mejor lo que realmente viste.
+## Los preajustes son promedios, y con luz mixta hay que renunciar a un lado
 
-## Lista de verificación práctica
+Los preajustes de soleado, nublado, sombra, tungsteno y fluorescente suponen el promedio de ese entorno, así que cuando la luz real difiere, el color se desvía. El caso más difícil son dos o más fuentes de luz. Fotografía a una persona junto a una ventana bajo lámparas incandescentes de interior y tienes luz de día en el exterior (unos 5500 K) y luz de la sala (unos 3200 K) en un mismo encuadre. Elijas el preajuste que elijas, un lado de la cara sale cálido y el otro frío. Hay dos salidas: equilibrar para una fuente y aceptar la dominante de la otra, o apagar o tapar una luz para que quede solo una.
 
-- Con luz mixta (luz de ventana más lámparas interiores), recurre al balance de blancos personalizado antes de ir probando preajustes.
-- Para amaneceres, atardeceres y otras escenas donde el color es protagonista, fija el preajuste de Luz de día en lugar de confiar en el AWB.
-- Dispara en RAW bajo fuentes de luz difíciles o poco habituales para poder corregir con precisión después.
-- Fija el balance de blancos para cualquier conjunto de imágenes que vayas a editar junto, y ahorra tiempo igualando colores más tarde.
-- Revisar el balance de blancos registrado en el EXIF de una toma suele ser la forma más rápida de averiguar por qué un fotograma no coincide en color con el resto del conjunto.
+## Ajustar un balance de blancos personalizado
+
+1. Pon una carta gris en la misma luz que tu sujeto. Una hoja de papel blanco puede sustituirla, pero el papel de fotocopia suele tirar a azul por los abrillantadores ópticos, lo que limita su precisión como referencia.
+2. Haz un fotograma con la carta llenando la imagen. No hace falta que esté enfocada.
+3. En el menú de la cámara, fija ese fotograma como referencia del balance de blancos.
+4. Mantén el ajuste mientras la luz siga igual, y vuelve a disparar para actualizarlo cuando cambie.
+
+Para luces de estudio, iluminación mixta de eventos o farolas, como las de sodio y mercurio, que los preajustes no cubren, esto es mucho más preciso que juzgar a ojo.
+
+## El RAW se corrige después, el JPEG cuesta más
+
+En un archivo RAW, el balance de blancos no está grabado en los datos del sensor; se guarda como un ajuste. Si estaba mal al disparar, puedes corregirlo luego con el control de kelvin. En un JPEG, el balance de blancos se aplica a los valores de los píxeles, así que un color muy desplazado es difícil de recuperar del todo. Con luz complicada, el RAW quita presión. Los dos formatos se comparan en [RAW o JPEG](/guides/raw-vs-jpeg-which-should-you-shoot).
+
+## No dejes en automático las escenas donde manda el color
+
+En atardeceres y amaneceres el color cálido es el sujeto. El balance de blancos automático (AWB) tiende a leerlo como una dominante que neutralizar y lo borra. Para estas escenas, sugiero fijar el preajuste de luz de día o un valor de unos 5500 K. Las escenas nocturnas son parecidas: con el naranja de las farolas y los letreros mezclado con luz azul, el AWB tiende a elegir un valor distinto en cada fotograma. Una opción es empezar entre 3500 y 4500 K y ajustar mirando la pantalla, aunque es un punto de partida, no una respuesta.
+
+Para ver cómo cambia el ambiente la temperatura de color al editar, mira mi entrada sobre [una misma foto retocada de dos formas](/blog/same-photo-different-mood-retouching) (en inglés). Ir hacia el azul se lee frío y tranquilo, ir hacia el amarillo se lee cálido y acogedor. En la [entrada de la noche nevada](/blog/snowy-night-emotional-photography-warm-lamp-cold-snow) (en inglés), una de las ocho fotos se editó hacia el azul y las otras siete hacia lo cálido, y la entrada explica cómo la diferencia vino de la dirección de la edición, no de los ajustes de disparo.
+
+## Fija un solo número para una serie que editarás junta
+
+Disparar de continuo en AWB hace que el color oscile al cambiar un poco la escena, y igualarlo después lleva tiempo. Cuando hagas varios fotogramas desde el mismo sitio con la misma luz, fija el valor de kelvin una vez. Para ver con qué se hizo una foto, el EXIF indica automático o manual, y cómo leerlo está en [leer los datos EXIF](/guides/understanding-exif-iso-shutter-aperture). A veces el problema de color no es el balance de blancos sino el espacio de color, así que mira también [sRGB frente a Adobe RGB](/guides/color-space-srgb-vs-adobe-rgb).

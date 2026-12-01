@@ -1,7 +1,8 @@
 ---
-title: "Cómo comparar el tamaño de archivo RAW y JPEG con la calculadora de almacenamiento"
-description: "Todo el mundo sabe que el RAW ocupa más espacio que el JPEG, pero pocas personas calculan cuánto más exactamente, ni cómo esa diferencia cambia cuántas fotos entran en una tarjeta. Esto es lo que revelan los formatos preestablecidos y la entrada personalizada de la calculadora de almacenamiento al multiplicarlos por una sesión real."
+title: "RAW o JPEG: cuánto pesan y cuántas fotos caben en la tarjeta según la calculadora"
+description: "Todo el mundo sabe que el RAW pesa más que el JPEG, pero ¿cuánto más y cuántas fotos caben en una tarjeta? Los ajustes de formato de la calculadora de almacenamiento frente a 500, 2000 y 5000 fotos, con número de tarjetas, RAW+JPEG y una copia de seguridad."
 publishedAt: "2026-10-01"
+updatedAt: "2026-12-01"
 tags: ["calculadora de almacenamiento", "tamaño de archivo RAW", "compresión JPEG"]
 category: "Almacenamiento y copias de seguridad"
 image: "/guides/images/storage-calculator-raw-vs-jpeg.webp"
@@ -9,32 +10,55 @@ imageCredit: "Maksym Kaharlytskyi"
 imageCreditUrl: "https://unsplash.com/@qwitka?utm_source=ExifLens&utm_medium=referral"
 ---
 
-Saber que el RAW ocupa más espacio que el JPEG no es lo mismo que saber cuánto más, ni lo que esa diferencia significa para cuántas fotos entran realmente en una tarjeta. El campo de formato de la [calculadora de almacenamiento](/tools/storage-calculator) permite elegir entre JPEG, RAW comprimido, RAW sin comprimir o un valor personalizado, y al multiplicar el tamaño base de cada preajuste (unos 8MB para JPEG, 30MB para RAW comprimido, 65MB para RAW sin comprimir) por un número real de disparos, la diferencia resulta mayor de lo que parece a simple vista.
+El RAW pesa más que el JPEG, y todo el mundo lo sabe. Pocos han calculado cuántas veces más, ni cuántos fotogramas quedan en una tarjeta. Aquí meto los valores de cada formato en la [calculadora de almacenamiento](/tools/storage-calculator) y calculo qué formato es realista a medida que sube el número de fotos.
 
-## Por qué el RAW comprimido y el sin comprimir difieren en más del doble
+## Los valores base de la calculadora
 
-El JPEG es un formato con pérdida que descarta deliberadamente detalles que el ojo apenas nota, lo que le permite bajar a unos 8MB por disparo — pero esos datos descartados no se pueden recuperar. El RAW comprimido conserva todo lo que capturó el sensor y solo aplica compresión sin pérdida, quedando en unos 30MB — más que el JPEG, pero sin perder nada. El RAW sin comprimir registra la misma información del sensor sin ningún paso de compresión, por lo que sube hasta unos 65MB — la misma información que el RAW comprimido, solo que sin pasar por un algoritmo de compresión. Es una diferencia de método de almacenamiento, no de calidad de imagen.
+El ajuste de formato de archivo ofrece JPEG, RAW (comprimido), RAW (sin comprimir) y personalizado. Para cámaras de más o menos 24 a 45 megapíxeles, los valores por defecto son de unos 8 MB por JPEG, unos 30 MB por RAW comprimido y unos 65 MB por RAW sin comprimir. La calculadora cuenta 1 GB como 1000 MB, igual que la capacidad impresa en las tarjetas. Los tamaños reales dependen de los megapíxeles y del detalle de la escena, así que introduce en el campo personalizado los archivos recientes de tu propia cámara para un resultado más preciso.
 
-## Lo que muestra en números una boda real de 2.000 fotos
+## Por qué difieren tanto
 
-Suponiendo una sesión de boda típica de unas 2.000 fotos e introduciéndola en la calculadora: el JPEG necesita unos 16GB, el RAW comprimido unos 60GB y el RAW sin comprimir unos 130GB. Frente a una sola tarjeta de 128GB, el JPEG deja mucho margen, el RAW comprimido casi la llena por completo, y el RAW sin comprimir ni siquiera cabe en una sola tarjeta para el día completo (128GB ÷ 65MB ≈ 1.969 disparos). Hacer este cálculo antes de decidir el formato evita quedarte cambiando tarjetas a mitad de la sesión y perder momentos.
+El JPEG descarta información que el ojo difícilmente nota mediante compresión con pérdida, lo que lo hace el más pequeño, y lo descartado no se puede recuperar. El RAW comprimido guarda los datos del sensor de forma comprimida. Según la marca y el modelo, algunos esquemas no pierden nada y otros admiten una pérdida que no verás, así que mira cómo lo describe tu cámara. El RAW sin comprimir registra los datos tal cual y es el más grande. La diferencia entre RAW comprimido y sin comprimir está sobre todo en cómo se guardan los datos, y en la mayoría de usos no se distinguen por la calidad de imagen.
 
-## También afecta al búfer y a la velocidad de escritura de la tarjeta
+## Totales según el número de fotos
 
-Un archivo más grande llena el búfer interno de la cámara más rápido. Los archivos RAW sin comprimir son más del doble de tamaño que el RAW comprimido, así que con la misma capacidad de búfer, el disparo continuo lo llena en aproximadamente la mitad de fotos, provocando antes la ralentización. En géneros donde las rachas importan — deportes, fauna salvaje — el tamaño de archivo y la velocidad de escritura de la tarjeta (UHS-II y similares) hay que considerarlos juntos.
+Esto es lo que necesitan 500, 2000 y 5000 fotos en cada formato, en GB. RAW+JPEG es RAW comprimido de 30 MB más JPEG de 8 MB, o sea 38 MB.
 
-## Usa el campo personalizado para calcular RAW+JPEG simultáneo
+| Fotos | JPEG (8 MB) | RAW comprimido (30 MB) | RAW sin comprimir (65 MB) | RAW comprimido + JPEG (38 MB) |
+|---|---|---|---|---|
+| 500 | 4.0 | 15.0 | 32.5 | 19.0 |
+| 2000 | 16.0 | 60.0 | 130.0 | 76.0 |
+| 5000 | 40.0 | 150.0 | 325.0 | 190.0 |
 
-Muchas cámaras pueden guardar RAW y JPEG a la vez, y el almacenamiento que necesitas en ese caso es simplemente la suma de ambos tamaños. Introduce 38MB (30MB de RAW comprimido + 8MB de JPEG) en el campo personalizado de la calculadora para obtener un total preciso de esta combinación, que no está entre los preajustes. Es la cifra que debes usar si quieres tener RAW para editar y un JPEG listo para compartir de la misma sesión, sin subestimar el espacio de tarjeta que realmente necesitas.
+En fotos por tarjeta: una de 128 GB guarda unos 16 000 JPEG, unos 4267 RAW comprimidos, unos 1969 RAW sin comprimir y unos 3368 RAW+JPEG. Una de 64 GB guarda 8000, 2133, 985 y 1684, respectivamente.
 
-## Cómo decidir qué formato conviene a la sesión
+## El día de una boda con 2000 fotogramas
 
-Si ajustas con frecuencia la exposición o el balance de blancos en la posproducción, el RAW es la opción correcta. Si haces eventos o deportes de alto volumen que hay que entregar rápido con poca edición, el JPEG es más realista. Para sesiones que mezclan ambas necesidades, puedes disparar en RAW solo en los momentos que importan y en JPEG el resto, o guardar RAW+JPEG juntos y borrar después los RAW que no llegues a editar. En cualquier caso, comprobar antes en la calculadora el número de disparos previsto y el tamaño por formato permite planificar tarjetas y copias de seguridad con cifras reales en vez de una estimación.
+En la fila de 2000 fotos, el JPEG necesita 16 GB, el RAW comprimido 60 GB y el RAW sin comprimir 130 GB. El RAW comprimido usa casi la mitad de una tarjeta de 128 GB, mientras que el sin comprimir llena la tarjeta y aun así se queda sin sitio, en 1969 fotogramas. Cambiar de tarjeta en mitad del día arriesga perderse algo importante. La calculadora sugiere sumar de un 10 a un 20 % al resultado. Con eso, el RAW comprimido llega como mucho a 72 GB, así que una tarjeta de 128 GB basta, mientras que el sin comprimir, con hasta 156 GB, necesita dos tarjetas de 128 GB.
 
-## Lista de comprobación práctica
+## En ráfaga, la velocidad de escritura también cuenta
 
-- Comprueba primero en la calculadora el tamaño por disparo de JPEG, RAW comprimido y RAW sin comprimir.
-- Introduce tu número de disparos previsto para comparar el almacenamiento total y las tarjetas necesarias entre formatos.
-- Si haces muchas rachas de disparo continuo, recuerda que los archivos más grandes llenan el búfer — y provocan la ralentización — antes.
-- Si disparas en RAW+JPEG a la vez, usa el campo personalizado sumando ambos tamaños para un total preciso.
-- Decide de antemano RAW, JPEG o una combinación según cuánto vayas a editar y cuántos disparos esperas.
+Los archivos más grandes llenan antes la memoria intermedia de la cámara, y con el mismo búfer los fotogramas que puedes disparar antes de que se llene tienden a bajar al crecer los archivos. La cifra exacta varía mucho según la cámara, así que mira en el manual la capacidad de disparo continuo. En deporte y fauna, con mucha ráfaga, piensa a la vez en la velocidad de escritura de la tarjeta y en el tamaño del archivo.
+
+## RAW+JPEG entra como valor personalizado
+
+Una cámara que guarda los dos formatos crea dos archivos por toma, así que introduce la suma en el campo personalizado, por ejemplo 30 + 8 = 38 MB. Calcular solo uno de ellos puede dejarte corto. Si quieres RAW para editar y JPEG para compartir al momento, así no subestimas las tarjetas que necesitas.
+
+## Qué formato elegir
+
+Si ajustas a menudo la exposición o el balance de blancos al editar, el RAW es el tuyo. Para eventos o deporte donde los archivos deben salir justo tras disparar, con muchas fotos y poco margen de edición, el JPEG es realista. Para un uso mixto, un compromiso es guardar en RAW solo los fotogramas importantes; si la cámara lo permite, dispara RAW+JPEG y conserva el RAW solo de los que necesiten edición. Las contrapartidas de cada formato se comparan en [RAW o JPEG: cuál elegir](/guides/raw-vs-jpeg-which-should-you-shoot), y la planificación de tarjetas y copias para viajes de varios días está en [planificar tarjetas de memoria para un viaje](/guides/storage-calculator-trip-planning).
+
+## Con muchas fotos, calcula también la copia de seguridad
+
+5000 fotogramas RAW comprimidos son 150 GB, o 180 GB con un margen del 20 %. Una tarjeta de 128 GB no los aguanta, así que necesitas dos. Para conservar además un juego de copia, pon 1 en «copias de seguridad adicionales» en las opciones avanzadas de la calculadora. Eso da los 150 GB originales más 150 GB de copia, un total de 300 GB. La tarjeta solo tiene que guardar los 150 GB originales; el resto va a un dispositivo aparte, como un SSD externo.
+
+## El orden del cálculo, resumido
+
+1. Estima el número de fotos.
+2. Mira el tamaño por archivo de tu propia cámara en cada formato.
+3. Fotos × tamaño ÷ 1000 da GB; suma de un 10 a un 20 %.
+4. Decide si cabe en una tarjeta o conviene repartirlo.
+
+## De dónde salen los valores base
+
+Los valores por archivo (JPEG 8 MB, RAW comprimido 30 MB, RAW sin comprimir 65 MB), 1 GB = 1000 MB y el margen del 10 al 20 % proceden de los valores por defecto y las notas de la calculadora de almacenamiento. Las tablas y los recuentos por tarjeta son cálculos míos a partir de esos valores.

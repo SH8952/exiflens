@@ -1,4 +1,11 @@
-## 2026-12-01 — 스페인어 가이드 재작성 2차: 15편을 스페인어권 독자 기준으로 새로 작성(번역 아님) (푸시 대기)
+## 2026-12-01 — 스페인어 가이드 재작성 3차(마지막): 9편을 스페인어권 독자 기준으로 새로 작성(번역 아님) — 스페인어 39편 완료 (푸시 대기)
+- 대상: print-resolution-calculator-poster, print-resolution-calculator-album, storage-calculator-raw-vs-jpeg, storage-calculator-trip-planning, street-photography-exposure-settings, studio-lighting-basics, timelapse-calculator-interval-shooting, timelapse-calculator-storage-planning, white-balance-explained. 모두 updatedAt 2026-12-01, 제목·설명 새로 작성(단어 수 947~1,126).
+- 방침: 1·2차와 동일. 포스터는 50×70·70×100 cm, A2·A1 기준으로 환산(파이썬으로 픽셀 수 검증), 앨범은 30×30 cm·재단 여백 3 mm로 새로 계산, 화이트밸런스는 전구 라벨(cálida 2700K·neutra 4000K·fría 6500K) 추가.
+- 박스: 의도된 박스 없음.
+- 검증: MDX 컴파일 9/9, 링크 전부 존재, 금칙어 0(1건 수정), tsc 오류 0. 2차 상태도 "푸시 완료"로 갱신.
+- 백업: _backups/es-voice-batch3_*
+
+## 2026-12-01 — 스페인어 가이드 재작성 2차: 15편을 스페인어권 독자 기준으로 새로 작성(번역 아님) (푸시 완료)
 - 대상: avoiding-camera-shake-long-exposure, how-to-choose-a-tripod, filter-stacking-guide, graduated-nd-filter-guide, nd-filter-vs-polarizer-filter, exposure-calculator-nd-filter-long-exposure, macro-photography-basics, macro-depth-of-field-vs-standard-dof, macro-photography-diffraction-explained, the-exposure-triangle-explained, back-button-focus-explained, dof-calculator-landscape-sharpness, dof-calculator-portrait-background-blur, exif-remover-stock-photo-submission, how-to-add-exif-frame-to-photos. 모두 updatedAt 2026-12-01, 제목·설명 새로 작성(단어 수 895~1,163).
 - 방침: 1차와 동일(중립 스페인어, tú, 미터법, 소수점 '.', 영어 재작성본 수치 기준, 블로그 링크 "(en inglés)").
 - 박스: 의도된 박스 없음.
