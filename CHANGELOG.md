@@ -1,4 +1,11 @@
-## 2026-12-01 — 애드센스 준비 2차-1: 한국어 가이드 5개 심화 + 외부 출처 추가 (푸시 대기)
+## 2026-12-01 — 애드센스 준비 2차-2: 한국어 가이드 5개 심화 + 외부 출처 추가 (푸시 대기)
+- 대상(분량 전→후, 공백·코드블록 제외): understanding-depth-of-field(1,542→2,866), raw-vs-jpeg-which-should-you-shoot(1,594→2,602), light-trail-photography-camera-settings(1,424→2,385), sensor-size-and-crop-factor-explained(2,138→3,138), prime-lens-vs-zoom-lens(1,657→2,830).
+- 보강(계산·공식·일반 원리만): 3m 거리 심도 폭 계산표(착란원 0.03mm)와 초점 앞뒤 심도 비율·센서 크기 영향, RAW 8비트 vs 14비트 단계 수·현상 순서·저장 용량 계획 링크, 광궤적 노출 시간별 이동 거리 계산·촬영 모드·화이트밸런스·밝게 합성 대안, 센서별 크롭팩터 표·크롭 전용 렌즈 주의, 가변 조리개 줌 밝기 차이 스탑 환산표·단렌즈 크기·무게 예외·센서별 화각. 기존 본문 유지, 소제목 단위 추가, 새 소제목에 박스 키워드 없음.
+- 외부 출처(직접 열어 확인한 링크만): Canon Europe 심도·이미지 파일 형식, Cambridge in Colour 센서 크기, Canon Snapshot 광궤적·단렌즈/줌렌즈, Canon UK 단렌즈 vs 줌렌즈. 각 글 하단 "참고 자료". frontmatter updatedAt 2026-12-01.
+- 검증: MDX 컴파일 5/5 통과. (localhost 확인 후 푸시)
+- 백업: _backups/ko-guides-deepen2_20261201_065638. 롤백: `git revert` 또는 백업 복원.
+
+## 2026-12-01 — 애드센스 준비 2차-1: 한국어 가이드 5개 심화 + 외부 출처 추가 (푸시 완료 3fa77e1, 라이브 확인)
 - 배경: 공통 작업방 지시서 1·2번(한국어 가이드 심화, 출처 추가). 서치 콘솔에서 노출·순위가 있었고 분량이 짧은 한국어 가이드부터 5개: nd-filter-types-explained(1,552→2,415자), beginners-guide-to-manual-mode(1,407→2,477), choosing-the-right-nd-filter(1,690→2,691), exposure-bracketing-hdr-basics(1,877→3,029), wide-angle-vs-telephoto-focal-length(1,493→2,723). 공백·코드블록 제외 글자 수.
 - 보강 내용(새 사실을 만들지 않고 계산·공식·일반 원리만): ND 필터 지름 확인·스텝업 링·사각 규격 선택, 노출계 눈금·자동 ISO 병행·써니 16 출발점, ND 스탑·배수·농도 환산표와 노출 시간 환산 예시표, 브라케팅 필요 판단·기준 노출·톤매핑 과함 방지, 초점거리별 화각표(풀프레임 대각선, 계산값)와 APS-C 환산(×1.6/×1.5)·광각 가장자리 늘어남. 기존 본문은 그대로 유지하고 소제목 단위로 추가, 소제목에 박스 키워드(체크리스트·자주 묻는 질문·실수·정리하기)가 새로 걸리지 않게 함.
 - 외부 출처(제가 직접 열어 확인한 링크만): Cambridge in Colour ND 필터 설명(2개 글), Canon Europe 노출 설명, Sony India 초점거리·화각 설명, TechRadar 브라케팅 설명. 열리지 않은 B&H·Cambridge 렌즈 글은 제외. 각 글 맨 아래 "참고 자료" 구역. frontmatter updatedAt 2026-12-01 추가(실제 내용 보강이므로).
