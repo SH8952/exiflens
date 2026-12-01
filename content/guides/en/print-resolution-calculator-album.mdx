@@ -1,7 +1,8 @@
 ---
 title: "Checking Wedding Album Print Resolution with the Calculator"
-description: "A wedding album or photo book doesn't print one photo at a time — it prints dozens at once, and a handful of underpowered images can hold up approval for the whole book. Here's how to use the print resolution calculator, including for two-page spreads, to check every album candidate before handing files to a designer."
+description: "In an album the same camera produces photos that sit small on one page and photos that spread across two, so the pixels needed vary by slot. Working through a 12×12 inch album at 300 DPI, including bleed, spreads and crops, and how to decide which photos to check first."
 publishedAt: "2026-09-30"
+updatedAt: "2026-12-01"
 tags: ["print resolution", "wedding album", "photo book"]
 category: "Printing & Output"
 image: "/guides/images/print-resolution-calculator-album.webp"
@@ -9,32 +10,52 @@ imageCredit: "Mockaroon"
 imageCreditUrl: "https://unsplash.com/@mockaroon?utm_source=ExifLens&utm_medium=referral"
 ---
 
-Checking a poster print only means checking one photo's resolution, but a wedding album or photo book is a different problem entirely. You're usually handing over images for 20 to 40 spreads at once, and if even a few of them fall short on resolution, the print lab can hold up approval for the entire book while a designer reworks the layout. Our [Print Resolution calculator](/tools/print-resolution-calculator) takes your photo's pixel dimensions and a target DPI and returns the maximum print size, or works the other way — enter a target print size and it tells you the pixel count required — so you can screen album candidates one by one before they ever reach a designer.
+A poster is one photo to check. An album is not. The same camera gives you shots that sit small on a page and shots that run across two, and the pixels required differ greatly from slot to slot. This guide takes a 12 × 12 in square album, works out what each slot needs, and uses the [print resolution calculator](/tools/print-resolution-calculator) to choose which photos to check first. Albums are held close, so I calculate at 300 DPI.
 
-## Why album printing is fundamentally different from poster printing
+## The trouble spots are predictable
 
-A poster hangs on a wall and gets viewed from several feet away, so 150–200 DPI is plenty. An album is held in your hands and viewed up close, so 300 DPI is the baseline expectation. The forgiveness a low DPI gives you on a poster simply doesn't exist for an album. If one poster falls a little short, that's the only image you need to worry about — but an album has to clear the same bar across a dozen or more photos at once, from the cover through every spread, which is exactly why checking each candidate image individually before layout becomes a required step rather than an optional one.
+Not every photo in an album is big. Per slot at 300 DPI in a 12 × 12 in album, with a bleed of 0.125 in on every side:
 
-## A spread photo needs to be checked at the full spread size, not one page
+| Slot | Size (inches) | Pixels needed | Megapixels |
+|---|---|---|---|
+| 4 × 6 in small photo | 4 × 6 | 1200 × 1800 | 2.2MP |
+| Half a page | 12 × 6 | 3600 × 1800 | 6.5MP |
+| Full page (trim size) | 12 × 12 | 3600 × 3600 | 13.0MP |
+| Full page (with bleed) | 12.25 × 12.25 | 3675 × 3675 | 13.5MP |
+| Full spread (with bleed) | 24.25 × 12.25 | 7275 × 3675 | 26.7MP |
 
-This is the detail most people miss when prepping album files. If a photo spans a two-page spread, the target size you enter into the calculator isn't a single page's dimensions — it's the full spread. For a 12×12in square album, that means checking the spread at 24×12in, not 12×12in. A 6000×4000px (24MP) original cropped to a square leaves a maximum of 4000×4000px (16MP). That crop comfortably covers a single 12×12in page at 300 DPI, holding up to 13.3in — but stretch the same crop across a 24×12in spread and you need 7200px of width, roughly a 1.8x upscale from the 4000px you have, landing in the "moderate" tier. Any photo you're considering for a spread layout needs to be checked at the spread's full dimensions, not the single-page size.
+Small slots are fine under 6.5MP. The load rises at full pages and spreads. A spread needs 26.7MP, so even a 24MP camera original falls short before the crop to fit the shape makes it worse.
 
-## Check how much a square crop actually costs you
+## A spread is calculated at its full width
 
-Most camera sensors shoot at a 3:2 ratio, but many album designs lean square or near-square. Cropping a 6000×4000px photo to a square leaves you with only 4000×4000px, matching the shorter side — dropping a 24MP original to 16MP before you've even touched the composition. Add a further crop to tighten framing on a couple or a bouquet detail, and the pixels remaining can end up noticeably lower than expected. Any photo headed for a square crop is worth re-checking with its post-crop pixel dimensions plugged back into the calculator.
+A photo across two pages is sized to the opened spread, not one page. A 12 × 12 in album opens to 24 × 12 in, which at 300 DPI is 7200 × 3600 px (25.9MP). A 24 × 12 in spread is 2:1, so a 3:2 original of 6000 × 4000 px has to lose top and bottom, ending up at 6000 × 3000 px (18MP).
 
-## Bleed margin is part of the real resolution requirement
+Filling 7200 px from 6000 px is a 1.2× upscale, which falls in the calculator's first band (up to 1.3×). Put another way, printing without upscaling spreads 6000 px across 24 in, an effective 250 DPI. With bleed, at 24.25 in, it's about 247 DPI and a 1.21× factor.
 
-Most print labs require 0.125–0.25in of bleed beyond the trim line. For a 12×12in trim-size album, the actual image area you need to cover is closer to 12.25–12.5in once bleed is included. That difference disappears into the margin on a photo with resolution to spare, but on a spread image already sitting near the upscale threshold, it can be exactly what tips the result from "sufficient" into "minor." Enter the trim size plus your lab's bleed requirement into the calculator, not the trim size alone.
+The camera changes the margin. A 6960 × 4640 px body (about 32.5MP) cropped the same way is 6960 px wide, about 287 DPI across 24.25 in, a 1.05× factor. At 8192 × 5464 px (about 45MP) it's roughly 338 DPI and no upscaling is needed. On a spread, megapixels turn directly into headroom.
 
-## The mistake worth avoiding
+## Enter the cropped pixels in the calculator
 
-The most common mistake is checking only the handful of photos that look like obvious favorites and assuming the rest are fine because "the camera shoots 24MP." In practice, the resolution a given page actually needs varies a lot depending on whether it's a spread, how tightly it's cropped, and what the subject is — a detail shot of rings or a bouquet is usually cropped much tighter than a full scene. Prioritize checking the cover and the opening spread first, since those print the largest, and screen out anything borderline before it ever reaches your designer — that's the single most reliable way to avoid a round of rework.
+The calculator works from required pixels divided by available pixels, square-rooted, so it judges by pixel count only. A photo you will crop to a different ratio looks more comfortable than it really is if you enter the original. Entering the 6000 × 4000 (24MP) original against the 26.7MP requirement gives a factor of about 1.06×. But the 2:1 crop leaves 18MP, and the true factor is about 1.2×. For photos you plan to crop, enter the pixel dimensions after cropping. For the print size, use a custom size with the bleed added, not a preset.
 
-## Before you apply it: a checklist
+## What forgetting bleed does
 
-- For spread photos, enter the full spread size into the calculator (24×12in for a 12×12in album), not a single page's dimensions.
-- Calculate against the trim size plus your lab's bleed requirement, not the bare trim size.
-- For square or heavily cropped pages, re-enter the expected post-crop pixel count to recheck.
-- Check the cover and opening spread first — they print the largest and matter most.
-- Confirm whether the upscale factor is under 1.3x or over 2x to decide whether an AI upscaler or a different photo is the better call.
+Printers often ask for 0.125–0.25 in beyond the trim line. A 12 × 12 in page with bleed is 12.25 × 12.25 in, and the pixels needed go from 3600 to 3675, a difference of about 2 percent. For photos with margin to spare it won't show, but a spread photo already at the edge of an upscale band can cross over. Bleed specs vary by printer, so confirm before you fix the size.
+
+## Detail crops get their own check
+
+Ring and bouquet details are often cropped heavily from the original. Suppose a 6000 × 4000 original is cut to a 2000 × 2000 square for a full 12 × 12 in page. With bleed that page needs 3675 px, and you have 2000 px, a factor of about 1.84×. That is the second band (1.3–2×), where an AI upscaler is needed. Put the same crop into a half page (12 × 6 in, 3600 × 1800 px) and you need 3600 across against 2000, again about 1.8×, while a 4 × 6 in slot needs only 1200 × 1800, so 2000 px is plenty. The same picture gets a different verdict depending on where it sits.
+
+## Filtering candidates, in order
+
+1. Mark which photos run as spreads or full pages in the album layout.
+2. For those, enter the pixel dimensions after cropping.
+3. Enter the print size with bleed added and use 300 DPI.
+4. At 1.3× or less, leave as is; between 1.3× and 2×, use an upscaler; over 2×, consider a different photo.
+5. Check the photos used biggest, such as the cover and the first spread, before the others.
+
+A common editing rule is to keep faces off the center fold of a spread. It's a separate matter from resolution, but worth keeping in mind when choosing the crop.
+
+## Three questions for the printer
+
+Albums vary by printer. Before sending files, confirm the recommended DPI, the bleed size and the required color space. For color space see [sRGB vs Adobe RGB](/guides/color-space-srgb-vs-adobe-rgb), and for DPI decisions on large prints see [print resolution for posters](/guides/print-resolution-calculator-poster).

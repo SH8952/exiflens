@@ -1,4 +1,11 @@
-## 2026-12-01 — 영어 가이드 재작성 3차: 10편을 영어 독자 기준으로 새로 작성(번역 아님) (푸시 대기)
+## 2026-12-01 — 영어 가이드 재작성 4차: 10편을 영어 독자 기준으로 새로 작성(번역 아님) (푸시 대기)
+- 대상(공백 제외 분량): back-button-focus-explained(4,226), dof-calculator-landscape-sharpness(3,886), dof-calculator-portrait-background-blur(4,319), exif-remover-stock-photo-submission(4,210), how-to-add-exif-frame-to-photos(4,281), print-resolution-calculator-poster(3,852), print-resolution-calculator-album(3,682), storage-calculator-raw-vs-jpeg(4,005), storage-calculator-trip-planning(4,048), street-photography-exposure-settings(4,674). 모두 updatedAt 2026-12-01.
+- 방침: 1~3차와 같음(1인칭 사진가 어조, 영어 용어, 미터법+피트·인치 병기, 글마다 구조 변화). 한국어 재작성본의 검증된 수치와 구조를 사실 기준으로 삼음.
+- 사례: 영어 블로그에 이미 실린 내용만 인용(음식 사진 심도 약 3mm, 야간 조명 축제 R7 15mm f/11, 도시 거리 f/2.8 ISO100 1/320~1/4000초, 한낮 골목 약 3스탑, 블로그 프레임 설정). 새 경험담 없음.
+- 검증: MDX 컴파일 10/10, 링크 전부 존재, 금칙어 0, 박스 키워드 없음, tsc 오류 0. 재초점 어긋남·심도·과초점거리·흐림 원·인쇄 픽셀·스프레드 배율·용량 표·걷는 사람 번짐은 파이썬으로 재계산.
+- 백업: _backups/en-voice-batchFG_20261201_130246. 롤백: `git revert` 또는 백업 복원.
+
+## 2026-12-01 — 영어 가이드 재작성 3차: 10편을 영어 독자 기준으로 새로 작성(번역 아님) (푸시 완료)
 - 방침 변경: 사용자 지시로 이번부터 묶음 크기를 5편에서 10편으로 확대.
 - 대상(공백 제외 분량): avoiding-camera-shake-long-exposure(4,214), how-to-choose-a-tripod(4,306), filter-stacking-guide(4,787), graduated-nd-filter-guide(4,057), nd-filter-vs-polarizer-filter(4,323), exposure-calculator-nd-filter-long-exposure(4,221), macro-photography-basics(4,076), macro-depth-of-field-vs-standard-dof(4,224), macro-photography-diffraction-explained(3,703), the-exposure-triangle-explained(4,320). title·날짜·이미지는 그대로, description은 본문에 맞게 수정, updatedAt 2026-12-01.
 - 방침: 1·2차와 같음(1인칭 사진가 어조, 영어 용어, 미터법+피트·인치 병기, 글마다 구조 변화). 흔들림 글은 제목의 "7 Fixes"에 맞춰 7개 항목으로 구성.

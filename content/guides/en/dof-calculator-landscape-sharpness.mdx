@@ -1,7 +1,8 @@
 ---
 title: "Using the DoF Calculator for Front-to-Back Landscape Sharpness"
-description: "Focusing at infinity throws away half your usable depth of field, and stopping down past a certain aperture costs you sharpness instead of gaining it. Here's how to use hyperfocal distance and a depth of field calculator to get a landscape sharp from the foreground rock to the horizon."
+description: "Focusing at infinity wastes half your usable depth of field, and stopping down too far trades it for diffraction softness. How hyperfocal distance and a depth of field calculator get a landscape sharp from the foreground rock to the horizon."
 publishedAt: "2026-09-25"
+updatedAt: "2026-12-01"
 tags: ["dof-calculator", "landscape-photography", "hyperfocal-distance"]
 category: "Camera Basics & Exposure"
 image: "/guides/images/dof-calculator-landscape-sharpness.webp"
@@ -9,32 +10,54 @@ imageCredit: "Igor Karimov"
 imageCreditUrl: "https://unsplash.com/@ingvar_erik?utm_source=ExifLens&utm_medium=referral"
 ---
 
-Focus a wide-angle landscape shot at infinity, expecting maximum sharpness across the frame, and the foreground rock a meter from the lens still comes out visibly soft. That's not a lens flaw — it's a focusing mistake that throws away roughly half the depth of field the aperture is actually capable of delivering.
+I'll start with the number and explain it afterward: if you focus a 24mm lens at f/11 on infinity, a rock 1 m (3.3 ft) in front of you will not be sharp. Focus at about 1.77 m (5.8 ft) instead and it will be. Nothing about the lens changed; only where the focus was placed. The [depth of field calculator](/tools/dof-calculator) produces that 1.77 m figure from a sensor, a focal length and an aperture, and this guide covers where it comes from, how it moves with the settings, and how I use it in the field.
 
-## Why focusing at infinity wastes depth of field
+## What hyperfocal distance tells you
 
-Every lens and aperture combination has a hyperfocal distance: the closest focus point that still keeps the horizon acceptably sharp. Focus exactly at that distance and everything from about half the hyperfocal distance out to infinity lands in focus. Focus at infinity instead, and the near edge of the in-focus zone moves all the way out to the full hyperfocal distance itself — meaning the entire zone between half that distance and the full distance, which would have been sharp, is thrown away for no benefit, since infinity was already sharp either way.
+The hyperfocal distance (H) is the closest focus distance at which everything out to infinity still counts as acceptably sharp. The formula is H = focal length² ÷ (f-number × circle of confusion) + focal length, with the circle of confusion commonly set to 0.03 mm on full frame.
 
-## The numbers, at a typical landscape setup
+Focus at H and the sharp zone runs from half of H out to infinity. Focus at infinity and it runs only from H outward. The near limit moves from H/2 to H, so the stretch in between is thrown away for nothing.
 
-A 24mm lens at f/11 on full-frame has a hyperfocal distance of about 1.77m. Focus there, and everything from about 0.89m to infinity is acceptably sharp — comfortably covering a foreground rock or plant close to the lens. Focus at infinity with the same lens and aperture instead, and only things past 1.77m stay sharp, leaving anything nearer than that soft, including that same foreground rock.
+## The numbers by focal length and aperture
 
-## Aperture changes the hyperfocal distance more than intuition suggests
+Full frame, circle of confusion 0.03 mm. Each cell shows hyperfocal distance / near limit when focused at H, in meters.
 
-Stopping down does pull the hyperfocal distance closer, but the relationship isn't linear — it's roughly inverse to the f-number. The same 24mm lens has a hyperfocal distance of about 2.42m at f/8, drops to about 1.77m at f/11, and reaches about 1.22m at f/16. Going from f/8 to f/16 — two stops — nearly doubles how close your near-focus point can be, which is a bigger practical change than most photographers expect from "just stopping down a bit more."
+| Focal length | f/8 | f/11 | f/16 |
+|---|---|---|---|
+| 16mm | 1.08 / 0.54 | 0.79 / 0.40 | 0.55 / 0.27 |
+| 24mm | 2.42 / 1.21 | 1.77 / 0.88 | 1.22 / 0.61 |
+| 35mm | 5.14 / 2.57 | 3.75 / 1.87 | 2.59 / 1.29 |
+| 50mm | 10.47 / 5.23 | 7.63 / 3.81 | 5.26 / 2.63 |
 
-## The mistake of stopping down too far
+Three things stand out. Hyperfocal distance grows roughly with the square of focal length: 1.77 m at 24mm f/11 becomes 7.63 m (25 ft) at 50mm. One stop of stopping down shortens it to about 0.7×, and two stops roughly halves it. And a 16mm and a 50mm at the same aperture differ by close to a factor of ten, so the figure has to be rechecked whenever you change lenses.
 
-It's tempting to keep closing the aperture to push the hyperfocal distance even closer, but every lens has a point — typically somewhere around f/11 to f/16 on full-frame, often earlier on smaller sensors — past which diffraction starts softening the whole image, foreground and horizon alike. Gaining a few centimeters of near-focus margin at f/22 isn't worth it if the entire frame loses resolution to diffraction; see [our guide to diffraction and optimal aperture](/guides/diffraction-and-optimal-aperture) for where that limit typically falls on your format.
+## Putting it on a photo I've already shot
 
-## Using the calculator in the field
+In my [night light festival post](/blog/night-light-festival-photography-shutter-speed-aperture), the second photo was taken with a Canon EOS R7 at 15mm and f/11. On APS-C I use a circle of confusion of about 0.019 mm, so H = 15² ÷ (11 × 0.019) + 15 ≈ 1,092 mm, or about 1.09 m (3.6 ft). Focusing near 1.1 m would put the sharp zone from about 0.55 m to infinity, which is a useful starting point for a scene running from a winding path in the foreground to lights far away. The post doesn't record the actual focus distance, so this is a calculation with the same settings, not a claim about that shot.
 
-ExifLens's Depth of Field (DoF) & Hyperfocal Distance Calculator (/tools/dof-calculator) takes your sensor, focal length, and aperture and returns the hyperfocal distance directly, along with the near and far limits at whatever subject distance you enter. Rather than memorizing hyperfocal tables for every lens and aperture combination, check the number in the field, focus at (or just past) that distance — using a manual distance marker, back-button focus and recompose, or focusing on an object you estimate to be at that distance — and trust that both the foreground and the horizon will land inside the sharp zone. For the underlying formula and more worked examples, see [our hyperfocal distance guide](/guides/hyperfocal-distance-explained).
+## A foreground one meter away
 
-## One last checklist
+Take 24mm at f/11, so H = 1.77 m, with a flower 1 m away and mountains behind it. Focused at infinity, the near limit is 1.77 m and the flower falls outside. Focused at 1.77 m, the near limit is 0.88 m and both flower and mountains fit.
 
-- Focusing at infinity discards the near half of your available depth of field — focus at the hyperfocal distance instead.
-- Recalculate the hyperfocal distance for every aperture change; the relationship isn't linear, and two stops can nearly double your margin.
-- Don't stop down past your format's diffraction limit chasing a slightly closer near-focus point — you'll lose more sharpness than you gain.
-- A wider lens has a much closer hyperfocal distance than a longer one at the same aperture — recheck the number after a lens change.
-- Use a real foreground element (a rock, plant, or trail) at or beyond the calculated near limit to confirm focus before firing.
+If the distance matters less, you can focus closer, say 1.2 m. Near limit = H × s ÷ (H + s) and far limit = H × s ÷ (H − s) give about 0.72 m to about 3.7 m (12 ft). The flower is safer, but anything beyond 3.7 m is outside the zone. Where you put focus depends on which of the two you can't afford to lose.
+
+## How far to trust these figures
+
+0.03 mm assumes an ordinary viewing size. For large prints or inspecting at 100 percent, people use half of that, about 0.015 mm, and then the 24mm f/11 hyperfocal distance becomes roughly 3.5 m (11.5 ft) rather than 1.77 m. The same photo is judged by a different standard depending on how it's viewed.
+
+Also, focusing at H leaves infinity on the very edge of the acceptable zone. If a far ridge needs to be the sharpest part, focus a little beyond H, accepting that the near limit moves out slightly.
+
+## Does stopping down further fix it?
+
+It's tempting to go to f/22 to pull the near limit closer. Diffraction then softens the whole frame, and the loss in overall resolution often outweighs the few centimeters gained, sooner on smaller sensors. [Diffraction and optimal aperture](/guides/diffraction-and-optimal-aperture) covers where that limit sits.
+
+## How I apply it on location
+
+1. Estimate the distance to the nearest foreground element you want sharp, by eye or by paces.
+2. Enter focal length and aperture into the calculator or the [hyperfocal table](/tools/dof-hyperfocal-table) and read the near limit. If the foreground is closer than that, stop down or change the composition.
+3. Focus near the hyperfocal distance (manual focus, or back-button focus and then recompose), then zoom in on the image and check both the foreground and the distance.
+4. If one frame can't cover it, shoot the foreground and the far scene separately and blend them.
+
+## Calculation basis
+
+H = f² ÷ (N × c) + f, near limit = H ÷ 2 when focused at H, c = 0.03 mm for full frame and about 0.019 mm for APS-C. The formulas and more examples are in the [hyperfocal distance guide](/guides/hyperfocal-distance-explained).

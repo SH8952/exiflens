@@ -1,7 +1,8 @@
 ---
 title: "Using the EXIF Remover Before Stock Photo Submission"
-description: "Adobe Stock and Shutterstock's published guidelines focus on image quality and IP ownership and say nothing about whether embedded GPS coordinates or camera metadata survive into a buyer's download. Here's why selective removal — not full removal — is the safer habit for contributor files."
+description: "Contributor guidelines for stock agencies cover image quality and rights in detail, but what happens to GPS and camera metadata inside the file varies by agency. Why selective removal is often the safer habit, and how to clean a whole set with the EXIF remover."
 publishedAt: "2026-10-02"
+updatedAt: "2026-12-01"
 tags: ["EXIF remover", "stock photography", "metadata privacy"]
 category: "EXIF & Sharing"
 image: "/guides/images/exif-remover-stock-photo-submission.webp"
@@ -9,32 +10,60 @@ imageCredit: "William Bayreuther"
 imageCreditUrl: "https://unsplash.com/@wbayreuther?utm_source=ExifLens&utm_medium=referral"
 ---
 
-Most contributor guidelines from agencies like Adobe Stock and Shutterstock walk through technical quality standards and intellectual property ownership in detail, but neither publishes anything about what happens to the metadata already embedded in your file once it's accepted. That silence means the decision of what stays in the file is yours to make before upload, not something the platform's review process takes care of for you. The [EXIF Remover](/tools/exif-remover) processes files entirely in your browser, and for stock submissions specifically, which fields you choose to strip matters more than it does for a casual social post.
+Before a set goes up to a stock site, someone has to decide what stays inside the files. Agency contributor guides spend most of their words on technical quality and rights, and how embedded GPS or camera data is handled can differ from one agency to the next. So the sensible move is to decide for yourself what each file carries before it leaves your computer. This guide uses this site's [EXIF remover](/tools/exif-remover) to walk through what to check.
 
-## GPS coordinates are the sharper risk in location-based stock work
+## Location is the first problem
 
-A lifestyle shoot in someone's kitchen, a real estate interior set, or a "local market" travel series all embed GPS coordinates precise to within a few meters — accurate enough to identify a specific house or business, not just a city. Unlike a public landmark, these are often private addresses that a homeowner, client, or business never agreed to have attached to a file now being distributed to unknown buyers. Running a batch through the tool's "Remove GPS location only" option before your submission session strips just the coordinates without touching the rest of the file.
+A lifestyle shot in someone's kitchen, a real estate interior set, a series from a neighborhood market: each frame may carry coordinates accurate to a few meters, precise enough to point at one house or shop. The owner never agreed to that location traveling with a file that goes to unknown buyers. How precise your photos' coordinates are, and who can read them, is in [GPS data in photos](/guides/gps-data-in-photos-privacy).
 
-## Keep the copyright and caption data — this is where stock differs from social media
+## Three ways to use the tool
 
-For a social media upload, stripping everything is usually fine. For a stock submission, it isn't: your embedded IPTC copyright notice and caption are what ties a license-tracking dispute back to you as the original creator, and most agencies preserve contributor-supplied IPTC fields rather than overwriting them. Turning off "Remove GPS location only" would wipe that out along with the location data, so leaving that toggle on and skipping full removal is the one decision that matters most for this specific use case.
+Knowing the options exactly makes the choice easy.
 
-## Prep a submission batch in passes, not one file at a time
+| Goal | Setting | Result |
+|---|---|---|
+| Delete only the coordinates; keep camera, lens and exposure data | Turn on "Remove GPS location only" (JPEG only) | Only GPS coordinates are removed |
+| Remove location reliably but keep copyright information | Turn off GPS-only, turn off "Remove IPTC" | EXIF and XMP removed, IPTC kept |
+| Strip everything | Default (Remove IPTC on) | EXIF, XMP, IPTC and comments all removed |
 
-A 60-image travel set doesn't need to go through the tool one photo at a time — up to 20 files can be processed together and downloaded as a single ZIP, so a 60-image set is three batches rather than sixty individual uploads before you even open the contributor portal. Running this pass before uploading means every file in the batch reaches the submission queue with the same metadata treatment, instead of catching a few stragglers after the fact.
+"Remove IPTC" is on by default. If you want copyright notices and captions stored in IPTC to stay, turn it off yourself. Some editing programs copy GPS coordinates into XMP as well, so for a reliable wipe of location, use full removal rather than GPS-only. If your copyright line lives in XMP, it can disappear along with everything else, so open a result file and confirm that what should remain is still there.
 
-## Stripping metadata here doesn't add a technical-rejection risk
+## Batches
 
-Agencies that reject submissions for technical reasons are checking focus, noise, and compression artifacts — and a tool that recompresses your JPEG while removing metadata can introduce exactly those artifacts into a file that was otherwise clean. This tool only trims the metadata region byte by byte and never touches the pixel data, so running every file through it before submission doesn't put technical approval at any added risk.
+A 60-photo travel set doesn't need to be done one image at a time. The tool handles up to 20 images at once and returns a single ZIP, so 60 files is three batches. Processing everything with the same settings before upload leaves every file in the same state and cuts the risk of missing a few and having to redo them later.
 
-## HEIC exports need converting first
+## What gets removed depends on the format
 
-ProRAW and HEIC, the default capture formats on many phones, aren't supported yet — files in either format show up as unrecognized. Switching the camera's capture format to JPEG, or re-exporting through "Most Compatible" before the batch, avoids finding this out mid-submission-prep when you're already a dozen files in.
+In JPEG, the segments holding EXIF and XMP, the IPTC segment and text comments are removed. The JFIF header and the ICC color profile are left alone, so colors don't change after processing. In PNG, text chunks, EXIF chunks and modification-time data go; in WebP, the EXIF and XMP chunks go. Since stock images mustn't shift in color, it's worth knowing the profile is retained.
 
-## Field checklist
+After processing, each photo shows what was removed, sorted into camera and lens info, shooting settings, GPS location, capture date and time, and other EXIF/XMP data, plus how much the file shrank.
 
-- Use "Remove GPS location only" for stock submissions — not full removal — so copyright and caption IPTC data survive.
-- Treat metadata removal as your own responsibility; published contributor guidelines don't document whether it happens automatically.
-- Batch up to 20 files at a time and download them as one ZIP before a submission session.
-- Run the tool before uploading, not after a rejection, since it doesn't recompress and won't affect technical review.
-- Convert HEIC/ProRAW captures to JPEG first if the tool shows them as unsupported.
+## Image quality doesn't change
+
+A tool that re-compresses JPEGs while stripping metadata can add new compression artifacts to a clean file. This one doesn't re-encode. It cuts the metadata segments at the byte level and copies the pixel data unchanged, so the image looks the same before and after. The result screen shows the size change and the removed items.
+
+## Cleaning a 60-photo set
+
+1. Leave the original folder untouched and make a separate folder for the submission copies. The originals keep their GPS and shooting data in case you need them.
+2. Upload in three groups of 20. Each photo shows whether it carries camera info and GPS.
+3. Count the files with location data and choose the option: remove only coordinates and keep shooting info, or remove location thoroughly.
+4. Download the ZIP and unpack it into the submission folder.
+5. Re-upload a few random files to the analysis tool and confirm the GPS fields are empty.
+
+Skipping the last step can hide a settings slip that left coordinates in some files. Reopening a handful takes a minute and removes the doubt.
+
+## Check the agency's own rules
+
+Contributor guidelines differ and change. Whether the agency reads titles and keywords from file metadata, or reads IPTC data at all, varies. Check the guidance for the agency you're uploading to before you decide what to keep. This guide isn't about what an agency does with files; it's about deciding what state your files are in before they leave you.
+
+## When to convert to JPEG first
+
+The supported formats are JPEG, PNG and WebP. HEIC, the default on iPhones, and TIFF are not supported and show as unprocessable. Switch the camera app to JPEG, or export with a compatibility option before running the batch, and you avoid finding that out halfway through. All processing happens in the browser and photos are never sent to a server.
+
+## Before you upload
+
+1. See which files carry location data from the display before processing.
+2. Decide whether to keep copyright and caption data and set "Remove IPTC" accordingly.
+3. Process in batches of 20 and download the ZIP.
+4. Open one result file and confirm what should remain and what should be gone.
+5. Upload the cleaned copies and leave the originals alone. The tool gives you new files to download, so the originals are never modified.
