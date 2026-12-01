@@ -1,4 +1,4 @@
-## 2026-12-01 — 스페인어 가이드 재작성 3차(마지막): 9편을 스페인어권 독자 기준으로 새로 작성(번역 아님) — 스페인어 39편 완료 (푸시 대기)
+## 2026-12-01 — 스페인어 가이드 재작성 3차(마지막): 9편을 스페인어권 독자 기준으로 새로 작성(번역 아님) — 스페인어 39편 완료 (푸시 완료)
 - 대상: print-resolution-calculator-poster, print-resolution-calculator-album, storage-calculator-raw-vs-jpeg, storage-calculator-trip-planning, street-photography-exposure-settings, studio-lighting-basics, timelapse-calculator-interval-shooting, timelapse-calculator-storage-planning, white-balance-explained. 모두 updatedAt 2026-12-01, 제목·설명 새로 작성(단어 수 947~1,126).
 - 방침: 1·2차와 동일. 포스터는 50×70·70×100 cm, A2·A1 기준으로 환산(파이썬으로 픽셀 수 검증), 앨범은 30×30 cm·재단 여백 3 mm로 새로 계산, 화이트밸런스는 전구 라벨(cálida 2700K·neutra 4000K·fría 6500K) 추가.
 - 박스: 의도된 박스 없음.
