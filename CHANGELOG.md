@@ -1,4 +1,12 @@
-## 2026-12-01 — 일본어 가이드 재작성 2차: 15편을 일본어 독자 기준으로 새로 작성(번역 아님) (푸시 대기)
+## 2026-12-01 — 일본어 가이드 재작성 3차(마지막): 9편을 일본어 독자 기준으로 새로 작성(번역 아님) — 일본어 39편 완료 (푸시 대기)
+- 대상(공백 제외 글자 수): print-resolution-calculator-poster(2,529), print-resolution-calculator-album(2,533), storage-calculator-raw-vs-jpeg(2,370), storage-calculator-trip-planning(2,429), street-photography-exposure-settings(2,874), studio-lighting-basics(2,393), timelapse-calculator-interval-shooting(2,591), timelapse-calculator-storage-planning(2,491), white-balance-explained(2,679). 모두 updatedAt 2026-12-01, 제목·설명 일본어로 새로 작성. 2차 상태도 "푸시 완료"로 갱신.
+- 방침: 1·2차와 같음. 영어 재작성본의 검증된 수치를 사실 기준으로 삼아 일본어 독자용으로 새로 씀(です・ます체, 미터법 위주). 포스터는 A2·A1 등 센티미터/A판 기준으로 환산, 앨범은 재단 여백 약 3mm, 스냅 글은 일본 상용 전원 주파수(동일본 50Hz·서일본 60Hz)에 따른 전자셔터 줄무늬 주의, 화이트밸런스는 일본 조명 표기(주광색·주백색·전구색 ≒ 6,500K·5,000K·3,000K) 추가.
+- 사례: 일본어 블로그에 이미 있는 글만 인용(거리 스냅 6장·한낮 골목 8장, 같은 사진 두 가지 보정, 눈 오는 밤). 새 경험담 없음.
+- 박스: 의도된 박스 없음(박스 키워드 0).
+- 검증: MDX 컴파일 9/9, 링크 전부 존재, 금칙어 0, tsc 오류 0. 수치(해상도·확대율·용량·역제곱·미레드·힐스 범위) 재계산 일치.
+- 백업: _backups/ja-voice-batch3_20261201_133807. 롤백: `git revert` 또는 백업 복원.
+
+## 2026-12-01 — 일본어 가이드 재작성 2차: 15편을 일본어 독자 기준으로 새로 작성(번역 아님) (푸시 완료)
 - 대상(공백 제외 글자 수): avoiding-camera-shake-long-exposure(2,342), how-to-choose-a-tripod(2,439), filter-stacking-guide(2,727), graduated-nd-filter-guide(2,300), nd-filter-vs-polarizer-filter(2,399), exposure-calculator-nd-filter-long-exposure(2,633), macro-photography-basics(2,331), macro-depth-of-field-vs-standard-dof(2,443), macro-photography-diffraction-explained(2,183), the-exposure-triangle-explained(2,641), back-button-focus-explained(2,401), dof-calculator-landscape-sharpness(2,260), dof-calculator-portrait-background-blur(2,429), exif-remover-stock-photo-submission(2,479), how-to-add-exif-frame-to-photos(2,561). 모두 updatedAt 2026-12-01, 제목·설명 일본어로 새로 작성. 1차 상태도 "푸시 완료"로 갱신.
 - 방침: 1차와 같음. 영어 재작성본의 검증된 수치를 사실 기준으로 삼아 일본어 독자용으로 새로 씀(です・ます체, 미터법만 사용, ft/in 제거, 일본어 UI 표기(「GPS位置情報のみ削除」「IPTCを削除」 등)에 맞춤).
 - 사례: 일본어 블로그에 이미 있는 글만 인용(밤 조명 축제 8초·25초, 건축 실내 1/2초 손각, 실내 F1.4 카페, 음식 접사 0.21배·약 3mm).
