@@ -65,6 +65,7 @@ export const BLOG_TO_GUIDES: Record<string, string[]> = {
   ],
   "food-photography-tips-full-shot-to-close-up-distance-composition": [
     "macro-photography-basics",
+    "macro-depth-of-field-vs-standard-dof",
     "understanding-depth-of-field",
   ],
   "harsh-midday-sunlight-alley-photography-exposure": [

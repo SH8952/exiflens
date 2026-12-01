@@ -1,4 +1,13 @@
-## 2026-12-01 — 애드센스 준비 3차-3: 짧은 한국어 가이드 5개 심화 + 말투·구조 재작성 (푸시 대기)
+## 2026-12-01 — 애드센스 준비 3차-4: 가이드 5개 말투·구조 재작성 + 수치 정정 (푸시 대기)
+- 대상(공백 제외 현재 분량): filter-stacking-guide(2,943), macro-depth-of-field-vs-standard-dof(2,622), storage-calculator-trip-planning(2,325), macro-photography-basics(2,425), timelapse-calculator-interval-shooting(2,523). 같은 기준(합니다체, 질문·숫자·단계, 글마다 구조·소제목·마무리 다르게)으로 본문 전체를 다시 씀.
+- 새 내용은 계산·공식·도구 실제 동작만 사용: 필터 두께별 모서리 빛 이동 거리(d×tan 화각 절반) 표, 스탑 합산(ND 6스탑+CPL 1~2스탑 → 약 3~4초), 유리면 반사 약 4퍼센트 계산, 매크로 심도 식 2Nc(1+m)/m²와 배율별 표, 실효 조리개·회절 번짐(1:1 f/11 약 29.5㎛), 1:1 흔들림 0.1mm = 약 17화소, 일수·형식별 용량 표(JPEG 8/RAW 30/무압축 65MB, 1GB=1,000MB), 10Mbps 63GB ≈ 14시간, 타임랩스 매수·간격·셔터 각도 비율 표(30/70퍼센트 기준).
+- 직접 촬영 사례(블로그에 이미 쓴 내용만): macro-photography-basics·macro-depth-of-field 가이드에 음식 사진 글(R7, RF15-35mm, 최대 배율 0.21, F2.8, 심도 약 3mm)을 연결. guide-blog-links.ts의 해당 블로그 항목에 macro-depth-of-field-vs-standard-dof 추가.
+- 정정: macro-depth-of-field "1:1 f/11에서 1mm에 훨씬 못 미침"은 풀프레임에서는 약 1.3mm로 틀려서 수정(APS-C는 약 0.84mm). storage-trip 가이드의 "백업 포함 126GB를 256GB 카드 한 장"은 카드와 백업 장치를 섞은 설명이라 카드(원본)와 백업 장치(총량)를 구분해 다시 씀. timelapse 가이드의 "셔터가 간격의 1/3이면 시네마틱"은 계산기 기준(30~70퍼센트, 50퍼센트=180도)에 맞게 수정하고 입력 단위(간격 초, 총 촬영 시간 분)를 계산기에 맞춤. "저희 계산기" 홍보 문장 삭제.
+- 외부 출처: filter-stacking에 Cambridge in Colour ND 글(이전에 열어 확인한 링크) 1개. 나머지는 계산 근거를 글 안에 명시.
+- 검증: MDX 컴파일 5/5, 내부 링크 전부 존재, 박스 키워드 없음, 번역투 0, tsc 오류 0, frontmatter(제목·날짜·이미지) 변동 없음. (localhost 확인 후 푸시)
+- 백업: _backups/voice-batchD_20261201_084009. 롤백: `git revert` 또는 백업 복원.
+
+## 2026-12-01 — 애드센스 준비 3차-3: 짧은 한국어 가이드 5개 심화 + 말투·구조 재작성 (푸시 완료 c3ff252, 라이브 확인)
 - 대상(공백 제외 분량 전→후): astro-calculator-milky-way-planning(1,284→2,490), gps-data-in-photos-privacy(1,415→2,416), astro-calculator-npf-rule(1,488→2,733), astrophotography-camera-settings-night-sky(1,506→2,453), exif-remover-stock-photo-submission(1,519→2,293). 가장 짧은 글부터.
 - 새 내용은 계산·공식·일반 원리·도구 실제 동작만 사용: 은하 중심 남중 고도(90−37−29=약 24도)와 달마다 약 2시간씩 빨라지는 가시 시각, 500 법칙 vs NPF 룰 초점거리별 표(14/20/24/35mm, 픽셀 피치 6.0·3.8㎛), 별 이동 픽셀 수 계산(초당 약 15초각), 좌표 소수 자릿수별 정밀도(11m/1.1m), EXIF 제거 도구 옵션 표(GPS만 제거/IPTC 제거 토글, 형식별 제거 영역, 20장·ZIP, 색상 프로파일 유지).
 - 정정: exif-remover 가이드의 "전체 제거 시 IPTC 사라짐" 설명이 옵션과 어긋나 있어서 실제 도구 동작(IPTC 제거 기본 켜짐, 끄면 유지, GPS만 제거는 JPEG 한정이고 XMP에 남은 GPS 가능)에 맞게 다시 씀. 에이전시가 메타데이터를 어떻게 처리한다는 단정 문장 삭제.
