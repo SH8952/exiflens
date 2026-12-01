@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Globe, Rss } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { VisitorCounter } from "@/components/visitor-counter";
+import { DevViewportToggle } from "@/components/dev-viewport-toggle";
 import { ShareButton } from "@/components/share-button";
 import { SITE_URL } from "@/lib/seo";
 
@@ -35,7 +36,11 @@ export function SiteFooter() {
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-6 text-sm text-muted-foreground">
         <div className="flex flex-col items-center justify-between gap-2 sm:flex-row">
           <p>© {year} {t("brand")}. {t("rights")}</p>
-          <VisitorCounter />
+          <div className="flex items-center gap-3">
+            <VisitorCounter />
+            {/* 개발자 전용(npm run dev 에서만 표시): PC/모바일 화면 전환 */}
+            <DevViewportToggle />
+          </div>
         </div>
         <div className="flex flex-col items-center justify-between gap-3 border-t border-border/60 pt-4 sm:flex-row">
           <nav

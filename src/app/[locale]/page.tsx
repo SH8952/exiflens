@@ -72,15 +72,20 @@ export default async function HomePage({
         <NdCalculatorCard />
       </section>
 
-      {/* Privacy note: placed right under the EXIF/ND section, above the gear recommendations (moved up from below the ad zone on 2026-11-22). */}
+      {/* Privacy note: placed right under the EXIF/ND section (moved up from below the ad zone on 2026-11-22). */}
       <p className="-mt-4 text-center text-xs text-muted-foreground">
         {t("privacyNote")}
       </p>
 
-      {/* Gear recommendation (Coupang/AliExpress) → related tools (FlyDroneMap): restored to the original spot right after the ND calculator section on 2026-11-03 (was temporarily moved to the page bottom on 2026-10-02 during the AdSense review). */}
-      <GearRecommendationSection locale={locale} />
+      {/* Section 5: crawlable usage text (AdSense/SEO checklist item 2). FAQ now lives on its own /faq page.
+          2026-12-01 순서 변경(석한님 요청): 사용법 → 관련 도구(FlyDroneMap) → 장비 추천. 이전에는 장비 추천 → 관련 도구 → 사용법
+          (장비 추천은 2026-11-03 에 ND 계산기 바로 아래 원래 자리로 되돌렸던 것). 되돌리려면 이 세 블록의 순서를 다시 바꾼다. */}
+      <HomeUsageSection />
 
       <CrossLinkFlyDroneMap locale={locale} />
+
+      {/* Gear recommendation (Coupang/AliExpress) */}
+      <GearRecommendationSection locale={locale} />
 
       <AdZone
         id="mid-content"
@@ -88,9 +93,6 @@ export default async function HomePage({
         size="300×250"
         className="max-w-[300px]"
       />
-
-      {/* Section 5: crawlable usage text (AdSense/SEO checklist item 2). FAQ now lives on its own /faq page. */}
-      <HomeUsageSection />
 
       {/* Section 6: guide article highlights — homepage text/link richness for AdSense re-review. Picks 6 guides at random on every request. */}
       <HomeGuideHighlights locale={locale} />

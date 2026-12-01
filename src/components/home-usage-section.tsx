@@ -72,20 +72,20 @@ export async function HomeUsageSection() {
       <h2 className="text-xl font-semibold tracking-tight">
         {t("usageTitle")}
       </h2>
-      <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ol className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
         {steps.map((step, i) => {
           const Icon = STEP_ICONS[Math.min(i, STEP_ICONS.length - 1)];
-          // 단계 수가 홀수·3으로 나눠 1개가 남으면(예: 7개) 마지막 카드를 가로 전체로 펼쳐 빈칸을 없앤다.
-          const spanLast =
-            i === steps.length - 1 &&
-            steps.length % 2 === 1 &&
-            steps.length % 3 === 1;
+          // 모바일·태블릿은 2열, PC는 3열. 단계 수가 홀수(예: 7개)면 2열에서, 3으로 나눠 1개가 남으면 3열에서
+          // 마지막 카드를 가로 전체로 펼쳐 빈칸을 없앤다(2026-12-01 모바일 2열 배치).
+          const isLast = i === steps.length - 1;
+          const spanLastTwo = isLast && steps.length % 2 === 1;
+          const spanLastThree = isLast && steps.length % 3 === 1;
           return (
             <li
               key={i}
-              className={`flex flex-col gap-3 rounded-xl border border-border bg-card p-5 ${
-                spanLast ? "sm:col-span-2 lg:col-span-3" : ""
-              }`}
+              className={`flex flex-col gap-2 rounded-xl border border-border bg-card p-3 sm:gap-3 sm:p-5 ${
+                spanLastTwo ? "col-span-2" : ""
+              } ${spanLastThree ? "lg:col-span-3" : "lg:col-span-1"}`}
             >
               <div className="flex items-center justify-between">
                 <span
@@ -102,7 +102,7 @@ export async function HomeUsageSection() {
                 <h3 className="text-sm font-semibold text-foreground">
                   {step.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">
+                <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
                   {splitSentences(step.body, locale).map((sentence, k) => (
                     <span key={k} className="block">
                       {sentence}
