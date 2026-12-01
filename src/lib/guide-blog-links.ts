@@ -16,6 +16,7 @@ export const BLOG_TO_GUIDES: Record<string, string[]> = {
     "avoiding-camera-shake-long-exposure",
     "dof-calculator-landscape-sharpness",
     "exposure-calculator-night-photography",
+    "how-to-choose-a-tripod",
   ],
   "indoor-photography-fast-aperture-lens": [
     "low-light-noise-reduction-settings",
@@ -41,6 +42,7 @@ export const BLOG_TO_GUIDES: Record<string, string[]> = {
     "image-stabilization-explained",
     "wide-angle-vs-telephoto-focal-length",
     "panorama-photography-settings",
+    "how-to-choose-a-tripod",
   ],
   "autumn-scenery-photography-subjects-settings": [
     "dof-calculator-landscape-sharpness",
@@ -74,6 +76,7 @@ export const BLOG_TO_GUIDES: Record<string, string[]> = {
     "using-exposure-compensation",
     "understanding-dynamic-range",
     "exposure-bracketing-hdr-basics",
+    "street-photography-exposure-settings",
   ],
   "ordinary-street-photos-travel-memories-street-photography": [
     "street-photography-exposure-settings",
