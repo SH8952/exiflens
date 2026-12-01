@@ -1,7 +1,8 @@
 ---
 title: "The Exposure Triangle Explained: Why the Same Brightness Can Look Completely Different"
-description: "ISO, aperture, and shutter speed trade against each other in a shared unit called a stop. Here's how that trade actually works, with real numbers, and how to decide which corner to set first."
+description: "ISO, aperture and shutter speed share one unit, the stop. How the trade works with real numbers, equal-brightness combinations that look different, an indoor example, and which corner to set first."
 publishedAt: "2026-09-05"
+updatedAt: "2026-12-01"
 tags: ["exposure-triangle", "camera-basics", "exposure"]
 category: "Camera Basics & Exposure"
 image: "/guides/images/the-exposure-triangle-explained.webp"
@@ -9,32 +10,64 @@ imageCredit: "Elien"
 imageCreditUrl: "https://unsplash.com/@elienated?utm_source=ExifLens&utm_medium=referral"
 ---
 
-If you've ever closed your aperture from f/4 to f/8 and watched the shot go dark, that wasn't a mistake on your part — it's proof that ISO, aperture, and shutter speed aren't three independent dials. Each one does a different job (sensor sensitivity, the size of the hole light passes through, and how long the sensor is exposed to it), but together they add up to a single number: the total amount of light that reaches the sensor. Move one, and one of the other two has to move too, or the exposure shifts.
+Closed the aperture from f/4 to f/8 and the picture went dark? Nothing's wrong, and you can predict how dark. f/4 to f/8 is 2 stops, so a quarter as much light arrives. To keep the same brightness, slow the shutter from 1/500 s to 1/125 s, or raise ISO from 400 to 1600. This guide follows how ISO, aperture and shutter speed trade in one common unit, and what each trade does to the picture.
 
-## Stops: the shared currency
+## Three numbers, one scale
 
-The reason three settings measured in totally different units — ISO as a plain number, aperture as an f-value, shutter speed in seconds — can be swapped for each other is that all three change the amount of light in the same unit: a stop, meaning a doubling or halving of light. Slow the shutter from 1/500s to 1/250s and you double the light (one stop). Open the aperture from f/8 to f/5.6 and you also double it (one stop). Raise ISO from 400 to 800 and the sensor's effective sensitivity doubles too (one stop). Because all three speak the same currency, a stop lost on one side can be paid back on either of the other two.
+Aperture is an f-number, shutter speed is in seconds and ISO is a sensitivity number, so they look like different units. All three use the same step: one stop doubles or halves the light. Stepping toward brighter, one stop at a time:
 
-## A real example: matching exposure for a portrait on an overcast day
+| | Base | +1 stop | +2 stops | +3 stops |
+|---|---|---|---|---|
+| Aperture | f/8 | f/5.6 | f/4 | f/2.8 |
+| Shutter speed | 1/500 s | 1/250 s | 1/125 s | 1/60 s |
+| ISO | 100 | 200 | 400 | 800 |
 
-Say you're shooting a portrait outdoors on a cloudy afternoon and land on f/4, 1/500s, ISO 400 for a correct exposure. Then a kid starts running through the frame and you want to freeze the motion harder, so you bump the shutter to 1/2000s — four times faster, or two stops less light. You now need to find two stops somewhere else. You could open the aperture from f/4 to f/2 (two stops), or raise ISO from 400 to 1600 (two stops). Both land at the same final brightness, but the results look nothing alike: opening the aperture blurs the background further, while raising ISO keeps the background blur unchanged but adds visible noise to the image.
+The aperture numbers look odd because light passing through scales with the area of the opening, which goes with the diameter squared. Each time the f-number grows by about 1.4 (the square root of 2), the area halves: f/4 to f/5.6 is one stop and f/8 is two. Cameras also have 1/3-stop values, like f/3.2 and f/3.5 between f/2.8 and f/4.
 
-## Which corner to set first depends on the genre
+## Many combinations give the same brightness
 
-The order in which you pick the three settings depends on what you're shooting. For fast subjects — sports, wildlife — lock shutter speed first (often 1/1000s or faster) and let the other two follow. Portrait photographers usually set aperture first (f/1.8–f/2.8) because it controls background blur, the thing they care about most. Landscape photographers narrow the aperture to around f/8–f/11 so the whole frame stays sharp, then balance shutter speed and ISO to match. If you have a tripod, you can push shutter speed as slow as you need and keep ISO pinned at 100; handheld, you generally need to respect a shutter-speed floor of roughly 1 over your lens's focal length in seconds to avoid camera shake, and that floor takes priority over everything else.
+Say the exposure on an overcast day is right at f/4, 1/500 s, ISO 400. Every row below is the same brightness:
 
-## The common mistake: chasing the lowest possible ISO no matter what
+| Aperture | Shutter | ISO | What changes versus the base |
+|---|---|---|---|
+| f/4 | 1/500 s | 400 | Base |
+| f/2.8 | 1/1000 s | 400 | Blurrier background, motion more frozen |
+| f/2 | 1/2000 s | 400 | Near-maximum blur and freezing power |
+| f/5.6 | 1/250 s | 400 | More depth, slight motion blur |
+| f/8 | 1/125 s | 400 | Lots of depth, motion may blur, tripod helps |
+| f/8 | 1/500 s | 1600 | Same shutter, ISO raised to make up the smaller aperture |
+| f/4 | 1/2000 s | 1600 | Same background blur, motion frozen, more noise |
 
-"Lower ISO is always better" is true in isolation, but photographers who apply it rigidly in low light — insisting on ISO 100–200 indoors — often end up with a shutter speed dragging down to 1/15s and a blurred frame. Motion blur can't be fixed in post; noise from a higher ISO usually can be reduced substantially with noise-reduction tools or careful editing. In dim conditions, accepting some noise to protect your shutter speed is almost always the better trade. The opposite mistake also happens: leaving Auto ISO's ceiling set too high (6400 or 12800), which lets the camera push ISO further than it needs to and quietly gives up an opportunity to use a more favorable aperture or shutter speed instead.
+The top four rows only trade aperture and shutter, so background and motion look different. The bottom two bring ISO in as well, so noise changes too. "Same brightness, different picture" refers to exactly this table.
 
-## Working the triangle through camera modes
+## Checking it against my indoor post
 
-Aperture Priority (Av/A) lets you fix the aperture and hands the camera the job of picking a matching shutter speed; Shutter Priority (Tv/S) does the reverse. Full Manual (M) means setting all three yourself, watching the meter to judge the result. Whichever mode you shoot in, the underlying math is the same — and opening the EXIF data on a shot afterward tells you exactly which combination the camera actually landed on, which makes it much faster to reproduce a look you liked the next time you're in a similar scene.
+In my [indoor photography and fast lens post](/blog/indoor-photography-fast-aperture-lens) there's a cafe photo at F1.4, ISO 50, 1/200 s, and an overview shot from the same cafe at F5.6, ISO 50, 1/10 s. ISO matches, so compare aperture and shutter. F5.6 to F1.4 is exactly 4 stops; 1/10 s to 1/200 s is 20×, about 4.3 stops. The difference is about a third of a stop, so the brightness is nearly equal. One picture used a small aperture and a long shutter; the other opened wide with a short shutter. The post uses that to show how differently one room can be shot.
 
-## Field checklist
+## Let the subject decide what to set first
 
-- In low light, a bit of noise beats a blurred frame — don't be afraid to raise ISO.
-- Handheld, keep your shutter speed at or above 1 over your lens's focal length in seconds.
-- Set aperture first when background blur matters most; set shutter speed first when freezing motion matters most.
-- If you use Auto ISO, cap its ceiling deliberately for the conditions you're shooting in.
-- When a shot turns out well, check its ISO, aperture, and shutter speed in the EXIF data so you can repeat the combination.
+Setting all three at once is hard. Fix one and use the others for brightness.
+
+For fast subjects, start with shutter. To freeze a running child or animal you often need 1/1000 s or faster, and the rest follow. For portraits, how blurred the background should be comes first, so keep aperture near f/1.8 to f/2.8. In landscapes the whole frame has to be sharp, so stop down to f/8 to f/11 and use shutter and ISO for brightness.
+
+Handheld, shutter has a lower limit. Around 1 over the focal length in seconds is where shake starts to show, so about 1/50 s at 50mm. Stabilization gives more room ([image stabilization](/guides/image-stabilization-explained)). On a tripod that limit disappears and ISO can drop to 100.
+
+## When raising ISO is the better choice
+
+"Keep ISO as low as possible" can hurt in dim light. If f/2.8, ISO 100 reads 1/15 s, raising ISO to 800, 3 stops, takes the shutter to about 1/125 s (1/15 s plus 3 stops is roughly 1/120 s). A shot blurred by shake can't be rescued in editing, whereas noise can be reduced to some degree. In dark conditions, giving up a little ISO for shutter speed is generally the safer trade.
+
+On the other hand, with Auto ISO and a maximum of 12800, the camera may leave the shutter slow and push ISO up. Set a ceiling that suits what you're shooting. Noise handling in low light is in [low-light noise reduction](/guides/low-light-noise-reduction-settings).
+
+## Shooting modes are about what you leave to the camera
+
+Aperture priority (Av/A) has you choose aperture while the camera sets shutter. Shutter priority (Tv/S) is the reverse. Manual (M) has you set all three. If brightness isn't right in any mode, [exposure compensation](/guides/using-exposure-compensation) adjusts it in one move. If you're starting manual, the order is in the [beginner's guide to manual mode](/guides/beginners-guide-to-manual-mode).
+
+## Try it with one scene
+
+Calculating alone doesn't build intuition, so shoot three frames of the same scene.
+
+1. Take one frame at your current settings.
+2. Open the aperture 2 stops (for example f/4 to f/2) and speed up the shutter 2 stops. Brightness stays; background blur changes.
+3. Return to the first aperture, speed up the shutter 2 stops and raise ISO 2 stops. Brightness stays; noise changes.
+
+Then read the EXIF of each to confirm the combination ([reading EXIF](/guides/understanding-exif-iso-shutter-aperture)). For arithmetic, the [exposure stops calculator](/tools/exposure-stops-calculator) lets you pick the value to change and the one to compensate.

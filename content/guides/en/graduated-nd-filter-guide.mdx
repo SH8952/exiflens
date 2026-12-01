@@ -1,7 +1,8 @@
 ---
 title: "Graduated ND Filters Explained: Choosing Strength and Getting the Alignment Right"
-description: "A practical guide to graduated neutral density filters — how to pick the stop strength and edge type for a scene, and how to align the transition line in a slot holder, with real exposure numbers."
+description: "How to size a graduated ND filter: measure the sky-to-ground gap in stops, read density numbers, pick a strength about a stop under the gap, and line up the transition in a slot holder, with worked exposure examples."
 publishedAt: "2026-09-13"
+updatedAt: "2026-12-01"
 tags: ["graduated-nd", "landscape-photography", "gear"]
 category: "ND Filters & Long Exposure"
 image: "/guides/images/graduated-nd-filter-guide.webp"
@@ -9,36 +10,71 @@ imageCredit: "Gennady Zakharin"
 imageCreditUrl: "https://unsplash.com/@gennady107?utm_source=ExifLens&utm_medium=referral"
 ---
 
-A camera sensor can't record as much dynamic range as the human eye. Expose for a bright sky and the foreground rocks and trees fall into black; expose for the foreground and the sky blows out to white. A graduated ND (GND) filter solves this in-camera by darkening only half the glass, cutting light from the sky while leaving the foreground untouched.
+Expose for a sunset sky and the rocks go black; expose for the rocks and the sky turns white. A sensor can't hold as wide a brightness range as your eye does in one frame. A graduated ND (GND) filter narrows that gap at the moment you shoot, darkening only one half of the frame so the sky gets less light.
 
-## When you actually need one: measuring the gap
+Filter shapes (round vs. square, soft, hard, reverse) are covered in [ND filter types explained](/guides/nd-filter-types-explained). This guide handles the next question: how strong a filter to buy and how to line it up.
 
-Before reaching for a filter, spot-meter the sky and the foreground separately. If the sky reads 1/250s and the foreground reads 1/15s, that's roughly a 4-stop gap. Exposure bracketing or HDR blending can close a gap that size too, but moving clouds or breaking waves make multi-frame blends messy. That's exactly where a GND earns its keep — it lets one shutter press expose both zones correctly at once.
+## Measure the gap first
 
-## Soft edge, hard edge, reverse — pick by terrain, not preference
+Before choosing a filter, spot-meter the sky and the foreground at the same aperture and ISO and compare shutter speeds. If the sky reads 1/250 s and the foreground 1/15 s, the ratio is 250 ÷ 15, about 16.7, which is log₂ ≈ 4.06 stops. That's the gap the filter has to close.
 
-The transition shape should match your horizon, not your taste. A jagged skyline of mountains or buildings will show an unnatural dark band from a hard-edge filter wherever a peak or rooftop crosses the line, so a soft edge spreads that transition until it's invisible. A flat horizon — ocean, plains — is the opposite case: a hard edge keeps the transition narrow and lets you push full strength right up to the line where sky meets foreground. A reverse GND is darkest at the dead center and lightens toward both edges, built specifically for sunrise and sunset shots where the brightest point of the frame sits right at the horizon rather than at the top.
+Bracketing or HDR can handle that gap too, but when clouds are moving or waves are breaking, aligning several frames gets awkward. One-shot situations are where a GND earns its place. The merge approach is compared in [bracketing and HDR basics](/guides/exposure-bracketing-hdr-basics).
 
-## Choosing stop strength: 0.6, 0.9, 1.2
+## Reading the density numbers
 
-GNDs are usually labeled 0.3 (1 stop), 0.6 (2 stops), and 0.9 (3 stops). For the 4-stop example above, a single 0.9 filter brings the gap down to about 1 stop — small enough to finish off with ordinary white balance and tone adjustments in post. When the gap runs 5-6 stops or more, in extreme backlit scenes, some photographers stack a 0.6 and a 0.9 together, but two filters stacked increases color cast and vignetting risk, especially on wide lenses. Bracketing exposures instead is often the safer route at that point.
+GND strength is written as optical density (OD), where 0.3 equals 1 stop. Transmission is 10 to the power of −OD:
 
-## Aligning the transition line in a slot holder
+| Marking | Stops | Transmission |
+|---|---|---|
+| 0.3 | 1 stop | 50% |
+| 0.6 | 2 stops | 25% |
+| 0.9 | 3 stops | about 12.5% |
+| 1.2 | 4 stops | about 6.3% |
 
-Because a screw-in circular filter can't slide, GNDs almost always live in a slot (holder) system. In practice: lock focus and composition first, with no filter attached, and set your aperture. Then, with live view on, slide the filter up and down in the holder until the transition line sits exactly on the horizon — zooming into the live view display makes small misalignments much easier to catch. Setting the line a touch lower than the horizon itself lets the darkened band overlap the very top of the foreground slightly, which reads as a smoother, more natural blend than a razor-sharp cutoff.
+With a 4.06 stop gap, a 0.9 (3 stop) filter leaves the sky about 1 stop brighter than the foreground. Many photographers prefer that: matching the sky exactly to the ground can look flat, so a slightly brighter sky feels natural. That's why people often pick a filter about a stop weaker than the measured gap. A 1.2 would close the gap almost entirely, and the sky might look dull. The mood you want decides it.
 
-## Mistakes worth avoiding
+Here is what each strength leaves behind for the same 4.06 stop gap:
 
-The most common one is centering the line mechanically on the middle of the frame and calling it done. Any subject poking above the horizon — a mountain peak, a lighthouse, a tall tree — gets darkened along with the sky, which looks wrong. Switching to a soft edge, or accepting the darkening and locally brightening that subject in post, both work better than forcing a hard edge across an uneven skyline. On wide-angle lenses, a small shift in filter position changes a lot within the frame, so always zoom into the final image to confirm the line landed where you intended.
+| Filter | Gap left | How the sky looks |
+|---|---|---|
+| 0.3 | about 3.1 stops | Too weak; the sky is still much brighter |
+| 0.6 | about 2.1 stops | Cloud outlines hold, sky still bright |
+| 0.9 | about 1.1 stops | Slightly bright sky, natural look |
+| 1.2 | about 0.1 stops | Same brightness as the ground, can look flat |
 
-## Can digital blending replace it?
+In exposure terms: say you set the foreground at f/8, 1/15 s, ISO 100. Without a filter the sky overshoots by nearly 4 stops at those settings. With a 0.9 the sky behaves like a 1/30 s exposure, roughly 1 stop over, which leaves room to recover highlights from the RAW file.
 
-Shooting RAW and pulling down the sky with a graduated mask in post can approximate the same result, and plenty of photographers skip the physical filter entirely for that reason. The catch is that highlights already clipped on the sensor can't be recovered afterward — no amount of post-processing brings back detail that was never captured. When the gap is wide enough to blow the sky to pure white, physically cutting the light at capture time still gives more room to work with than digital blending alone, which is the real argument for keeping a filter in the bag.
+## Stacking adds stops
 
-## One last checklist
+A 0.6 plus a 0.9 gives OD 1.5, or 5 stops. That's a way to handle a 5 to 6 stop gap in strong backlight, but it adds glass surfaces, so color casts, reflections and darker corners come with it. How far you can go is calculated in the [filter stacking guide](/guides/filter-stacking-guide). Use one filter when you can and make up the rest with bracketing or editing.
 
-- Spot-meter sky and foreground separately before picking a filter strength.
-- Uneven horizon: soft edge. Flat horizon: hard edge.
-- A 3-4 stop gap is usually solved by a single 0.9 filter.
-- Lock focus and composition without the filter, then align the line using live view.
-- Zoom into the final frame to check that nothing poking above the horizon got darkened unnaturally.
+## Aligning the transition
+
+A round screw-in GND can't move its transition line, so GNDs are usually used as slot-in filters in a holder. The routine:
+
+1. Compose and focus without the filter, and pick your aperture.
+2. Turn on live view, slide the filter in, and move it up or down until the transition sits on the horizon. Zoom in to see any misalignment.
+3. Setting the line slightly below the horizon lets the dark area overlap the top of the foreground so the edge blends.
+4. Set exposure for the foreground and check that the histogram's right side isn't clipped.
+
+On a wide lens, a small movement of the filter shifts the transition a long way in the frame, so zoom in at the end and confirm the line is where you meant it.
+
+## Peaks and lighthouses above the horizon
+
+If you line the transition up mechanically with the horizon, anything that rises above it, like a mountain peak or a lighthouse, gets darkened too. For those scenes you can switch to a soft edge, or accept some darkening on the subject and lift it later in editing. Hard edges suit a flat sea horizon; with a jagged skyline they can leave a visible band.
+
+## Can editing replace the filter?
+
+Shooting RAW and darkening the sky with a gradient mask works too, and many photographers skip filters for that reason. But detail the sensor has already clipped to white can't be rebuilt. If the gap is big enough that the sky would fully clip, cutting the light at capture leaves far more to work with later. What a sensor can hold is explained in [understanding dynamic range](/guides/understanding-dynamic-range).
+
+## In the field
+
+1. Spot-meter sky and foreground and work out the gap in stops.
+2. Choose a density 0 to 1 stop weaker than the gap.
+3. Pick soft or hard edge to match the horizon.
+4. Frame and focus without the filter, then align the transition in live view.
+5. Zoom in to check that raised subjects aren't darkened unnaturally.
+
+## How it was calculated
+
+Density 0.3 = 1 stop, transmission = 10^(−OD), gap in stops = log₂(shutter speed ratio). Real filters vary a little from their stated transmission.

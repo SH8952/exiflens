@@ -1,4 +1,12 @@
-## 2026-12-01 — 영어 가이드 재작성 2차: 10편을 영어 독자 기준으로 새로 작성(번역 아님) + 한국어 센서 가이드 수치 정정
+## 2026-12-01 — 영어 가이드 재작성 3차: 10편을 영어 독자 기준으로 새로 작성(번역 아님) (푸시 대기)
+- 방침 변경: 사용자 지시로 이번부터 묶음 크기를 5편에서 10편으로 확대.
+- 대상(공백 제외 분량): avoiding-camera-shake-long-exposure(4,214), how-to-choose-a-tripod(4,306), filter-stacking-guide(4,787), graduated-nd-filter-guide(4,057), nd-filter-vs-polarizer-filter(4,323), exposure-calculator-nd-filter-long-exposure(4,221), macro-photography-basics(4,076), macro-depth-of-field-vs-standard-dof(4,224), macro-photography-diffraction-explained(3,703), the-exposure-triangle-explained(4,320). title·날짜·이미지는 그대로, description은 본문에 맞게 수정, updatedAt 2026-12-01.
+- 방침: 1·2차와 같음(1인칭 사진가 어조, 영어 용어, 미터법+피트·인치 병기, 글마다 구조 변화). 흔들림 글은 제목의 "7 Fixes"에 맞춰 7개 항목으로 구성.
+- 사례: 영어 블로그에 이미 실린 내용만 인용(야간 조명 축제 삼각대·2초 타이머·가방 무게, 건축 글 1/2초 손각대, 음식 사진 7장 R7·0.21배·F2.8·0.28m·약 3mm, 실내 글 F1.4 ISO 50 1/200초와 F5.6 ISO 50 1/10초). 새 경험담 없음.
+- 검증: MDX 컴파일 10/10, 링크 전부 존재, 금칙어 0, 박스 키워드 없음, tsc 오류 0. 수치는 파이썬으로 재계산(흔들림 번짐 표, 필터 비네팅 이동 거리, 하중 환산, GND 격차·남는 격차, ND 배수·시간, CPL 조합 노출, 매크로 심도·회절 번짐 표, 한계 조리개 표, 노출 조합 표).
+- 백업: _backups/en-voice-batchDE_20261201_125718. 롤백: `git revert` 또는 백업 복원.
+
+## 2026-12-01 — 영어 가이드 재작성 2차: 10편을 영어 독자 기준으로 새로 작성(번역 아님) + 한국어 센서 가이드 수치 정정 (푸시 완료 7b711b9)
 - 대상(공백 제외 분량): sensor-size-and-crop-factor-explained(4,502), prime-lens-vs-zoom-lens(4,520), understanding-depth-of-field(4,492), raw-vs-jpeg-which-should-you-shoot(3,571), gps-data-in-photos-privacy(3,960), astro-calculator-milky-way-planning(4,721), astro-calculator-npf-rule(4,451), astrophotography-camera-settings-night-sky(4,262), light-trail-photography-camera-settings(4,044), exposure-calculator-night-photography(3,761). title·날짜·이미지는 그대로, description은 본문에 맞게 수정, updatedAt 2026-12-01.
 - 방침: 1차와 같음(1인칭 사진가 어조, 영어 용어, 미터법+피트·마일 병기, 글마다 구조 변화). 은하수 글은 한국(북위 37도) 전제를 걷어 내고 위도별 고도(북위 35·45도, 남위 35도)와 서머타임 주의를 추가.
 - 사례: 영어 블로그에 이미 실린 내용만 인용(풍경 8장 R5 Mark II/R7, 야간 조명 축제 f/11 1/2·8·25초, 카페 테라스 f/1.4, 40mm 일본 여행, 한낮 골목 RAW). 새 경험담 없음.

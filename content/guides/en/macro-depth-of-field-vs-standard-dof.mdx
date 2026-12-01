@@ -1,7 +1,8 @@
 ---
 title: "Why Macro Depth of Field Doesn't Behave Like Standard Depth of Field"
-description: "Depth of field formulas that work perfectly for landscapes and portraits stop giving useful numbers once you're shooting near 1:1 magnification. Here's why macro DoF follows different rules, and what to rely on instead."
+description: "Where the usual depth of field formula breaks down at close range and what replaces it. The magnification-based equation, a table by aperture, a check against 0.21x food shots, and how to plan a focus stack."
 publishedAt: "2026-09-28"
+updatedAt: "2026-12-01"
 tags: ["macro", "depth-of-field", "aperture"]
 category: "Photography Genres"
 image: "/guides/images/macro-depth-of-field-vs-standard-dof.webp"
@@ -9,28 +10,55 @@ imageCredit: "Егор Камелев"
 imageCreditUrl: "https://unsplash.com/@ekamelev?utm_source=ExifLens&utm_medium=referral"
 ---
 
-[Standard depth-of-field guidance](/guides/understanding-depth-of-field) — the kind built into most DoF calculators, including ours — assumes your subject is far enough from the lens that the focusing distance is much larger than the focal length. That assumption holds for almost every landscape, portrait, or street photo. It breaks down entirely once you're shooting close to 1:1 magnification, which is exactly where [macro depth of field](/guides/macro-photography-basics) already collapses to a few millimeters. The numbers a standard calculator gives you near 1:1 aren't just imprecise — the formula they're built on no longer describes what's actually happening.
+In my food photography post I wrote that at 0.21× magnification and f/2.8 on an APS-C body, the in-focus zone is about 3 mm ([food photography tips from full shot to close-up](/blog/food-photography-tips-full-shot-to-close-up-distance-composition)). Where did the 3 mm come from? The [depth of field formula](/guides/understanding-depth-of-field) used for landscapes and portraits has shooting distance in it, and distance never appeared when I worked this out. At close range, depth of field is calculated from magnification, not distance.
 
-## Standard DoF math depends on distance; macro DoF depends on magnification
+This guide follows that calculation: where the standard formula starts to fail, what replaces it, and how the result feeds into [macro shooting](/guides/macro-photography-basics) decisions.
 
-A typical depth-of-field formula treats the near and far focus limits as a function of focal length, aperture, circle of confusion, and subject distance. In macro work, subject distance is only a few centimeters and magnification approaches or exceeds 1:1, so the depth of field is better described directly in terms of magnification and aperture rather than distance. Two lenses of very different focal lengths, both set to the same magnification and aperture, end up with almost the same depth of field — something the standard distance-based formula doesn't capture well at all.
+## The equation that swaps distance for magnification
 
-## The near/far split flips
+The usual approximation assumes the subject is far away compared with the focal length. Where that breaks, with the subject close and magnification high, this works better:
 
-In normal photography, depth of field is asymmetric: roughly a third of it extends in front of the focus point and two-thirds behind it, which is exactly why the hyperfocal distance technique works — focusing slightly closer than infinity still keeps distant subjects sharp. Near 1:1 magnification, that asymmetry disappears. The near and far limits of macro depth of field split close to evenly, roughly half in front of the focus point and half behind. Applying the "focus a third of the way in" habit from landscape photography to a macro shot doesn't help the way it does at normal distances.
+depth of field ≈ 2 × N × c × (1 + m) ÷ m²
 
-## How thin depth of field actually gets
+N is the f-number, c the circle of confusion in mm, and m the magnification. For c, 0.03 mm is common on full frame and about 0.019 mm on APS-C. Neither focal length nor distance appears. Two lenses of different focal length at the same magnification and aperture give nearly the same depth. A 100mm macro and a 60mm macro shooting the same-size subject at the same magnification behave alike, which is why, comparing macro lenses, maximum magnification and working distance matter more than focal length.
 
-At 1:1 magnification, even at f/11 the total depth of field on many lenses is well under a millimeter — sometimes closer to half a millimeter. This is why a subject as small as an insect's eye can be sharp while its antennae, only a few millimeters further away, are already visibly soft, no matter how carefully the aperture is chosen. Stopping down further does extend this a little, but as covered in [macro diffraction](/guides/macro-photography-diffraction-explained), stopping down at high magnification runs into diffraction much sooner, so there's a hard ceiling on how much a narrower aperture alone can help.
+One more point: plug the same situation into the distance-based approximation and it comes out (1 + m) times larger, double at 1:1 and 1.5× at 0.5×. That is why a standard depth of field calculator is too optimistic for macro. The equation assumes a symmetrical lens, so real lenses vary a little.
 
-## What to use instead of a standard DoF calculator near 1:1
+## How thin is it?
 
-Since standard hyperfocal-based DoF numbers stop being reliable near 1:1, the more useful approach for planning a macro shot is to think directly in terms of magnification and aperture: at a given magnification, total depth of field scales roughly linearly with the f-number, so doubling the aperture number (say f/8 to f/16) roughly doubles the depth of field — while also pushing the effective aperture further into diffraction. Rather than relying on a distance-based calculator, macro shooters typically decide how many total planes of focus a subject needs and either accept a single thin plane, or plan a [focus-stacked sequence](/guides/focus-stacking-for-macro-photography) sized to the number of frames that depth actually requires.
+Full frame (c = 0.03 mm), total depth in mm, front and back combined:
 
-## Field checklist
+| Magnification | f/2.8 | f/5.6 | f/8 | f/11 | f/16 |
+|---|---|---|---|---|---|
+| 1:1 | 0.34 | 0.67 | 0.96 | 1.32 | 1.92 |
+| 1:2 | 1.01 | 2.02 | 2.88 | 3.96 | 5.76 |
 
-- Standard DoF formulas assume subject distance is much larger than focal length — that assumption fails near 1:1 magnification.
-- Macro depth of field depends mainly on magnification and aperture, not on subject distance or focal length the way normal DoF does.
-- The DoF split becomes nearly symmetric near 1:1, unlike the front-third/back-two-thirds split you can rely on at normal distances.
-- Expect total depth of field at 1:1 to be a fraction of a millimeter even at moderately narrow apertures.
-- When a single frame can't cover the depth a subject needs, plan a focus-stacked sequence instead of trusting a standard DoF calculator's numbers near 1:1.
+Even at f/11, 1:1 gives only a little over 1.3 mm. That's why focusing on an insect's eye leaves antennae a few millimeters away already soft. On APS-C c is smaller, so values shrink; 1:1 at f/11 is about 0.84 mm.
+
+The food numbers check out the same way. APS-C (c = 0.019 mm), 0.21×, f/2.8 gives 2 × 2.8 × 0.019 × 1.21 ÷ 0.0441, about 2.9 mm, matching the "about 3 mm" in the post. Stopped down to f/8 at the same magnification it's about 8.3 mm, enough to hold a single shrimp in one frame.
+
+## Front and back split changes too
+
+In landscape work, sharpness extends about one third in front of the focus point and two thirds behind. That asymmetry is what makes hyperfocal focusing work. As magnification rises the asymmetry shrinks, and near 1:1 the split is about half and half. So the landscape habit of focusing a third of the way in doesn't help in macro. Put focus on the nearest sharp edge you want the viewer to notice.
+
+## Why stopping down doesn't buy as much as you'd hope
+
+If depth is thin, close the aperture? The equation has N in it, so going from f/8 to f/16 doubles depth. But at high magnification the f-number on the lens understates what the sensor sees: the effective aperture is N × (1 + m). At 1:1, f/11 behaves as f/22.
+
+Add diffraction. Blur diameter (the Airy disk) is about 2.44 × wavelength × effective aperture, and with green light at 0.55 µm, effective f/22 gives about 29.5 µm. That is nearly the 30 µm circle of confusion for full frame and, on a 6 µm pixel sensor, about 5 pixels across. Stop down to f/16 for more depth and effective f/32 gives about 43 µm of blur: depth grows, but the focused plane itself softens. The mechanism is in [why diffraction arrives early in macro](/guides/macro-photography-diffraction-explained).
+
+## So what do you base the decision on
+
+Use magnification and aperture, not distance, and decide whether one frame can do the job.
+
+1. Measure the depth the subject needs to be sharp, for example 5 mm from an insect's head to the tip of an antenna.
+2. Compute depth for your magnification and aperture. Full-frame 1:1 at f/8 is about 0.96 mm.
+3. 5 ÷ 0.96 is about 5.2, so one frame can't do it. Use [focus stacking](/guides/focus-stacking-for-macro-photography). With about 30% overlap between planes, you'd step 0.67 mm each time, which takes around 8 frames.
+
+The 30% overlap is my own assumption; the real overlap needed depends on the subject's shape and your merging software. What matters is that you can estimate frames needed before you shoot. If one frame is enough, open the aperture for more margin on diffraction and exposure; if not, add frames.
+
+## Formulas and assumptions
+
+- Depth = 2Nc(1 + m) ÷ m². Effective aperture = N(1 + m). Airy disk diameter ≈ 2.44 × λ × effective aperture, with λ = 0.55 µm.
+- Circle of confusion is 0.03 mm for full frame and about 0.019 mm for APS-C. These depend on viewing size and standard, so treat them as comparison values rather than absolutes.
+- All of this assumes a symmetrical lens design, so it's an approximation and real macro lenses can differ somewhat.

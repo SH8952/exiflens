@@ -1,7 +1,8 @@
 ---
 title: "Macro Photography and Diffraction: Why the Same Aperture Blurs Sooner Up Close"
-description: "The same aperture that stays sharp at a normal shooting distance can turn soft the moment you move in for a 1:1 macro shot. Here's why magnification shifts the diffraction limit, and how to work around it."
+description: "Why f/11 that looked fine on a landscape turns soft at close range. Effective aperture, a table of diffraction blur by magnification, limits for 6 and 4 micron pixels, and why to add frames instead of stopping down."
 publishedAt: "2026-09-28"
+updatedAt: "2026-12-01"
 tags: ["macro", "diffraction", "aperture"]
 category: "Photography Genres"
 image: "/guides/images/macro-photography-diffraction-explained.webp"
@@ -9,32 +10,59 @@ imageCredit: "mario jr nicorelli"
 imageCreditUrl: "https://unsplash.com/@macrofotografia?utm_source=ExifLens&utm_medium=referral"
 ---
 
-If you've read about [why stopping down too far softens a photo](/guides/diffraction-and-optimal-aperture), you already know that diffraction sets a practical ceiling on how far you can close the aperture before losing sharpness. In macro photography, that ceiling arrives much sooner — often two or three stops earlier than the same lens shows when focused on a distant subject. The aperture ring hasn't changed, but the effective aperture the light actually experiences has.
+Stopped down to f/11 on a landscape and everything was fine. Do the same in a close-up and the whole picture goes soft. The lens didn't change and you didn't shake. The number on the aperture ring stayed the same, but the light conditions at the sensor did not. I've already covered [why stopping down blurs](/guides/diffraction-and-optimal-aperture) for ordinary shooting. This guide adds magnification and calculates how much earlier the limit arrives in macro.
 
-## Effective aperture: the number on the ring isn't the number that matters
+## The ring number is not the real aperture
 
-As a lens focuses closer, especially near 1:1 magnification, the distance between the rear element and the sensor increases — the same mechanical reason a lens hood grows longer on some macro lenses when they focus close. That extra extension effectively narrows down the light cone reaching the sensor, so the aperture actually behaves as if it were smaller than the marked f-number. This is usually approximated as effective f-number = marked f-number × (1 + magnification). At 1:1 magnification, a lens set to f/8 behaves close to f/16 in terms of diffraction — without you ever touching the aperture ring.
+The f-number is focal length divided by the diameter of the aperture opening. When you focus on a close subject, the lens moves away from the sensor, and the distance from aperture to sensor becomes focal length × (1 + magnification), not just the focal length. The opening is the same size but the sensor is farther away, which is the same as stopping down. This is the effective aperture:
 
-## Why this moves the diffraction limit so much
+effective f-number = marked f-number × (1 + magnification)
 
-Diffraction softening depends on the actual size of the aperture opening relative to your sensor's pixel pitch, not on the number printed on the lens. Because the effective aperture roughly doubles at 1:1 magnification, the diffraction limit that might sit around f/11 for normal shooting distances effectively arrives around f/5.6–f/8 in true macro work. A lens that looks perfectly sharp stopped down at portrait distance can show visible softening at the same marked aperture once you're shooting a subject only a few centimeters away.
+At 1:1 it's exactly 2× the marked value, exactly 2 stops closed. A lens set to f/8 at 1:1 behaves like f/16 as far as diffraction goes. At 0.5× it's 1.5×, about 1.2 stops.
 
-## A real scenario: f/11 going soft on a 1:1 macro shot
+## How big is the blur?
 
-Shooting an insect at close to 1:1 magnification, it's common to dial in f/11 or f/16 out of habit, expecting the same crisp result a landscape shot gets at that aperture. Instead, the image comes back visibly softer than expected — not from camera shake or missed focus, but because the effective aperture at that magnification is already deep into diffraction territory. The fix isn't to open up further, since depth of field at 1:1 is already razor-thin and needs some help from a narrower aperture — it's to recognize that macro apertures deserve their own set of expectations, separate from what the same f-number does at normal distances.
+The diameter of the spot a point turns into (the Airy disk) is about 2.44 × wavelength × effective f-number. With green light at 0.55 µm, in micrometers:
 
-## The common mistake: judging macro sharpness by non-macro habits
+| Marked aperture | Distant subject (0×) | 0.21× | 0.5× | 1:1 |
+|---|---|---|---|---|
+| f/2.8 | 3.8 | 4.5 | 5.6 | 7.5 |
+| f/5.6 | 7.5 | 9.1 | 11.3 | 15.0 |
+| f/8 | 10.7 | 13.0 | 16.1 | 21.5 |
+| f/11 | 14.8 | 17.9 | 22.1 | 29.5 |
+| f/16 | 21.5 | 26.0 | 32.2 | 42.9 |
 
-Photographers who are used to a lens being sharpest around f/5.6–f/8 at normal distances often carry that same assumption into macro work and are surprised when f/8 looks softer up close than it did on a portrait. The habit to unlearn is treating the marked f-number as a fixed sharpness reference — in macro, the working aperture and the effective aperture diverge enough that the sharpest-aperture rule of thumb needs to be re-learned for close-up distances specifically.
+Blur grows moving right along each row. Compared with a 6 µm pixel sensor (about 24MP full frame), at 1:1 f/8 spreads across about 3.6 pixels and f/11 across about 4.9. When a point smears over nearly 5 pixels, detail goes visibly soft at 100%.
 
-## Working around it: fewer stops, more frames
+## Checking it against my food shots
 
-Since stopping down further to gain depth of field only pushes the effective aperture deeper into diffraction, the more effective lever is [focus stacking](/guides/focus-stacking-for-macro-photography) — shooting at the aperture where the lens resolves the most detail and adding more frames to cover the depth a single narrower aperture would have tried to capture. This keeps the effective aperture in the range where diffraction loss stays minimal, rather than compensating for shallow depth of field by closing down until the image inherently softens.
+All seven photos in my [food photography post](/blog/food-photography-tips-full-shot-to-close-up-distance-composition) were at f/2.8 with a maximum magnification of 0.21×. In the table, f/2.8 at 0.21× is 4.5 µm, about one pixel, so diffraction isn't a concern at all. What shaped those pictures instead was the focus zone shrinking to about 3 mm. In macro, aperture has to be chosen with both diffraction and depth in view.
 
-## Quick checklist
+## How far can you stop down?
 
-- Remember that effective aperture ≈ marked aperture × (1 + magnification) — at 1:1, your f/8 behaves close to f/16.
-- Expect the diffraction limit to arrive noticeably earlier in true macro work than it does at normal shooting distances.
-- Don't judge macro sharpness by the same "sharpest around f/5.6–f/8" habit that applies at normal distances.
-- When more depth of field is needed, prefer focus stacking over stopping down further into diffraction territory.
-- If a close-up shot looks uniformly soft rather than shake-blurred or out of focus, consider effective aperture before blaming the lens.
+Set a working rule: blur staying within 2 to 3 pixel widths is fine for most uses. This is a simplifying assumption, not a law, so be stricter if you print large or inspect at 100%. With 6 µm pixels, limiting blur to 12 to 18 µm means an effective aperture of about 8.9 to 13.4. Converting that to the marked aperture at each magnification:
+
+| Magnification | Marked aperture limit (approx.) |
+|---|---|
+| Distant subject | f/9 to f/13 |
+| 0.21× | f/7.4 to f/11 |
+| 0.5× | f/6 to f/9 |
+| 1:1 | f/4.5 to f/6.7 |
+
+At 1:1, around f/5.6 is the limit, and at f/5.6 full-frame 1:1 depth is only about 0.67 mm ([the calculation](/guides/macro-depth-of-field-vs-standard-dof)). Where those two collide, closing the aperture further doesn't help because blur grows.
+
+Smaller pixels reach the limit sooner. With 4 µm pixels you'd cap blur at 8 to 12 µm, effective aperture roughly 6 to 9, and at 1:1 a marked aperture of f/3 to f/4.5. The higher the megapixels, the more carefully you must spend aperture in macro.
+
+## Add frames instead of stopping down
+
+When depth runs short, shoot at the lens's sharpest aperture, move the focus a little between frames and merge them. [Focus stacking](/guides/focus-stacking-for-macro-photography) is the realistic answer. At f/5.6 and 1:1 you step about 0.67 mm each time, so you need more frames, but each is sharp with little diffraction loss. Forcing it into a single frame at f/16 gives about 1.9 mm of depth but 43 µm blur and softens every plane. To try the numbers yourself, use the [advanced depth of field and diffraction calculator](/tools/advanced-dof-diffraction-calculator).
+
+## Three things to remember
+
+1. In macro, trust only half of what the aperture ring says. At 1:1 the real condition is twice the marked value.
+2. The aperture limit drops from f/9 to f/13 down to f/4.5 to f/6.7 as magnification rises.
+3. If depth is short, add frames, not stops.
+
+## Basis for the numbers
+
+Blur = 2.44 × 0.55 µm × marked aperture × (1 + magnification). Limiting blur to 2 to 3 times the pixel pitch is an assumption for illustration and will change with the sensor's pixel pitch and viewing size. The effective aperture is approximate and depends on the actual lens design.
