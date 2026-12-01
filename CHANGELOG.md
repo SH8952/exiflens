@@ -1,4 +1,12 @@
-## 2026-12-01 — 애드센스 준비 3차-5: 가이드 5개 말투·구조 재작성 + 번역투 정리 (푸시 대기)
+## 2026-12-01 — 애드센스 준비 3차-6: 가이드 5개 말투·구조 재작성 + 수치·링크 정정 (푸시 대기)
+- 대상(공백 제외 현재 분량): how-to-add-exif-frame-to-photos(2,346), graduated-nd-filter-guide(2,310), back-button-focus-explained(2,252), timelapse-calculator-storage-planning(2,358), dof-calculator-portrait-background-blur(2,396). 3차-5와 같은 기준으로 본문 전체를 다시 씀.
+- 새 내용은 계산·공식·도구 실제 동작만 사용: EXIF 프레임 생성기의 실제 기능(테마 20여 종, 화면비 7종, PNG/JPG, HEIC·RAW 제한, GPS는 프레임에 안 들어가고 포스터 장소 칸은 직접 입력)과 화면비별 여백 계산, GND 농도·스탑·투과율 표와 필터별 남는 격차(격차 4.06스탑 예), 백버튼 재구도 어긋남 s(1−cosθ) 표(24·50·85mm, 심도의 약 1/6), 타임랩스 촬영 4종의 매수·영상 길이·용량 표(8/25/35MB, 1,024 기준)와 카드당 매수, 인물 사진 심도 비교(50mm 17cm vs 85mm 6cm, 같은 구도에서는 둘 다 4.3cm)와 배경 흐림 원 지름 표, APS-C 심도 1.6배 깊음.
+- 직접 촬영 사례(블로그에 이미 쓴 내용만): 블로그 본문 사진의 프레임 설정(클래식 다크, 원본 화면비, 여백 2퍼센트), 음식 사진 글의 접사 심도 약 3mm(백버튼 가이드).
+- 정정: dof-calculator-portrait의 "원경계 2.03m·배경 3m" 설명이 앞뒤가 맞지 않아 계산 예시로 교체하고 "85mm f/1.8 1m 심도 약 1.4cm"를 1.5cm로 정정, 구도 비교를 정확한 같은 구도(50mm 1m ↔ 85mm 1.7m)로 수정. timelapse-storage의 RAW 35MB/30MB 혼용(127GB↔49GB)을 하나의 표로 통일하고, 짧은 간격에서 카드가 "프레임을 누락한다"는 근거 없는 단정을 필요 쓰기 속도 계산(파일 크기÷간격)으로 대체. back-button의 깨진 링크 표기(/guides/… 글자)를 실제 링크로, how-to-add-exif-frame의 "ExifLens의 프레임 생성기" 홍보 문장 정리, graduated-nd의 "0.6, 0.9, 1.2" 소제목과 본문 불일치·"브래킷으팅" 오타 정리.
+- 검증: MDX 컴파일 5/5, 내부 링크 전부 존재(/frame 포함), 박스 키워드 없음, 번역투 0, tsc 오류 0, frontmatter(제목·날짜·이미지) 변동 없음. (localhost 확인 후 푸시)
+- 백업: _backups/voice-batchF_20261201_085334. 롤백: `git revert` 또는 백업 복원.
+
+## 2026-12-01 — 애드센스 준비 3차-5: 가이드 5개 말투·구조 재작성 + 번역투 정리 (푸시 완료 af4b25e)
 - 대상(공백 제외 현재 분량): macro-photography-diffraction-explained(2,344), dof-calculator-landscape-sharpness(2,332), storage-calculator-raw-vs-jpeg(2,286), avoiding-camera-shake-long-exposure(2,372), exposure-calculator-night-photography(2,339). 3차-4와 같은 기준으로 본문 전체를 다시 씀.
 - 새 내용은 계산·공식·도구 실제 동작만 사용: 유효 조리개 N(1+m)와 에어리 디스크 번짐 표(배율 0·0.21·0.5·1:1), 배율별 한계 조리개(f/4.5~f/13), 과초점거리 표(16·24·35·50mm × f/8·11·16)와 전경 1m 예시, 파일 형식별 용량 표(500·2,000·5,000장)와 카드당 매수·백업 포함 계산, 흔들림 번짐 환산(초점거리×각도), 조리개·셔터·ISO 등가 조합표와 손각대 1/60초 계산(약 10.8스탑), NPF 한계 약 11.6초 예시.
 - 직접 촬영 사례(블로그에 이미 쓴 내용만): 야간 조명 축제 글(R7, 15mm F11, 삼각대·25초 사람 잔상, f/11·ISO 100 고정 후 셔터만 조절), 야간 빛 갈라짐 글(f/11 30초 ↔ f/8 15초 대응), 음식 사진 글(F2.8, 배율 0.21 → 번짐 4.5㎛). guide-blog-links.ts에서 축제 글 항목에 dof-calculator-landscape-sharpness, exposure-calculator-night-photography 추가.
