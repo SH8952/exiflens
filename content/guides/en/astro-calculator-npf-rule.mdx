@@ -1,7 +1,8 @@
 ---
 title: "Setting Exposure with the Astro Calculator's NPF Rule"
-description: "The 500 rule judges star trailing by focal length alone, and that's far too generous on today's high-resolution cameras. Here's how the NPF rule — which factors in aperture and pixel pitch — and ExifLens's astrophotography calculator get you an exposure time that actually holds up at 100%."
+description: "The 500 rule judges star trails by focal length alone, which is too generous on modern high-resolution sensors. The NPF rule adds aperture and pixel pitch. Worked numbers for 24MP and 61MP bodies, and how to use the calculator."
 publishedAt: "2026-09-28"
+updatedAt: "2026-12-01"
 tags: ["npf-rule", "astrophotography-calculator", "long-exposure"]
 category: "Photography Genres"
 image: "/guides/images/astro-calculator-npf-rule.webp"
@@ -9,32 +10,73 @@ imageCredit: "Greg Rakozy"
 imageCreditUrl: "https://unsplash.com/@grakozy?utm_source=ExifLens&utm_medium=referral"
 ---
 
-The classic way to find the longest shutter speed before stars turn into trails is the 500 rule: divide 500 by your focal length. It's simple enough that it's still everywhere, but it's a rule of thumb built around the low-resolution sensors of the 1990s and early 2000s, and applying it unchanged to a 45–61-megapixel body today hands you a much more generous number than the sensor can actually back up.
+"Divide 500 by your focal length" is the star photographer's classic shortcut for the longest exposure before stars start to streak. It's easy, which is why people still use it, but it was built for film and low-resolution sensors. On a 45 to 61MP body it hands you numbers that are too long. Here's why, and which formula holds up better.
 
-## The variable the 500 rule ignores: pixel pitch
+## The 500 rule ignores pixel density
 
-The 500 rule only takes focal length (and crop factor) as input. But whether star trailing is actually visible depends on how many pixels that trail's length crosses on the sensor, and that comes down to the physical size of each pixel — its pixel pitch. At the same 24mm focal length and the same exposure time, a higher-resolution sensor with tighter pixel pitch spreads that same trail across more pixels, so it shows up far more clearly at 100%. The 500 rule has no way to account for that difference.
+The rule has only one input, focal length (with crop factor for smaller sensors). But whether a star looks smeared depends on how many pixels it crosses during the exposure. Take the same 24mm lens and the same 20-second exposure: on a sensor with smaller, denser pixels, the star's path covers more of them, so at 100% zoom the trail is more obvious. The physical size of one pixel is the pixel pitch, in micrometers (µm).
 
-## The NPF rule: aperture and pixel pitch together
+## How far do stars move in 20.8 seconds?
 
-Proposed by French astrophotographer Frédéric Michaud and popularized by PhotoPills, the NPF rule factors in the aperture (N) and the pixel pitch (p, in micrometers) together, calculating the maximum exposure time as (35 × N + 30 × p) ÷ f, where f is the lens's actual focal length rather than a crop-equivalent one. Stopping down further, or moving to a sensor with tighter pixel pitch (higher resolution), both shorten the resulting maximum exposure time.
+The Earth turns once a day, so stars near the celestial equator move about 15 arcseconds per second (one arcsecond is 1/3600 of a degree). A 24mm lens under the 500 rule gives 500 ÷ 24 = 20.8 s, during which a star moves about 313 arcseconds.
 
-## Same lens, different body: what the numbers actually say
+The angle one pixel covers is its pitch divided by focal length. A 24MP full-frame sensor (about 6.0 µm) sees about 52 arcseconds per pixel, so the star moves about 6 pixels. A 61MP full-frame sensor (about 3.8 µm) sees about 32 arcseconds per pixel, so the star moves about 10 pixels. Identical 20.8 s, very different streaks. These figures are for stars near the equator; the closer to the pole you point, the less they move.
 
-Take a full-frame 24mm lens at f/2.8. The 500 rule gives one answer regardless of which body it's mounted on: 500 ÷ 24 ≈ 20.8 seconds. Run the NPF rule with each body's actual pixel pitch instead, and the answer changes sharply. On a roughly 24-megapixel body (pixel pitch about 6.0µm), it comes out to about 11.5 seconds; on a roughly 61-megapixel body (pixel pitch about 3.76µm), about 8.8 seconds. Same lens, same aperture, and the gap between 20.8 seconds and 8.8 seconds is more than double — trust the 500 rule's number on a high-resolution body and you'll come home with visibly trailed stars.
+## The NPF rule
 
-## What to actually enter into the calculator
+Devised by French astrophotographer Frédéric Michaud and popularized by PhotoPills, the NPF rule uses aperture (N), pixel pitch (p, in µm) and the lens's real focal length (f, before any crop conversion):
 
-ExifLens's Astrophotography Calculator (/tools/astrophotography-calculator) works out pixel pitch automatically once you pick a sensor format (full-frame, APS-C, Micro Four Thirds, and so on) and a megapixel preset, so there's no need to go hunting for a micrometer spec yourself. Enter your lens's actual focal length and the aperture you plan to shoot at, and it shows the 500 rule and NPF rule results side by side, so you know on the spot which number to trust.
+(35 × N + 30 × p) ÷ f
 
-## The common mistake: reusing an old body's number on a new one
+Smaller pixels or a narrower aperture shorten the answer. Aperture counts because at wide apertures stars bloom larger, which hides a bit of movement, while stopping down makes them smaller and sharper, so the same movement is easier to see.
 
-It's common to keep using a memorized number like "20 seconds" after upgrading to a higher-resolution body. Trailing that was invisible on the older, lower-resolution sensor becomes obvious on the new one, especially once you print large or crop to 100% for a social post. Any time you change bodies, recalculate the exposure time — don't carry the old number over.
+## Same lens, different bodies
 
-## Before you apply it: a checklist
+Full-frame 24mm at f/2.8:
 
-- The 500 rule only looks at focal length; the NPF rule also factors in aperture and pixel pitch — it's normal for the two to disagree.
-- Pixel pitch is set by sensor size and resolution, so the higher the megapixel count, the shorter your safe maximum exposure gets.
-- Pick a sensor format and megapixel preset in the calculator and pixel pitch is worked out for you — no need to look up the spec yourself.
-- Bought a new body, or switched to a lens with a different crop factor? Recalculate — don't reuse a number you memorized before.
-- Planning to print large or view at 100%, rely on the NPF rule's number over the 500 rule's.
+| Rule | Calculation | Max exposure | Star movement (near equator) |
+|---|---|---|---|
+| 500 rule | 500 ÷ 24 | about 20.8 s | about 6 px (24MP) / about 10 px (61MP) |
+| NPF, 24MP (6.0 µm) | (35 × 2.8 + 30 × 6.0) ÷ 24 | about 11.6 s | about 3 px |
+| NPF, 61MP (3.8 µm) | (35 × 2.8 + 30 × 3.8) ÷ 24 | about 8.8 s | about 4 px |
+
+Under NPF both sensors land at a trail of three to four pixels. Use one flat number for every body, as the 500 rule does, and the high-resolution camera produces visibly stretched stars.
+
+## Changing focal length
+
+The 500 rule gives one number per lens; NPF depends on sensor too. Full frame, f/2.8, with 6.0 µm (24MP) and 3.8 µm (61MP) pixels:
+
+| Focal length | 500 rule | NPF (6.0 µm) | NPF (3.8 µm) |
+|---|---|---|---|
+| 14mm | about 35.7 s | about 19.9 s | about 15.1 s |
+| 20mm | 25.0 s | about 13.9 s | about 10.6 s |
+| 24mm | about 20.8 s | about 11.6 s | about 8.8 s |
+| 35mm | about 14.3 s | about 7.9 s | about 6.1 s |
+
+Open a 24mm to f/1.8 and NPF drops to about 10.1 s on a 6.0 µm sensor and about 7.4 s on a 3.8 µm one. A faster lens gathers more light in less time, but its larger star discs mean NPF allows a shorter exposure.
+
+One quirk: under the 500 rule, a star moves the same number of pixels whatever the focal length, about 6 on a 6.0 µm sensor and about 10 on a 3.8 µm one. Shorter lenses allow longer times, but each pixel also covers a wider slice of sky. So the rule fails on high-resolution cameras because of pixel pitch, not focal length.
+
+## Finding your pixel pitch
+
+The calculator fills it in from a preset, but you can work it out: divide the sensor's width by its horizontal pixel count. A 36 mm full-frame sensor with 6,000 pixels across is 6.0 µm, and with 9,504 pixels it is about 3.8 µm. An APS-C sensor 23.5 mm wide with 6,000 pixels is about 3.9 µm.
+
+On a crop body, enter the lens's real focal length, not the equivalent. A 24MP APS-C camera (3.9 µm) with a 16mm f/2.8 lens gets (35 × 2.8 + 30 × 3.9) ÷ 16 = about 13.4 s. The 500 rule with the 24mm equivalent would have said 20.8 s, a big difference.
+
+## Pointing toward Polaris
+
+All of the above is for the celestial equator, where stars move fastest. Speed scales with the cosine of declination, so at 60° it's half, and near the pole star it is almost nothing. When you shoot north you can run a bit longer than NPF suggests; when shooting south or toward the galactic core, stick to the calculated value.
+
+## Using the calculator
+
+Pick your sensor format and megapixel preset in the [astrophotography calculator](/tools/astrophotography-calculator) and it works out the pixel pitch, so you don't have to look up micrometer specs. Enter the real focal length and aperture and you'll see the 500 rule and NPF values side by side. Choosing the shoot's place and time comes first; that process is in the [Milky Way planning guide](/guides/astro-calculator-milky-way-planning).
+
+## New body, new numbers
+
+After upgrading to a higher-resolution body, many people keep using an old number like "20 seconds." Trails that never showed on a lower-resolution camera become obvious at 100% crops or in large prints. If you change body or lens, work out the exposure again from scratch.
+
+## What to remember
+
+- The 500 rule looks at focal length only; NPF also uses aperture and pixel pitch, so the two numbers differ.
+- More megapixels (smaller pixel pitch) means a shorter safe exposure.
+- If you'll print big or crop in, trust the NPF number.

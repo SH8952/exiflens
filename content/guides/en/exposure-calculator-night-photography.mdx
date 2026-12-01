@@ -1,7 +1,8 @@
 ---
 title: "Using the Exposure Calculator for Fast Night Photography Settings"
-description: "A meter reading that works on a tripod often falls apart the moment you change one setting — a smaller aperture, a faster shutter, or shooting handheld. Here's how to use an exposure calculator to work out the trade-off in seconds instead of trial-and-error shots."
+description: "What happens to a night exposure when you change one setting: stop down for starbursts, shorten the shutter, or shoot handheld. Worked tables from a baseline of f/2.8, 30 s and ISO 1600, using the exposure stops calculator."
 publishedAt: "2026-09-26"
+updatedAt: "2026-12-01"
 tags: ["exposure-calculator", "night-photography", "long-exposure"]
 category: "Camera Basics & Exposure"
 image: "/guides/images/exposure-calculator-night-photography.webp"
@@ -9,28 +10,63 @@ imageCredit: "Axel Baillat"
 imageCreditUrl: "https://unsplash.com/@ascallen?utm_source=ExifLens&utm_medium=referral"
 ---
 
-A cityscape at night meters out to a workable exposure on a tripod, and then the moment you close the aperture for more depth of field, or try the same shot handheld, the whole calculation has to be redone from scratch. Night exposures sit close to the edge of what's physically possible with a given lens and sensor, which makes the trade-offs between aperture, shutter speed, and ISO much less forgiving than they are in daylight.
+You nail a night exposure on a tripod, then close the aperture one stop to keep the whole skyline sharp, and suddenly the shutter time is minutes. At night, aperture, shutter speed and ISO all sit near what the lens and sensor can deliver, so a change that wouldn't matter in daylight forces a new calculation.
 
-## Why night exposure math matters more than in daylight
+Below I run a few of those changes through the [exposure stops calculator](/tools/exposure-stops-calculator). The baseline is f/2.8, 30 s, ISO 1600.
 
-In daylight, moving a stop or two between aperture, shutter, and ISO rarely pushes any of the three outside a comfortable range. At night, the starting shutter speed is already measured in seconds, and the available light is thin enough that a "small" change — say, stopping down two stops for more depth of field — can push the required compensation into shutter speeds measured in minutes or ISO values well past what a sensor can use cleanly. Doing that math in your head under time pressure, with a queue of tourists walking through your frame, is where mistakes happen.
+## Same brightness, different combinations
 
-## A concrete example: trading shutter speed for depth of field
+Each stop you close the aperture halves the light. To keep brightness, you double the shutter time or double the ISO. From the baseline:
 
-Say a cityscape meters at f/2.8, 30 seconds, ISO 1600 on a tripod, and you want more depth of field for a shot with a lit building in the foreground and skyline behind it. Closing down to f/8 costs just over 3 stops of light. Compensating with shutter speed alone stretches the exposure to about 245 seconds — over 4 minutes, which is workable on a tripod but adds meaningful time to every frame, including in-camera long-exposure noise reduction that can double it again. Compensating with ISO instead gets you to roughly ISO 13,000, trading a longer wait for more visible noise. Seeing both numbers before you shoot lets you actually choose the trade-off instead of discovering it exposure by exposure.
+| Aperture | Shutter compensation (ISO 1600) | ISO compensation (30 s) |
+|---|---|---|
+| f/2.8 | 30 s | ISO 1600 |
+| f/4 | 60 s | ISO 3200 |
+| f/5.6 | 120 s | ISO 6400 |
+| f/8 | 240 s | ISO 12800 |
 
-## Where the math shows handheld night shots reach a real limit
+These are rounded to whole stops. Strictly, f/2.8 to f/8 is about 3.03 stops, giving about 245 s or roughly ISO 13,000. The table shows what three stops of stopping down costs: wait four minutes, or accept far more noise. Which you choose depends on the scene. Noise reduction options are covered in [low-light noise reduction settings](/guides/low-light-noise-reduction-settings).
 
-Say that same f/2.8, 30-second, ISO 1600 exposure is your accurate reading for the scene, and you want to shoot handheld instead, which needs something closer to 1/60s to avoid camera shake. That's about 10.8 stops faster than 30 seconds, which means compensating with ISO alone would require roughly ISO 2,880,000 — a value no consumer sensor reaches. Even maxing out a typical camera's native ISO ceiling around 102,400 still leaves you about 4.8 stops short of the light that 30-second exposure was collecting. That gap is the calculator confirming what your instinct might resist: at this brightness level, no ISO setting makes that scene handholdable at 1/60s. The honest options are a tripod, a much faster lens, added light, or accepting visible motion blur.
+One more cost: if long-exposure noise reduction is on, the camera usually spends as long again processing. A 240-second shot means standing there for close to 8 minutes, and the light can change in that time.
 
-## Using the calculator to check before you shoot
+## Going the other way: how high does ISO have to go
 
-ExifLens's Exposure Triangle / Stop Converter (/tools/exposure-stops-calculator) takes your metered baseline — aperture, shutter speed, and ISO — plus the one setting you want to change, and tells you exactly what the other setting needs to become to hold the same exposure. Before adjusting for depth of field, motion, or noise level in the field, run the numbers once: if the required shutter speed or ISO comes back outside a range your gear can actually handle, that's the signal to change plan — a faster lens, a different composition, or accepting the original settings — rather than finding out after several wasted long exposures.
+Sometimes you need a shorter shutter at f/2.8, to freeze movement or stop branches blurring in the wind. Each halving of shutter time doubles the ISO.
 
-## Practical checklist
+| Shutter | Required ISO (f/2.8) |
+|---|---|
+| 30 s | 1600 |
+| 15 s | 3200 |
+| about 7.5 s | 6400 |
+| about 4 s | 12800 |
+| about 2 s | 25600 |
+| about 1 s | 51200 |
 
-- Recheck the full exposure trade-off after every aperture change at night; a "small" stop-down can mean minutes of extra shutter time.
-- Compare the ISO-compensation option against the shutter-compensation option before committing — one is usually far more practical than the other for a given shot.
-- If a required ISO comes back above roughly 25,600–51,200 on your camera, expect visibly reduced detail and plan noise reduction into your workflow.
-- Handheld night shots have a hard physical limit — if the calculator asks for an ISO your sensor doesn't reach, a tripod isn't optional.
-- Factor in long-exposure noise reduction time (often equal to the exposure itself) when planning how many shots you can realistically get before the light changes.
+Raising ISO doesn't collect more light; it amplifies the signal you have, so the share of noise grows. How much you can accept depends on your camera and the size you view at. Use the calculator for what's possible, then find your actual limit with test shots.
+
+## Fix aperture and ISO, change only the shutter
+
+Fewer variables make night shooting easier. In my [night light festival post](/blog/night-light-festival-photography-shutter-speed-aperture) all three wide shots were at f/11 and ISO 100, with the shutter changed to 1/2 s, 8 s and 25 s. Each scene had a different light level, so adjusting the shutter alone matched the brightness.
+
+My [light starburst post](/blog/night-photography-light-starburst-settings) gives a conversion table: f/11 at 30 s becomes f/8 at 15 s. It's the same principle. Each stop you open the aperture halves the shutter time, and if you remember that ratio you can guess a workable combination without opening the calculator.
+
+## What if you want to hand-hold it
+
+Suppose f/2.8, 30 s and ISO 1600 is correct and you want 1/60 s to shoot handheld without blur. The ratio from 30 s to 1/60 s is 30 × 60 = 1,800, or about 10.8 stops. Covering that with ISO alone needs 1600 × 1,800, about 2,880,000. No camera does that. Even one with a native maximum of ISO 102,400 only gets you 6 stops from ISO 1600, leaving about 4.8 stops short.
+
+The conclusion is simple. At this light level, handheld shooting can't be solved with ISO. You need a tripod, a much faster lens, extra light, or acceptance of some blur. Working it out on paper beats finding out by trial and error on location.
+
+## If stars must stay points, the shutter is fixed first
+
+For some night scenes, such as a starry sky, the shutter has a ceiling. On full frame with 6.0 µm pixels, 24mm and f/2.8, the NPF rule gives (35 × 2.8 + 30 × 6.0) ÷ 24 = about 11.6 s. Cutting the 30 s baseline to 11.6 s loses about 1.4 stops, and making that up in ISO takes you from 1600 to about 4,100. Here you lock the shutter and let ISO do the adjusting. [The NPF rule guide](/guides/astro-calculator-npf-rule) has the reasoning behind it.
+
+## Order of use
+
+1. Enter your metered baseline (aperture, shutter, ISO) in the calculator.
+2. Change one value, such as stopping down or shortening the shutter, and read what the others become.
+3. If the shutter runs past several minutes or the ISO goes beyond what your camera handles, change the plan.
+4. If you will use noise reduction, count the doubled shooting time.
+
+## The formulas behind it
+
+Stop difference = 2 × log₂(f-number ratio). Shutter time and ISO compensation are powers of 2 raised to the stop difference. NPF is (35 × aperture + 30 × pixel pitch in micrometers) ÷ focal length. The time long-exposure noise reduction takes depends on your camera's settings.

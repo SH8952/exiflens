@@ -1,4 +1,14 @@
-## 2026-12-01 — 영어 가이드 재작성 1차: 5편을 영어 독자 기준으로 새로 작성(번역 아님)
+## 2026-12-01 — 영어 가이드 재작성 2차: 10편을 영어 독자 기준으로 새로 작성(번역 아님) + 한국어 센서 가이드 수치 정정
+- 대상(공백 제외 분량): sensor-size-and-crop-factor-explained(4,502), prime-lens-vs-zoom-lens(4,520), understanding-depth-of-field(4,492), raw-vs-jpeg-which-should-you-shoot(3,571), gps-data-in-photos-privacy(3,960), astro-calculator-milky-way-planning(4,721), astro-calculator-npf-rule(4,451), astrophotography-camera-settings-night-sky(4,262), light-trail-photography-camera-settings(4,044), exposure-calculator-night-photography(3,761). title·날짜·이미지는 그대로, description은 본문에 맞게 수정, updatedAt 2026-12-01.
+- 방침: 1차와 같음(1인칭 사진가 어조, 영어 용어, 미터법+피트·마일 병기, 글마다 구조 변화). 은하수 글은 한국(북위 37도) 전제를 걷어 내고 위도별 고도(북위 35·45도, 남위 35도)와 서머타임 주의를 추가.
+- 사례: 영어 블로그에 이미 실린 내용만 인용(풍경 8장 R5 Mark II/R7, 야간 조명 축제 f/11 1/2·8·25초, 카페 테라스 f/1.4, 40mm 일본 여행, 한낮 골목 RAW). 새 경험담 없음.
+- 정정 1(영어): 한국어판의 "더 긴 초점거리로 배경 흐림 보완"은 같은 구도·같은 조리개에서는 성립하지 않아 영어판에서는 뺌(더 밝은 렌즈만 권장).
+- 정정 2(한국어, sensor-size-and-crop-factor-explained): "APS-C는 풀프레임보다 약 1.5스탑 덜 흐려진다" → 크롭팩터×조리개 기준 약 1.2스탑(1.5배)·약 1.4스탑(캐논 1.6배)로 수정.
+- 박스: sensor-size 글의 "The Mistake: …" 제목만 의도적으로 박스 키워드, 나머지 9편은 박스 키워드 없음.
+- 검증: MDX 컴파일 10/10, 링크 전부 존재, 금칙어 0, tsc 오류 0. 수치는 파이썬으로 재계산(심도 표, NPF 표, 노출 표, 별 이동 픽셀 수).
+- 백업: _backups/en-voice-batchBC_*(en 전체, CHANGELOG, 한국어 원본 .orig). 롤백: `git revert` 또는 백업 복원. 푸시 대기.
+
+## 2026-12-01 — 영어 가이드 재작성 1차: 5편을 영어 독자 기준으로 새로 작성(번역 아님) (푸시 완료 c19b0b3)
 - 방침: 한국어 재작성본의 검증된 숫자·구조를 근거로 하되, 문장은 영어 독자가 읽는 방식으로 새로 씀(1인칭 사진가 어조, "our guide" 같은 회사 어조 제거, 영어 용어·미터법과 피트 병기). 글마다 구조 변화.
 - 대상(공백 제외 분량): nd-filter-types-explained(4,973), beginners-guide-to-manual-mode(4,836), choosing-the-right-nd-filter(3,964), exposure-bracketing-hdr-basics(5,044), wide-angle-vs-telephoto-focal-length(5,468). title·날짜·이미지는 그대로, description은 본문에 맞게 수정, updatedAt 2026-12-01.
 - 사례: 영어 블로그에 이미 실린 내용만 인용(풍경 사진 8장 EXIF, 한낮 골목 EV 12.0~14.9). 새 경험 없음.

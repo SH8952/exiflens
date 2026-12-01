@@ -1,7 +1,8 @@
 ---
 title: "Crop Sensor vs Full Frame: What Sensor Size and Crop Factor Actually Change"
-description: "Mount the same 50mm lens on a crop-sensor body and the shot suddenly looks more 'telephoto.' Here's what crop factor really does to field of view, depth of field, and high-ISO noise, with real numbers."
+description: "Same lens, different sensor, different frame. What crop factor changes (field of view), what it only half changes (background blur), and what it leaves alone, with worked numbers from my own R5 Mark II and R7 shots."
 publishedAt: "2026-09-10"
+updatedAt: "2026-12-01"
 tags: ["sensor size", "crop factor", "full frame"]
 category: "Camera Basics & Exposure"
 image: "/guides/images/sensor-size-and-crop-factor-explained.webp"
@@ -9,28 +10,57 @@ imageCredit: "Alexander Andrews"
 imageCreditUrl: "https://unsplash.com/@alex_andrews?utm_source=ExifLens&utm_medium=referral"
 ---
 
-Move a 50mm lens from a full-frame body to an APS-C crop body, shoot from the same spot, and the frame suddenly looks tighter, almost zoomed in. The usual shorthand is "crop bodies narrow the field of view," but what's actually happening is subtler: the lens's focal length hasn't changed at all, only the area of the image circle the sensor captures has shrunk. Confuse those two ideas and it's easy to get depth-of-field math or high-ISO comparisons wrong. Here's what crop factor changes, and what it never touches.
+Two photos in my [landscape lens post](/blog/landscape-photography-wide-angle-lens-necessary) came from the same RF15-35mm zoom. On the full-frame R5 Mark II it sat at 15mm, a properly wide view. On the APS-C R7 I had it at 31 to 35mm, and the frame looked like a 50 to 56mm standard lens. Same glass, very different pictures.
 
-## Crop factor is what the sensor crops, not what the lens does
+Crop factor causes trouble because it changes some things and leaves others alone. Below I split it into field of view, background blur, and noise, since mixing those three up is how people end up buying the wrong lens for the wrong reason.
 
-Relative to a full-frame sensor (36×24mm), an APS-C sensor (roughly 22.3–23.6×14.9–15.7mm depending on the maker) is about 1.5x smaller by diagonal measurement (1.6x for Canon), and Micro Four Thirds is 2x smaller. A lens simply projects an image circle; the sensor just crops out whatever fits inside its own physical size. That means a 50mm lens stays a genuine 50mm on any body — its perspective, distortion, and every optical property tied to true focal length are unchanged. What changes is that the sensor only shows you the center slice of that projected image, so the same shot from the same spot reads as a narrower field of view, mimicking a longer lens. When you see "equivalent focal length" math like 50mm × 1.5 = 75mm, that's a reference value for what focal length you'd need on full frame to match the same field of view — it does not mean the lens itself is now a 75mm.
+## The lens stays the same; the sensor uses less of it
 
-## Depth of field doesn't scale as cleanly as the focal-length conversion suggests
+A lens projects a circle of light, the image circle. A full-frame sensor measures 36 × 24 mm and records a big piece of that circle. An APS-C sensor is roughly 23.5 × 15.6 mm (Canon's is closer to 22.3 × 14.9 mm) and records a smaller piece from the middle. Micro Four Thirds is smaller still.
 
-Field of view is fairly predictable with the conversion formula, but depth of field (background blur) doesn't follow the same simple multiplication. To match the field of view of a 50mm f/1.8 portrait shot on full frame, you'd need roughly a 33mm lens on APS-C (50mm ÷ 1.5) — and shooting that at the same f/1.8, the background blur comes out about 1.5 stops shallower-looking than the full-frame shot. As a concrete example: reproducing the background blur of an 85mm f/1.4 shot from full frame on APS-C requires a 56mm lens to match the field of view, but the equivalent blur (equivalent aperture) works out closer to f/2.1–f/2.2. That doesn't mean the actual aperture value changes — exposure stays governed by f/1.4 as set — it means the depth-of-field rendering ends up wider (less blurred) than the full-frame equivalent. If maximizing background blur for portraits matters, factor this in and lean toward a faster lens or longer focal length than the raw conversion suggests.
+A 50mm lens is a 50mm lens on every body. Its perspective, its rendering and its real focal length do not move. What changes is how much of the scene lands on the sensor. When people multiply 50mm by 1.5 and say "75mm," they mean "you would need a 75mm lens on full frame to get this framing." The lens itself has not become a 75mm.
 
-## High-ISO noise: a bigger sensor isn't automatically the winner
+## Crop factors at a glance
 
-The common claim that "bigger sensor means less high-ISO noise" only holds when comparing equal pixel pitch. A physically larger sensor, at the same pixel count, has larger individual photosites that gather more light, which improves signal-to-noise ratio. But today's full-frame lineup spans 60+ megapixel high-resolution bodies right next to 20-megapixel low-density ones, and some crop bodies are deliberately designed with lower pixel density — so "sensor size equals noise performance" isn't a reliable shortcut anymore. As a real scenario: if you're shooting an indoor evening event at ISO 6400, checking that specific camera's measured dynamic range and noise performance (DxOMark and similar sources) is a far more reliable guide than assuming sensor size alone settles it. That said, within the same sensor generation, it's still reasonable to expect full frame to have roughly a stop of headroom over APS-C, and APS-C over Micro Four Thirds, all else equal.
+| Sensor | Approx. size | Crop factor | A 50mm lens frames like |
+|---|---|---|---|
+| Medium format (44 × 33 mm class) | 44 × 33 mm | about 0.79 | about 40mm |
+| Full frame | 36 × 24 mm | 1.0 | 50mm |
+| APS-C (Canon) | about 22.3 × 14.9 mm | about 1.6 | about 80mm |
+| APS-C (most others) | about 23.5 × 15.6 mm | about 1.5 | about 75mm |
+| Micro Four Thirds | 17.3 × 13 mm | 2.0 | 100mm |
+| 1-inch | 13.2 × 8.8 mm | about 2.7 | about 135mm |
 
-## A common mistake: choosing crop bodies purely to "reach further"
+Crop factor is simply the full-frame diagonal (about 43.3 mm) divided by your sensor's diagonal. If you want the numbers for your own body and lens, type them into the [crop factor calculator](/tools/crop-factor-calculator). Cambridge in Colour defines it the same way and notes that bigger sensors tend to give shallower depth of field and less noise at the same framing.
 
-Wildlife and bird photographers often gravitate to crop bodies with the reasoning that a narrower field of view effectively reaches farther, but that's only half the story. Shoot the same scene on a full-frame body with matching pixel count and crop the file afterward to the same ratio, and you get theoretically the same result. What actually favors a crop body is pixel density for a given field of view — at equal total megapixels, a crop sensor packs more pixels per unit of subject area, giving you higher effective resolving power on distant subjects. The trade-off is real, though: that density advantage comes with a high-ISO noise penalty. In good daylight, the pixel-density benefit of a crop body for wildlife work is significant; at dawn or dusk with limited light, that same advantage can get eaten up by the increase in noise.
+## Framing is easy to predict; blur is not
 
-## One last checklist
+Equivalent focal length tells you the framing. It does not carry over cleanly to background blur.
 
-- A lens's actual focal length never changes on a different body — only the field of view your sensor captures does.
-- When comparing background blur for the same framing across sensor sizes, think in terms of equivalent aperture, not the raw f-stop number.
-- High-ISO noise depends on pixel density and sensor generation, not sensor size alone — check measured reviews before assuming.
-- If you're picking a crop body specifically for reach, weigh the pixel-density advantage against its low-light noise trade-off.
-- Treat "equivalent focal length" (focal length × crop factor) as a field-of-view reference only — don't plug it directly into depth-of-field or exposure math.
+Say you shoot a portrait with a 50mm f/1.8 on full frame. On a 1.5× body you would need about a 33mm lens (50 ÷ 1.5) to frame the same way from the same spot. Set that lens to f/1.8 as well and the background will be noticeably less blurred than the full-frame version. The gap is roughly the crop factor applied to the aperture: 1.5× is worth about 1.2 stops, Canon's 1.6× about 1.4 stops.
+
+So a full-frame 85mm f/1.4 frames like about 56mm on a 1.5× body, but the blur you get from an f/1.4 lens there matches roughly f/2.1 on full frame (1.4 × 1.5), or f/2.2 at 1.6×. The aperture number itself has not changed, and neither has exposure: an f/1.4 lens still lets in f/1.4 worth of light, so your shutter speed and ISO stay put. Only the look of the blur is shallower on the larger sensor.
+
+When maximum background separation matters, factor that in. A faster lens is the main lever; the numbers above tell you how much you are giving up.
+
+## High-ISO noise: bigger helps, but it isn't a rule
+
+"Bigger sensor, less noise" holds when pixel size is similar and the technology is the same generation. At the same exposure and the same output size, the larger sensor has gathered more total light, and that is where the signal-to-noise advantage comes from.
+
+Reality is messier. A 61MP full-frame body and a 24MP APS-C body can have almost the same pixel pitch (about 3.8 µm and 3.9 µm), and there are 20MP full-frame bodies with big, quiet pixels next to crop bodies with very dense ones. If you need ISO 6400 at an indoor event, read measured noise tests for the specific camera instead of guessing from sensor size. As a rough guide for the same generation of sensor, full frame usually has about a stop of headroom over APS-C, and APS-C about the same over Micro Four Thirds.
+
+## Crop-only lenses on a full-frame body
+
+Lenses designed for crop sensors (RF-S, EF-S and their equivalents) throw a smaller image circle. Mount one on a full-frame body and you may get dark corners, or the camera quietly crops to the middle of the frame and saves fewer megapixels. Going the other way is painless: full-frame lenses work fine on crop bodies, and you only have to convert the framing in your head. If you might upgrade bodies someday, check which kind of lens you are buying before you commit.
+
+## The Mistake: Choosing a Crop Body Only for Reach
+
+"A crop body gets me closer to the bird" is only half true. Take a full-frame photo and crop it to the same framing and you get the same view. The difference is how many pixels survive.
+
+A 45MP full-frame body cropped to an APS-C-sized area (÷ 1.6² = 2.56) leaves about 17.6MP. A 32MP APS-C body records that same framing with all 32 million pixels. That is the real advantage: more pixels on the subject, not more magnification. Meanwhile the denser pixels cost you in dim light, so a crop body that shines on a bright afternoon can lose its edge at dawn.
+
+Whatever you shoot, remember that the real focal length is untouched by the body, and equivalent focal length is a framing comparison only. Don't plug it into depth-of-field or exposure formulas.
+
+## Sources
+
+- [Cambridge in Colour: Digital Camera Sensor Sizes](https://www.cambridgeincolour.com/tutorials/digital-camera-sensor-size.htm). Crop factor, field of view, depth of field and noise.

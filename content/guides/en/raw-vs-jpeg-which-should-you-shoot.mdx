@@ -1,7 +1,8 @@
 ---
 title: "RAW vs. JPEG: Which Should You Shoot?"
-description: "What the two formats actually store, why RAW files are so much larger, and a practical way to decide which one fits your workflow — or whether to shoot both at once."
+description: "What RAW and JPEG actually store, how much editing room 8-bit and 14-bit files give you, what RAW costs in storage and time, and a quick table for choosing, or shooting both."
 publishedAt: "2026-08-26"
+updatedAt: "2026-12-01"
 tags: ["raw-vs-jpeg", "camera-basics", "workflow"]
 category: "Camera Basics & Exposure"
 image: "/guides/images/raw-vs-jpeg-which-should-you-shoot.webp"
@@ -9,43 +10,56 @@ imageCredit: "Brigitta Schneiter"
 imageCreditUrl: "https://unsplash.com/@brisch27?utm_source=ExifLens&utm_medium=referral"
 ---
 
-Every camera offers a choice between RAW and JPEG somewhere in its menu, and most beginners leave it on JPEG without ever knowing there was a decision to make. Understanding what each format actually does changes how you think about the trade-off.
+Open the image quality menu on almost any camera and RAW and JPEG sit side by side. A lot of people never think about it and keep the default JPEG. So the short answer comes first, and the reasons follow.
 
-## Quick Answer: RAW or JPEG?
+## Pick by situation
 
-Shoot JPEG when you want small files and photos ready to share straight from the camera. Shoot RAW when you plan to edit and want the most room to fix exposure and white balance.
-
-| | JPEG | RAW |
+| Situation | Choose | Why |
 |---|---|---|
-| File size | Small | Much larger |
-| Editing room | Limited — the camera's processing is baked in | Extensive — exposure and white balance can be adjusted afterward |
-| Ready to share | Yes | No — needs to be processed and exported first |
-| Best for | Casual shooting, fast sharing, high-volume events | Important shots, tricky light, serious editing |
+| You rarely edit your photos | JPEG | The camera's result is good enough, and files are small |
+| You need to send or share right away | JPEG | Opens anywhere with no conversion |
+| Fast bursts where buffer speed matters | JPEG, or RAW+JPEG | Smaller files clear the buffer faster |
+| Mixed lighting, backlight, high-contrast scenes | RAW | White balance and brightness can be fixed afterward |
+| You edit color and exposure heavily | RAW | JPEG runs out of room quickly |
+| Not sure yet | RAW+JPEG | Costs space, loses nothing |
 
-## What the Two Formats Actually Store
+## A finished print versus the raw ingredients
 
-A JPEG is a finished photo. The camera takes the raw sensor data, applies white balance, contrast, sharpening, noise reduction, and color rendering according to its internal processing settings, then compresses the result into a small, universally readable file. Once that processing happens, the original sensor data is discarded — you're left with the camera's interpretation, permanently baked in.
+A JPEG is the camera's finished interpretation. It applies white balance, contrast, sharpening, noise reduction and color processing to the sensor data, compresses the result, and throws the original data away. You keep one version of the picture, the one the camera decided on.
 
-A RAW file is the sensor data itself, largely untouched. White balance, contrast, and color rendering are stored as instructions rather than applied changes, which means you can revisit and change every one of those decisions later in editing software without any loss of quality, because you're still working from the original capture rather than a processed copy of it.
+A RAW file keeps the sensor's data almost as it was captured. Settings like white balance and contrast are stored as instructions instead of baked in, so your editing software can make those decisions again from scratch, without further quality loss. Canon highlights this as the big benefit: you can change white balance after the shot.
 
-## The Case for JPEG
+## How much room 8 bits versus 14 bits gives you
 
-JPEGs are smaller, faster to write to the memory card, and viewable on literally any device without conversion. If you're shooting fast-moving action and need your camera's buffer to clear quickly between bursts, or you need to hand a client finished images with no editing step in between, JPEG's built-in processing is doing useful work for you rather than getting in your way. For casual shooting where you're happy with what the camera produces straight out of the box, there's no real cost to staying on JPEG.
+JPEG records brightness in 8 bits per color channel, 256 levels. RAW files from most cameras are 12 to 14 bits; Canon describes JPEG as 8-bit and RAW as 14-bit. At 14 bits that is 16,384 levels per channel, 64 times finer than JPEG.
 
-## The Case for RAW
+Finer steps matter when you push an image. Lift dark areas a lot or pull highlights down, and a coarse file shows banding, where smooth tones break into visible steps. A one- or two-stop exposure correction or a sky gradient is where the difference appears first.
 
-RAW earns its size and complexity back the moment something in the shot needs correcting. A slightly wrong white balance, an underexposed shadow that needs recovering, or a highlight that's nearly but not quite clipped are all easy fixes in a RAW file and often impossible to fix well in a JPEG, because the JPEG has already thrown away the data those corrections would draw on. This matters most in situations where getting the exposure and white balance exactly right in-camera is difficult: mixed lighting, high-contrast scenes, anything shot in a hurry.
+My [harsh midday alley post](/blog/harsh-midday-sunlight-alley-photography-exposure) is the classic case. To keep the sky and white walls from blowing out, you expose for the bright parts and the alley inside goes dark. Lifting those shadows later is far easier with a RAW file that holds plenty of information.
 
-RAW also matters more as your editing skill grows. A beginner who barely touches sliders won't notice much difference; a photographer doing deliberate color grading or exposure blending will run into JPEG's limits quickly.
+## What you pay: storage and time
 
-## The Real Cost: File Size and Workflow
+A RAW file is typically 20 to 80 MB depending on resolution, against a few MB for a JPEG. Over a year that adds up to terabytes. Before you commit, enter your shots per day and number of days into the [storage calculator](/tools/storage-calculator) and compare formats. For a multi-day trip, the [trip storage planning guide](/guides/storage-calculator-trip-planning) is the next read.
 
-A RAW file typically runs 20–80MB depending on your camera's resolution, compared to a few megabytes for a JPEG. That difference compounds fast — a day of shooting can fill a memory card, and a year of RAW files can consume terabytes of storage. RAW files also require a compatible editing program to view and process properly; you can't just email one to someone and expect them to open it the way they would a JPEG. If storage space or editing time is genuinely tight, that cost is worth weighing honestly rather than assuming RAW is always the better default.
+There is a time cost too. A RAW file has to be developed and exported before you can email it or post it. If storage or editing time is really tight, don't assume RAW is always right; weigh the cost.
 
-## The Middle Ground: RAW + JPEG
+## Working with RAW files
 
-Most cameras can record both formats simultaneously for every shot, at the cost of extra storage per frame. Because a JPEG is much smaller than a RAW file, it is not double — depending on the camera and settings, it often adds roughly 20–40%. This is a reasonable default for anyone still deciding: you get an instantly shareable JPEG for casual use, and a RAW file sitting alongside it in case a particular shot turns out to need more correction than the JPEG can offer. It's the safest option when you're not yet sure which files you'll actually want to edit.
+1. Import the photos into your editor.
+2. Fix white balance and exposure first.
+3. Adjust contrast and color.
+4. Export a JPEG at the size and color space the destination needs.
 
-## Which Should You Choose?
+Most editors leave the original file alone and store your changes separately, so you can always start over. For the web, export in sRGB; [sRGB vs. Adobe RGB](/guides/color-space-srgb-vs-adobe-rgb) explains why, and [white balance explained](/guides/white-balance-explained) helps with step two.
 
-If you already know you'll edit your photos and want maximum flexibility in exposure and color, shoot RAW. If you want files that are ready to use immediately and don't plan to edit much, JPEG is a legitimate choice, not a compromise. And if you're not sure yet, RAW+JPEG lets you defer the decision without losing anything, at the cost of extra storage.
+## RAW+JPEG when you can't decide
+
+Most cameras can write both formats from a single press of the shutter. Storage use is the RAW size plus the JPEG size, and since the JPEG is much smaller it is far from double. You get a ready-to-share JPEG immediately and a RAW to go back to for the frames that need work. If you don't yet know which files you'll end up editing, this is the safest setting.
+
+## The call
+
+If you will edit the photos and want room to adjust exposure and color, shoot RAW. If you need files you can use immediately and don't plan to edit, JPEG is a perfectly good choice, not a compromise. When in doubt, start with RAW+JPEG.
+
+## Sources
+
+- [Canon Europe: Image File Formats, RAW, JPEG and more](https://www.canon-europe.com/pro/infobank/image-file-types/). What each format stores, JPEG's 8 bits versus RAW's 14 bits, and changing white balance after the shot.
