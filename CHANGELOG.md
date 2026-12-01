@@ -1,3 +1,10 @@
+## 2026-12-01 — 보안 업데이트: Next.js 16.4.2 → 16.4.6 (푸시 대기)
+- 배경: `npm audit`가 Next.js 16.0.0~16.4.4 범위의 보통(moderate) 등급 공지 1건(캐시·이미지 최적화·Edge 관련 7개 항목)을 보고. 수정 버전 16.4.6. ExifLens는 `use cache`·Edge runtime·자체 호스팅을 쓰지 않아 직접 영향은 작으나(이미지 최적화 SVG 항목만 `next/image` 사용으로 해당 가능), 공식 수정 버전이 있어 적용.
+- 변경: `package.json` 의 `next`, `eslint-config-next` 를 16.4.6 으로 정확히 고정(기존처럼 버전 고정 방식 유지), `package-lock.json` 갱신(next·@next/* 12개 항목만 변경). 코드 변경 없음.
+- 미적용(의도): 나머지 패키지(next-intl, lucide-react, react 19.3 등)는 보안 경고가 없는 일반 업데이트라 이번에는 제외(영향 범위가 커서 별도 확인 후). eslint 10·@types/node 26 은 메이저 변경이라 제외. 남은 audit 항목은 개발 도구 내부 minimatch(수정 버전 없음, 운영 영향 없음).
+- 반영 순서: 맥에서 `npm ci` → localhost 확인 → 푸시.
+- 백업: _backups/security-update_20261201_043457. 롤백: `git revert` 또는 백업의 package.json·package-lock.json 복원 후 `npm ci`.
+
 ## 2026-12-01 — 홈 화면 모바일·PC 배치 정리: 사용법 모바일 2열, 사진 도구 9개 무작위(푸시 대기)
 - 요청: 사용법 카드가 모바일에서 1열 1개씩이라 스크롤이 길고, 사진 도구 22개가 홈에 전부 나옴 → 사용법은 모바일 2열, 사진 도구는 모바일 3열×2줄(6개)·PC 3열×3줄(9개)로 제한, "도구 전체 보기" 버튼 유지, 도구는 1시간 단위 무작위, 모바일은 이미지·이름만.
 - `home-usage-section.tsx`: 모바일·태블릿 2열(`grid-cols-2`), PC 3열 유지. 7개(홀수)라 모바일에서 마지막 7번 카드는 가로 전체, PC는 기존처럼 마지막 카드 가로 전체. 모바일 카드 여백·글씨 약간 축소(`p-3 text-xs` → sm 이상 기존 `p-5 text-sm`).
