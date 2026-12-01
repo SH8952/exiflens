@@ -14,6 +14,8 @@ export const BLOG_TO_GUIDES: Record<string, string[]> = {
     "night-cityscape-photography-settings",
     "light-trail-photography-camera-settings",
     "avoiding-camera-shake-long-exposure",
+    "dof-calculator-landscape-sharpness",
+    "exposure-calculator-night-photography",
   ],
   "indoor-photography-fast-aperture-lens": [
     "low-light-noise-reduction-settings",

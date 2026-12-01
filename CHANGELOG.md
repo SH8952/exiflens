@@ -1,4 +1,12 @@
-## 2026-12-01 — 애드센스 준비 3차-4: 가이드 5개 말투·구조 재작성 + 수치 정정 (푸시 대기)
+## 2026-12-01 — 애드센스 준비 3차-5: 가이드 5개 말투·구조 재작성 + 번역투 정리 (푸시 대기)
+- 대상(공백 제외 현재 분량): macro-photography-diffraction-explained(2,344), dof-calculator-landscape-sharpness(2,332), storage-calculator-raw-vs-jpeg(2,286), avoiding-camera-shake-long-exposure(2,372), exposure-calculator-night-photography(2,339). 3차-4와 같은 기준으로 본문 전체를 다시 씀.
+- 새 내용은 계산·공식·도구 실제 동작만 사용: 유효 조리개 N(1+m)와 에어리 디스크 번짐 표(배율 0·0.21·0.5·1:1), 배율별 한계 조리개(f/4.5~f/13), 과초점거리 표(16·24·35·50mm × f/8·11·16)와 전경 1m 예시, 파일 형식별 용량 표(500·2,000·5,000장)와 카드당 매수·백업 포함 계산, 흔들림 번짐 환산(초점거리×각도), 조리개·셔터·ISO 등가 조합표와 손각대 1/60초 계산(약 10.8스탑), NPF 한계 약 11.6초 예시.
+- 직접 촬영 사례(블로그에 이미 쓴 내용만): 야간 조명 축제 글(R7, 15mm F11, 삼각대·25초 사람 잔상, f/11·ISO 100 고정 후 셔터만 조절), 야간 빛 갈라짐 글(f/11 30초 ↔ f/8 15초 대응), 음식 사진 글(F2.8, 배율 0.21 → 번짐 4.5㎛). guide-blog-links.ts에서 축제 글 항목에 dof-calculator-landscape-sharpness, exposure-calculator-night-photography 추가.
+- 정정: macro-diffraction의 "2~3스톱 앞당겨짐"은 1:1에서 정확히 2스탑으로 수정. 압축 RAW를 "무손실"로 단정한 문장을 제조사·기종별로 다르다고 정정. 연속 촬영 버퍼 "절반 매수" 단정을 경향 설명으로 완화. 손떨림 가이드의 "~하십시오" 번역투, "ExifLens의 …계산기(/tools/…)" 홍보·깨진 링크 문장 제거(실제 링크로 교체).
+- 검증: MDX 컴파일 5/5, 내부 링크 전부 존재, 박스 키워드 없음, 번역투 0, tsc 오류 0, frontmatter(제목·날짜·이미지) 변동 없음. (localhost 확인 후 푸시)
+- 백업: _backups/voice-batchE_20261201_084810. 롤백: `git revert` 또는 백업 복원.
+
+## 2026-12-01 — 애드센스 준비 3차-4: 가이드 5개 말투·구조 재작성 + 수치 정정 (푸시 완료 b9294fa)
 - 대상(공백 제외 현재 분량): filter-stacking-guide(2,943), macro-depth-of-field-vs-standard-dof(2,622), storage-calculator-trip-planning(2,325), macro-photography-basics(2,425), timelapse-calculator-interval-shooting(2,523). 같은 기준(합니다체, 질문·숫자·단계, 글마다 구조·소제목·마무리 다르게)으로 본문 전체를 다시 씀.
 - 새 내용은 계산·공식·도구 실제 동작만 사용: 필터 두께별 모서리 빛 이동 거리(d×tan 화각 절반) 표, 스탑 합산(ND 6스탑+CPL 1~2스탑 → 약 3~4초), 유리면 반사 약 4퍼센트 계산, 매크로 심도 식 2Nc(1+m)/m²와 배율별 표, 실효 조리개·회절 번짐(1:1 f/11 약 29.5㎛), 1:1 흔들림 0.1mm = 약 17화소, 일수·형식별 용량 표(JPEG 8/RAW 30/무압축 65MB, 1GB=1,000MB), 10Mbps 63GB ≈ 14시간, 타임랩스 매수·간격·셔터 각도 비율 표(30/70퍼센트 기준).
 - 직접 촬영 사례(블로그에 이미 쓴 내용만): macro-photography-basics·macro-depth-of-field 가이드에 음식 사진 글(R7, RF15-35mm, 최대 배율 0.21, F2.8, 심도 약 3mm)을 연결. guide-blog-links.ts의 해당 블로그 항목에 macro-depth-of-field-vs-standard-dof 추가.
