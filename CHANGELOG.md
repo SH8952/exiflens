@@ -1,4 +1,12 @@
-## 2026-12-01 — 기본 언어를 영어(en)에서 한국어(ko)로 변경 (푸시 전)
+## 2026-12-01 — 영어 가이드 재작성 1차: 5편을 영어 독자 기준으로 새로 작성(번역 아님)
+- 방침: 한국어 재작성본의 검증된 숫자·구조를 근거로 하되, 문장은 영어 독자가 읽는 방식으로 새로 씀(1인칭 사진가 어조, "our guide" 같은 회사 어조 제거, 영어 용어·미터법과 피트 병기). 글마다 구조 변화.
+- 대상(공백 제외 분량): nd-filter-types-explained(4,973), beginners-guide-to-manual-mode(4,836), choosing-the-right-nd-filter(3,964), exposure-bracketing-hdr-basics(5,044), wide-angle-vs-telephoto-focal-length(5,468). title·날짜·이미지는 그대로, description은 본문에 맞게 수정, updatedAt 2026-12-01.
+- 사례: 영어 블로그에 이미 실린 내용만 인용(풍경 사진 8장 EXIF, 한낮 골목 EV 12.0~14.9). 새 경험 없음.
+- 박스: manual-mode의 FAQ 제목만 박스 키워드로 유지, 나머지는 박스 키워드 없음.
+- 검증: MDX 컴파일 5/5, 링크 전부 존재, 금칙어 0, tsc 오류 0.
+- 백업: _backups/en-voice-batchA_20261201_092555. 롤백: `git revert` 또는 백업 복원.
+
+## 2026-12-01 — 기본 언어를 영어(en)에서 한국어(ko)로 변경 (푸시 완료 2b072ae)
 - 변경: src/i18n/routing.ts의 defaultLocale "en" → "ko" (주석 포함). 효과: exifnd.com 접속 시 /ko로 이동, 접두사 없는 주소(/blog/x 등)는 /ko/...로 308 이동, hreflang x-default가 /ko로 바뀜(src/lib/seo.ts가 routing.defaultLocale을 읽음), 알 수 없는 언어 요청의 대체 메시지도 한국어.
 - 결정 배경: 한국어 중심 보강 작업 시기이고 현재 노출·클릭이 적어 영어 방문 영향이 작다고 판단(사용자 결정, 방법 A 선택). 영어 주소(/en/...)와 언어 전환 링크는 그대로 동작.
 - 검증: tsc 오류 0, 코드에 "/en" 하드코딩 없음 확인(주석 제외). localhost에서 / 및 /blog 접속 이동 확인 후 푸시.

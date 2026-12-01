@@ -1,7 +1,8 @@
 ---
 title: "Exposure Bracketing & HDR Basics: Capturing a Scene Your Sensor Can't"
-description: "When a bright sky and a dark interior sit in the same frame, one exposure isn't enough. Here's how to set up AEB bracketing and avoid the common pitfalls of HDR blending."
+description: "How to tell whether a scene needs bracketing, how many frames and how much spacing to use, why only the shutter speed should change, and how to avoid ghosting and halos when merging."
 publishedAt: "2026-09-04"
+updatedAt: "2026-12-01"
 tags: ["exposure-bracketing", "hdr", "dynamic-range"]
 category: "Camera Basics & Exposure"
 image: "/guides/images/exposure-bracketing-hdr-basics.webp"
@@ -9,37 +10,70 @@ imageCredit: "Federico Beccari"
 imageCreditUrl: "https://unsplash.com/@federize?utm_source=ExifLens&utm_medium=referral"
 ---
 
-If you've ever exposed for a face near a window only to blow out the view outside, or exposed for the window and lost the face to shadow, that's not a technique problem — it's your sensor's dynamic range (the spread between the brightest and darkest tones it can record) running out before the scene's actual brightness range does. No single exposure can solve that physically. The fix is to shoot several exposures of the same frame and combine them afterward — a technique called exposure bracketing, with the merge itself known as HDR (High Dynamic Range) blending.
+You're photographing someone sitting at a window. Expose for the face and the window blows out. Expose for the window and the face goes dark. If no setting gets both, the limit probably isn't your skill. The brightness range in the scene is bigger than what the sensor can record in one frame, its dynamic range.
 
-## Setting up AEB (Auto Exposure Bracketing)
+Shooting several frames at different exposures is called bracketing, and combining them into one picture is HDR blending. But not every backlit scene needs it, so this guide starts with how to tell when it does.
 
-Most cameras let you set both the number of frames and the stop (EV) spacing in the AEB menu. For an ordinary backlit scene where the interior/exterior gap isn't extreme, 3 frames at ±2EV (say -2EV/0EV/+2EV) is often enough. But for an extreme scene — a sunset sky against a dark foreground — 5 frames at ±1EV (-2/-1/0/+1/+2EV) captures the tonal transition more finely, which noticeably reduces banding and noise when you blend later. Most cameras cap AEB at 3 frames, so anything beyond that means switching to manual shutter changes between shots.
+## Check whether one frame is enough
 
-## Why you only touch shutter speed
+Take a shot and look at the histogram. If the graph is cut off against the right edge, highlights are clipped. If it's cut off against the left, shadows are crushed. Your camera's highlight warning, the blinking areas on the playback screen, tells you the same thing.
 
-Bracketing only works cleanly if aperture and ISO stay fixed and shutter speed does all the work. Change the aperture between frames and your depth of field shifts too, which misaligns edges when the images merge. Change ISO and the noise pattern differs frame to frame, which trips up the blending software's ability to stitch tones smoothly. Lock in f/8 and ISO 100, then move shutter speed alone across 1/500s (-2EV), 1/125s (0EV), and 1/30s (+2EV) — all three frames keep the same depth of field and noise character, so the blend holds together.
+When only one end is clipped, and only a bit, moving the exposure about a stop and fixing the rest from the RAW file solves it most of the time. Bracketing is for scenes where both ends are badly clipped, where saving one side loses the other. Histogram basics are in the [histogram guide](/guides/how-to-read-a-histogram), and the sensor's range is covered in the [dynamic range guide](/guides/understanding-dynamic-range).
 
-## Why a tripod is close to mandatory
+You can see this decision at work in the blog post about [harsh midday sun in alleys](/blog/harsh-midday-sunlight-alley-photography-exposure). Eight frames taken around the same time measured between EV 12.0 and 14.9, about 3 stops apart, depending on the scene. That post protects the sky and bright walls first and lifts the dark areas from RAW. If the gap inside a single frame is bigger than that, that's when you reach for bracketing.
 
-Because the technique relies on merging multiple frames, even a small amount of movement between shots shows up as doubled or blurred edges in the blend. If a tripod isn't an option, fire the AEB burst using continuous high-speed drive so all three frames land in a fraction of a second, minimizing hand-shake drift, then make sure to run the alignment step in your blending software afterward. Auto-alignment handles flat scenes reasonably well but can leave visible distortion in scenes with strong perspective, so treat it as a backup rather than a substitute for a tripod.
+## How many frames, and how far apart
 
-## Ghosting from moving subjects
+Most cameras have an AEB menu (auto exposure bracketing) for the number of frames and the spacing.
 
-Anything that shifts position between frames — leaves in the wind, a person walking through, rippling water — tends to show up as a translucent double image after blending, a problem known as ghosting. Most HDR software (Lightroom, Photomatix, and similar) offers ghost removal, but it works by pulling one reference frame's exposure into just that region, which isn't a perfect fix. For a busy street scene with a lot of movement, a single RAW exposure recovered with highlight/shadow sliders in post often looks more natural than a bracketed blend.
+| Scene | Suggested | Exposures |
+|---|---|---|
+| Typical backlit scene | 3 frames, ±2 EV | -2 / 0 / +2 EV |
+| Extreme contrast, like a sunset sky over a dark foreground | 5 frames, 1 EV apart | -2 / -1 / 0 / +1 / +2 EV |
 
-## Why RAW matters here
+Closer spacing with 5 frames gives smoother blends and less visible banding or noise. Many cameras limit AEB to 3 frames, though, and if you need more you'll have to change the shutter speed by hand.
 
-JPEG frames are already compressed down to 8-bit tonal data, which limits how much brightness information the blend has to work with. RAW preserves the original 12-14 bit tonal range, so merging the same three exposures produces a noticeably smoother transition between sky and shadow. The gap between RAW and JPEG results widens the more aggressive your tone mapping is (the stronger that exaggerated "HDR look" gets), so shooting bracketed sequences in RAW is worth the extra file size.
+## Change only the shutter speed
 
-## A common mistake
+Keep aperture and ISO fixed and vary the shutter speed. A different aperture changes the depth of field from frame to frame, so edges don't line up in the blend. A different ISO changes the noise pattern and makes it harder for software to join the tones smoothly.
 
-It's easy to set the stop spacing too tight — ±0.3EV, say — and end up with three frames that barely extend the dynamic range at all. The spacing should match the actual brightness gap in the scene, and it's worth checking the highlights of your brightest frame and the shadows of your darkest frame on the camera's rear screen right after shooting, so you catch clipped tones before you've left the location.
+For example, lock f/8 and ISO 100, then shoot 1/500 s (-2 EV), 1/125 s (0 EV) and 1/30 s (+2 EV). Two stops is a factor of 4, so each step makes the shutter four times longer. All three frames share the same depth of field and noise, which keeps the result natural.
 
-## Quick checklist
+## Without a tripod
 
-- Lock aperture and ISO, and vary only shutter speed across the bracket.
-- Try 3 frames at ±2EV for ordinary backlit scenes, 5 frames at ±1EV for extreme dynamic range.
-- Use a tripod when you can; fall back on continuous burst mode to minimize hand-shake drift.
-- For scenes with a lot of movement, consider a single RAW exposure with highlight/shadow recovery instead of bracketing.
-- Shoot RAW to preserve the most tonal information for the blend.
-- Check the highlight and shadow clipping on your brightest and darkest frames on-site before you move on.
+Frames are stacked on top of each other, so even a little movement between them gives double edges or softness. A tripod is the safe choice. If you can't use one, shoot a 3-frame AEB burst on the fastest drive mode to minimize the difference between frames, and turn on alignment when you merge. Alignment copes well with flat scenes but can leave distortion in scenes with strong perspective. Use a tripod when you can.
+
+## Moving things leave ghosts
+
+Leaves in the wind, people walking and water ripples change position between frames, so a blended image shows them semi-transparent and doubled. That's ghosting. Software like Lightroom and Photomatix has ghost-removal options, which work by using one reference frame in the affected area, and they aren't perfect. For busy scenes such as crowded streets, one RAW file with the highlight and shadow sliders often looks more natural than a bracketed blend.
+
+## Shoot RAW
+
+JPEGs store 8 bits per channel, so each frame has limited tonal information to merge. RAW keeps 12 to 14 bits, so the transition between sky and shadow is much smoother after merging the same three frames. The stronger the tone mapping, the bigger the gap, so shoot brackets in RAW whenever you can.
+
+## Decide what you must protect
+
+AEB brackets above and below whatever the camera metered as 0 EV, so the base value matters. For a sunset where the sky is the subject, first find the darkest frame that keeps the clouds from clipping, then climb up from there. For an interior where you want the view outside the window, base the bracket on the frame where the window is correctly exposed. Once you know which area has to survive, the number of frames and the spacing follow.
+
+Keep the shooting order the same each time too, dark to bright or the reverse. It makes sets easy to find in a folder and stops the merge software from grouping frames wrongly.
+
+## After the merge, step back
+
+Heavy tone mapping brings out dark detail but tends to leave halos, the glowing outlines around bright edges. An image can look great right after you finish and overcooked when you look again later. Push the sliders all the way, then pull back to about halfway, and compare against a single-frame version. The test is whether it looks like what you saw standing there.
+
+## What people overlook
+
+Setting the spacing too tight, like ±0.3 EV, gives you three frames that barely add range. Match spacing to the contrast of the scene. And check the screen right after shooting: look at the highlights of your brightest frame and the shadows of your darkest to confirm neither is crushed. It saves you from reshooting later.
+
+## A quick pass before shooting
+
+- Are aperture and ISO fixed, with only the shutter speed changing?
+- Did you start with 3 frames at ±2 EV, or 5 frames at 1 EV for extreme scenes?
+- Are you on a tripod, or on burst to reduce movement?
+- With lots of moving subjects, did you consider a single RAW instead?
+- Are you shooting RAW?
+- Did you check the brightest and darkest frames on the screen?
+
+## Further reading
+
+- [TechRadar: Bracketing explained](https://www.techradar.com/how-to/photography-video-capture/cameras/bracketing-explained-what-you-need-to-know-about-maximising-detail-1321001) covers AEB, fixed aperture and the basics of HDR merging.
