@@ -1,4 +1,12 @@
-## 2026-12-01 — 일본어 가이드 재작성 1차: 15편을 일본어 독자 기준으로 새로 작성(번역 아님) (푸시 대기)
+## 2026-12-01 — 일본어 가이드 재작성 2차: 15편을 일본어 독자 기준으로 새로 작성(번역 아님) (푸시 대기)
+- 대상(공백 제외 글자 수): avoiding-camera-shake-long-exposure(2,342), how-to-choose-a-tripod(2,439), filter-stacking-guide(2,727), graduated-nd-filter-guide(2,300), nd-filter-vs-polarizer-filter(2,399), exposure-calculator-nd-filter-long-exposure(2,633), macro-photography-basics(2,331), macro-depth-of-field-vs-standard-dof(2,443), macro-photography-diffraction-explained(2,183), the-exposure-triangle-explained(2,641), back-button-focus-explained(2,401), dof-calculator-landscape-sharpness(2,260), dof-calculator-portrait-background-blur(2,429), exif-remover-stock-photo-submission(2,479), how-to-add-exif-frame-to-photos(2,561). 모두 updatedAt 2026-12-01, 제목·설명 일본어로 새로 작성. 1차 상태도 "푸시 완료"로 갱신.
+- 방침: 1차와 같음. 영어 재작성본의 검증된 수치를 사실 기준으로 삼아 일본어 독자용으로 새로 씀(です・ます체, 미터법만 사용, ft/in 제거, 일본어 UI 표기(「GPS位置情報のみ削除」「IPTCを削除」 등)에 맞춤).
+- 사례: 일본어 블로그에 이미 있는 글만 인용(밤 조명 축제 8초·25초, 건축 실내 1/2초 손각, 실내 F1.4 카페, 음식 접사 0.21배·약 3mm).
+- 박스: 의도된 박스 없음(박스 키워드 0).
+- 검증: MDX 컴파일 15/15, 링크 전부 존재, 금칙어 0, tsc 오류 0. 수치(단·배율·피사계심도·회절 표) 재계산 일치.
+- 백업: _backups/ja-voice-batch2_20261201_133120. 롤백: `git revert` 또는 백업 복원.
+
+## 2026-12-01 — 일본어 가이드 재작성 1차: 15편을 일본어 독자 기준으로 새로 작성(번역 아님) (푸시 완료)
 - 계획: 일본어 39편을 15편 + 15편 + 9편으로 진행(사용자 지시). 1차 = 영어 1·2차와 같은 15편.
 - 대상(공백 제외 글자 수): nd-filter-types-explained(2,813), beginners-guide-to-manual-mode(2,729), choosing-the-right-nd-filter(2,376), exposure-bracketing-hdr-basics(2,768), wide-angle-vs-telephoto-focal-length(2,994), sensor-size-and-crop-factor-explained(2,773), prime-lens-vs-zoom-lens(2,735), understanding-depth-of-field(2,658), raw-vs-jpeg-which-should-you-shoot(2,140), gps-data-in-photos-privacy(2,255), astro-calculator-milky-way-planning(2,465), astro-calculator-npf-rule(2,620), astrophotography-camera-settings-night-sky(2,382), light-trail-photography-camera-settings(2,178), exposure-calculator-night-photography(2,310). 모두 updatedAt 2026-12-01, 제목·설명 일본어로 새로 작성.
 - 방침: 영어 재작성본의 검증된 수치를 사실 기준으로 삼아 일본어 독자용으로 새로 씀(です・ます체, 미터법만 사용, 35mm판 환산·APS-C 표기, 일본 위도 기준 은하수 고도: 북위 26도 약 35°·35도 약 26°·43도 약 18°, 일본은 서머타임 없음, 도쿄역 좌표 예시, iPhone 위치정보 설정 경로, 프리마켓 앱 표현). 새 경험담 없음.
