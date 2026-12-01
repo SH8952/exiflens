@@ -1,4 +1,11 @@
-## 2026-12-01 — 일본어 가이드 재작성 3차(마지막): 9편을 일본어 독자 기준으로 새로 작성(번역 아님) — 일본어 39편 완료 (푸시 대기)
+## 2026-12-01 — 스페인어 가이드 재작성 1차: 15편을 스페인어권 독자 기준으로 새로 작성(번역 아님) (푸시 대기)
+- 대상: nd-filter-types-explained, beginners-guide-to-manual-mode, choosing-the-right-nd-filter, exposure-bracketing-hdr-basics, wide-angle-vs-telephoto-focal-length, sensor-size-and-crop-factor-explained, prime-lens-vs-zoom-lens, understanding-depth-of-field, raw-vs-jpeg-which-should-you-shoot, gps-data-in-photos-privacy, astro-calculator-milky-way-planning, astro-calculator-npf-rule, astrophotography-camera-settings-night-sky, light-trail-photography-camera-settings, exposure-calculator-night-photography. 모두 updatedAt 2026-12-01, 제목·설명 새로 작성(단어 수 863~1,325).
+- 방침: 영어 재작성본의 검증된 수치를 사실 기준으로 스페인어(중립 스페인어, tú, 미터법, 소수점 '.', 렌즈=objetivo)로 새로 씀. 스페인어권 중고 거래 사례(Wallapop/Mercado Libre/Marketplace), 마드리드 위도 기준 은하수 고도. 스페인어 블로그가 없어 블로그 링크는 "(en inglés)" 표기로 영어 블로그 연결.
+- 박스: 자주 묻는 질문(manual-mode)·실수(sensor-size)만 의도된 박스.
+- 검증: MDX 컴파일 15/15, 링크 전부 존재, 금칙어 0, tsc 오류 0.
+- 백업: _backups/es-voice-batch1_20261201_134420
+
+## 2026-12-01 — 일본어 가이드 재작성 3차(마지막): 9편을 일본어 독자 기준으로 새로 작성(번역 아님) — 일본어 39편 완료 (푸시 완료)
 - 대상(공백 제외 글자 수): print-resolution-calculator-poster(2,529), print-resolution-calculator-album(2,533), storage-calculator-raw-vs-jpeg(2,370), storage-calculator-trip-planning(2,429), street-photography-exposure-settings(2,874), studio-lighting-basics(2,393), timelapse-calculator-interval-shooting(2,591), timelapse-calculator-storage-planning(2,491), white-balance-explained(2,679). 모두 updatedAt 2026-12-01, 제목·설명 일본어로 새로 작성. 2차 상태도 "푸시 완료"로 갱신.
 - 방침: 1·2차와 같음. 영어 재작성본의 검증된 수치를 사실 기준으로 삼아 일본어 독자용으로 새로 씀(です・ます체, 미터법 위주). 포스터는 A2·A1 등 센티미터/A판 기준으로 환산, 앨범은 재단 여백 약 3mm, 스냅 글은 일본 상용 전원 주파수(동일본 50Hz·서일본 60Hz)에 따른 전자셔터 줄무늬 주의, 화이트밸런스는 일본 조명 표기(주광색·주백색·전구색 ≒ 6,500K·5,000K·3,000K) 추가.
 - 사례: 일본어 블로그에 이미 있는 글만 인용(거리 스냅 6장·한낮 골목 8장, 같은 사진 두 가지 보정, 눈 오는 밤). 새 경험담 없음.

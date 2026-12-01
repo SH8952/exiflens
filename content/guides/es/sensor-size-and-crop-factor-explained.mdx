@@ -1,7 +1,8 @@
 ---
-title: "Sensor APS-C vs Full Frame: Qué cambia realmente el tamaño de sensor y el factor de recorte"
-description: "El mismo objetivo de 50mm se ve más 'teleobjetivo' al montarlo en un cuerpo APS-C. Aquí está lo que el factor de recorte cambia de verdad en el ángulo de visión, la profundidad de campo y el ruido en ISO alto, con números concretos."
+title: "Tamaño del sensor y factor de recorte: qué cambia y qué no con el mismo objetivo"
+description: "El mismo RF15-35 mm sobre una cámara de fotograma completo y sobre una APS-C dio dos fotos muy distintas. Separo el factor de recorte en encuadre, desenfoque y ruido, para que no compres el objetivo equivocado por una razón equivocada."
 publishedAt: "2026-09-10"
+updatedAt: "2026-12-01"
 tags: ["tamaño de sensor", "factor de recorte", "full frame"]
 category: "Fundamentos de cámara y exposición"
 image: "/guides/images/sensor-size-and-crop-factor-explained.webp"
@@ -9,28 +10,57 @@ imageCredit: "Alexander Andrews"
 imageCreditUrl: "https://unsplash.com/@alex_andrews?utm_source=ExifLens&utm_medium=referral"
 ---
 
-Monta un objetivo de 50mm en un cuerpo full frame y luego en un cuerpo APS-C, dispara desde el mismo punto, y el encuadre de repente se ve más cerrado, casi como si hubieras hecho zoom. La explicación habitual es que "los cuerpos APS-C recortan el ángulo de visión", pero lo que realmente ocurre es más sutil: la distancia focal del objetivo no cambia en absoluto, solo se reduce el área del círculo de imagen que el sensor capta. Confundir estas dos ideas lleva fácilmente a errores al calcular la profundidad de campo o al comparar el ruido en ISO alto. Veamos qué cambia el factor de recorte y qué no toca nunca.
+Dos fotos de mi [entrada sobre objetivos para paisaje](/blog/landscape-photography-wide-angle-lens-necessary) (en inglés) salieron del mismo zoom RF15-35 mm. En la R5 Mark II de fotograma completo estaba a 15 mm, una vista bien ancha. En la R7 APS-C lo tenía a 31 y 35 mm, y el encuadre parecía el de un objetivo estándar de 50 a 56 mm. El mismo vidrio, dos fotos muy diferentes.
 
-## El factor de recorte es lo que recorta el sensor, no lo que hace el objetivo
+El factor de recorte da problemas porque cambia unas cosas y deja otras igual. Más abajo lo separo en campo de visión, desenfoque del fondo y ruido, porque mezclar esas tres cosas es como la gente acaba comprando el objetivo equivocado por la razón equivocada.
 
-Respecto a un sensor full frame (36×24mm), un sensor APS-C (aproximadamente 22.3–23.6×14.9–15.7mm según el fabricante) es cerca de 1.5x más pequeño en la medida diagonal (1.6x en Canon), y Micro Cuatro Tercios es 2x más pequeño. Un objetivo simplemente proyecta un círculo de imagen; el sensor solo recorta lo que cabe dentro de su propio tamaño físico. Eso significa que un objetivo de 50mm sigue siendo un verdadero 50mm en cualquier cuerpo: su perspectiva, distorsión y cualquier propiedad óptica ligada a la distancia focal real no cambian. Lo que cambia es que el sensor solo te muestra la porción central de esa imagen proyectada, por lo que la misma toma desde el mismo lugar se percibe con un ángulo de visión más estrecho, imitando un objetivo más largo. Cuando ves cálculos de "distancia focal equivalente" como 50mm × 1.5 = 75mm, eso es un valor de referencia para saber qué distancia focal necesitarías en full frame para igualar el mismo ángulo de visión; no significa que el objetivo se convierta en un 75mm real.
+## El objetivo es el mismo; el sensor usa menos
 
-## La profundidad de campo no escala de forma tan directa como sugiere la conversión de distancia focal
+Un objetivo proyecta un círculo de luz, el círculo de imagen. Un sensor de fotograma completo mide 36 × 24 mm y registra una porción grande de ese círculo. Un sensor APS-C mide más o menos 23.5 × 15.6 mm (el de Canon se acerca más a 22.3 × 14.9 mm) y registra una porción menor del centro. Micro Cuatro Tercios es todavía más pequeño.
 
-El ángulo de visión es bastante predecible con la fórmula de conversión, pero la profundidad de campo (el desenfoque de fondo) no sigue esa misma multiplicación simple. Para igualar el ángulo de visión de un retrato tomado a 50mm f/1.8 en full frame, necesitarías aproximadamente un objetivo de 33mm en APS-C (50mm ÷ 1.5); y disparando a ese mismo f/1.8, el desenfoque de fondo resulta cerca de 1.5 pasos menos pronunciado que en la toma de full frame. Como ejemplo concreto: reproducir el desenfoque de fondo de una toma a 85mm f/1.4 en full frame sobre un cuerpo APS-C requiere un objetivo de 56mm para igualar el ángulo de visión, pero el desenfoque equivalente (apertura equivalente) se acerca más a f/2.1–f/2.2. Esto no significa que el valor de apertura real cambie —la exposición sigue rigiéndose por el f/1.4 configurado—, sino que la representación de la profundidad de campo termina siendo más amplia (menos desenfocada) que su equivalente en full frame. Si maximizar el desenfoque de fondo en retratos es importante, conviene tener esto en cuenta y elegir un objetivo más luminoso o de mayor distancia focal de lo que sugiere la conversión bruta.
+Un objetivo de 50 mm es de 50 mm en cualquier cuerpo. Su perspectiva, su dibujo y su distancia focal real no cambian. Lo que cambia es cuánta escena cae sobre el sensor. Cuando alguien multiplica 50 mm por 1.5 y dice «75 mm», quiere decir «necesitarías un objetivo de 75 mm en fotograma completo para tener este encuadre». El objetivo no se ha convertido en un 75 mm.
 
-## Ruido en ISO alto: un sensor más grande no gana automáticamente
+## Los factores de recorte de un vistazo
 
-La afirmación común de que "un sensor más grande significa menos ruido en ISO alto" solo se sostiene al comparar el mismo tamaño de píxel (pixel pitch). Un sensor físicamente más grande, con el mismo número de píxeles, tiene fotositos individuales más grandes que captan más luz, lo que mejora la relación señal-ruido. Pero la gama actual de full frame incluye tanto cuerpos de alta resolución con más de 60 megapíxeles como modelos de baja densidad de 20 megapíxeles, y algunos cuerpos APS-C están diseñados deliberadamente con menor densidad de píxeles, así que "tamaño de sensor equivale a rendimiento en ruido" ya no es un atajo confiable. Como escenario real: si vas a fotografiar un evento nocturno en interior a ISO 6400, revisar el rango dinámico medido y las pruebas de ruido de esa cámara específica (DxOMark y fuentes similares) es una guía mucho más fiable que asumir que el tamaño del sensor lo resuelve todo por sí solo. Dicho esto, dentro de la misma generación de sensores, sigue siendo razonable esperar que full frame tenga aproximadamente un paso de ventaja sobre APS-C, y APS-C sobre Micro Cuatro Tercios, en igualdad de condiciones.
+| Sensor | Tamaño aprox. | Factor de recorte | Un 50 mm encuadra como |
+|---|---|---|---|
+| Formato medio (clase 44 × 33 mm) | 44 × 33 mm | aprox. 0.79 | aprox. 40 mm |
+| Fotograma completo | 36 × 24 mm | 1.0 | 50 mm |
+| APS-C (Canon) | aprox. 22.3 × 14.9 mm | aprox. 1.6 | aprox. 80 mm |
+| APS-C (la mayoría de las demás) | aprox. 23.5 × 15.6 mm | aprox. 1.5 | aprox. 75 mm |
+| Micro Cuatro Tercios | 17.3 × 13 mm | 2.0 | 100 mm |
+| 1 pulgada | 13.2 × 8.8 mm | aprox. 2.7 | aprox. 135 mm |
 
-## Un error común: elegir cuerpos APS-C solo para "llegar más lejos"
+El factor de recorte es simplemente la diagonal del fotograma completo (unos 43.3 mm) dividida por la diagonal de tu sensor. Si quieres los números de tu propio cuerpo y objetivo, escríbelos en la [calculadora de factor de recorte](/tools/crop-factor-calculator). Cambridge in Colour lo define igual y señala que los sensores más grandes tienden a dar menos profundidad de campo y menos ruido con el mismo encuadre.
 
-Los fotógrafos de fauna y aves suelen inclinarse por cuerpos APS-C con el razonamiento de que un ángulo de visión más estrecho equivale a llegar más lejos, pero esa es solo media verdad. Si fotografías la misma escena con un cuerpo full frame de igual número de píxeles y luego recortas el archivo con la misma proporción, obtienes teóricamente el mismo resultado. Lo que realmente favorece a un cuerpo APS-C es la densidad de píxeles para un ángulo de visión dado: con la misma cantidad total de megapíxeles, un sensor APS-C concentra más píxeles por unidad de área del sujeto, lo que ofrece mayor poder de resolución efectivo sobre sujetos lejanos. Sin embargo, la contrapartida es real: esa ventaja de densidad viene acompañada de una penalización en ruido a ISO alto. Con buena luz diurna, la ventaja de densidad de píxeles de un cuerpo APS-C para fotografía de fauna es significativa; al amanecer o al atardecer, con poca luz, esa misma ventaja puede verse anulada por el aumento del ruido.
+## El encuadre es fácil de predecir; el desenfoque, no
 
-## Lista de verificación
+La distancia focal equivalente te dice el encuadre. No se traslada limpiamente al desenfoque del fondo.
 
-- La distancia focal real de un objetivo nunca cambia en un cuerpo distinto; solo cambia el ángulo de visión que capta tu sensor.
-- Al comparar el desenfoque de fondo para el mismo encuadre entre distintos tamaños de sensor, piensa en términos de apertura equivalente, no en el valor de f/stop bruto.
-- El ruido en ISO alto depende de la densidad de píxeles y la generación del sensor, no solo del tamaño del sensor; revisa pruebas medidas antes de asumir.
-- Si eliges un cuerpo APS-C específicamente por alcance, sopesa la ventaja de densidad de píxeles frente a su contrapartida de ruido en poca luz.
-- Trata la "distancia focal equivalente" (distancia focal × factor de recorte) solo como referencia de ángulo de visión, no la apliques directamente en cálculos de profundidad de campo o exposición.
+Digamos que haces un retrato con un 50 mm f/1.8 en fotograma completo. En un cuerpo 1.5× necesitarías un objetivo de unos 33 mm (50 ÷ 1.5) para encuadrar igual desde el mismo sitio. Si ese objetivo también está a f/1.8, el fondo quedará claramente menos desenfocado que en la versión de fotograma completo. La diferencia es más o menos el factor de recorte aplicado a la apertura: 1.5× vale unos 1.2 pasos, y el 1.6× de Canon unos 1.4 pasos.
+
+Así, un 85 mm f/1.4 de fotograma completo encuadra como unos 56 mm en un cuerpo 1.5×, pero el desenfoque que da allí un objetivo f/1.4 equivale más o menos a f/2.1 en fotograma completo (1.4 × 1.5), o a f/2.2 con 1.6×. El número de apertura no ha cambiado, ni tampoco la exposición: un objetivo f/1.4 sigue dejando entrar luz de f/1.4, así que tu velocidad y tu ISO se quedan como están. Solo el aspecto del desenfoque es menos profundo en el sensor más grande.
+
+Cuando lo que importa es la máxima separación del fondo, tenlo en cuenta. Un objetivo más luminoso es la palanca principal; las cifras de arriba te dicen cuánto estás cediendo.
+
+## Ruido a ISO alto: más grande ayuda, pero no es una regla
+
+«Sensor más grande, menos ruido» se cumple cuando el tamaño de píxel es parecido y la tecnología es de la misma generación. Con la misma exposición y el mismo tamaño de salida, el sensor más grande ha reunido más luz total, y de ahí viene la ventaja en la relación señal-ruido.
+
+La realidad es más desordenada. Un cuerpo de fotograma completo de 61 MP y uno APS-C de 24 MP pueden tener casi el mismo paso de píxel (unos 3.8 µm y 3.9 µm), y existen cuerpos de fotograma completo de 20 MP con píxeles grandes y silenciosos junto a cuerpos recortados con píxeles muy densos. Si necesitas ISO 6400 en un evento en interior, lee pruebas de ruido medidas de esa cámara concreta en lugar de adivinar por el tamaño del sensor. Como guía aproximada para la misma generación de sensores, el fotograma completo suele tener alrededor de un paso de margen sobre APS-C, y APS-C más o menos lo mismo sobre Micro Cuatro Tercios.
+
+## Objetivos solo para recorte en un cuerpo de fotograma completo
+
+Los objetivos diseñados para sensores recortados (RF-S, EF-S y sus equivalentes) proyectan un círculo de imagen menor. Móntalo en un cuerpo de fotograma completo y puedes obtener esquinas oscuras, o la cámara recorta en silencio al centro del encuadre y guarda menos megapíxeles. El camino contrario es indoloro: los objetivos de fotograma completo funcionan bien en cuerpos recortados, y solo tienes que convertir el encuadre mentalmente. Si algún día piensas cambiar de cuerpo, comprueba qué tipo de objetivo compras antes de decidirte.
+
+## Error común: elegir un cuerpo recortado solo por el alcance
+
+«Un cuerpo recortado me acerca más al pájaro» es solo medio cierto. Haz una foto de fotograma completo y recórtala al mismo encuadre y tendrás la misma vista. La diferencia es cuántos píxeles sobreviven.
+
+Un cuerpo de fotograma completo de 45 MP recortado a un área del tamaño de una APS-C (÷ 1.6² = 2.56) deja unos 17.6 MP. Un cuerpo APS-C de 32 MP registra ese mismo encuadre con sus 32 millones de píxeles. Esa es la ventaja real: más píxeles sobre el sujeto, no más aumento. Mientras tanto, los píxeles más densos te cuestan con poca luz, de modo que un cuerpo recortado que luce en una tarde luminosa puede perder ventaja al amanecer.
+
+Dispares lo que dispares, recuerda que el cuerpo no toca la distancia focal real, y que la distancia focal equivalente solo es una comparación de encuadre. No la metas en fórmulas de profundidad de campo ni de exposición.
+
+## Fuentes
+
+- [Cambridge in Colour: Digital Camera Sensor Sizes](https://www.cambridgeincolour.com/tutorials/digital-camera-sensor-size.htm). Factor de recorte, campo de visión, profundidad de campo y ruido.

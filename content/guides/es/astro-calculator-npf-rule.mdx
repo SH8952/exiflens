@@ -1,7 +1,8 @@
 ---
-title: "Cómo fijar la exposición con la regla NPF de la calculadora de astrofotografía"
-description: "La regla de 500 juzga el desenfoque de las estrellas solo por la distancia focal, y eso resulta demasiado permisivo en las cámaras de alta resolución actuales. Así se usa la regla NPF — que tiene en cuenta la apertura y el paso de píxel — junto con la calculadora de astrofotografía de ExifLens para obtener un tiempo de exposición que realmente aguante al 100%."
+title: "La regla NPF frente a la regla de los 500: cuánto exponer sin que las estrellas dejen estela"
+description: "«Divide 500 entre la distancia focal» se pensó para película y sensores de baja resolución. En un cuerpo de 45 a 61 MP da tiempos demasiado largos. Por qué falla, cómo funciona la fórmula NPF y cómo sacar tu paso de píxel."
 publishedAt: "2026-09-28"
+updatedAt: "2026-12-01"
 tags: ["regla-npf", "calculadora-de-astrofotografia", "larga-exposicion"]
 category: "Guías por género fotográfico"
 image: "/guides/images/astro-calculator-npf-rule.webp"
@@ -9,32 +10,73 @@ imageCredit: "Greg Rakozy"
 imageCreditUrl: "https://unsplash.com/@grakozy?utm_source=ExifLens&utm_medium=referral"
 ---
 
-La forma clásica de calcular la velocidad de obturación más larga antes de que las estrellas empiecen a alargarse es la regla de 500: dividir 500 entre la distancia focal. Es tan simple que sigue siendo omnipresente, pero es una regla empírica pensada para los sensores de baja resolución de los años 90 y principios de los 2000, y aplicarla sin cambios a un cuerpo actual de 45 a 61 megapíxeles da un número mucho más permisivo del que el sensor realmente puede sostener.
+«Divide 500 entre la distancia focal» es el atajo clásico del astrofotógrafo para el tiempo máximo de exposición antes de que las estrellas empiecen a dejar estela. Es fácil, y por eso la gente sigue usándolo, pero se creó para película y sensores de baja resolución. En un cuerpo de 45 a 61 MP te da números demasiado largos. Aquí va por qué, y qué fórmula aguanta mejor.
 
-## La variable que la regla de 500 ignora: el paso de píxel
+## La regla de los 500 ignora la densidad de píxeles
 
-La regla de 500 solo toma como entrada la distancia focal (y el factor de recorte). Pero que el desenfoque de las estrellas resulte visible o no depende de cuántos píxeles abarca ese trazo sobre el sensor, y eso depende del tamaño físico de cada píxel, es decir, su paso de píxel. Con la misma distancia focal de 24mm y el mismo tiempo de exposición, un sensor de mayor resolución con un paso de píxel más ajustado reparte ese mismo trazo entre más píxeles, por lo que se nota mucho más al verlo al 100%. La regla de 500 no tiene forma de reflejar esa diferencia.
+La regla tiene una sola entrada, la distancia focal (con el factor de recorte en sensores más pequeños). Pero que una estrella se vea corrida depende de cuántos píxeles atraviesa durante la exposición. Toma el mismo objetivo de 24 mm y la misma exposición de 20 segundos: en un sensor de píxeles más pequeños y densos, la trayectoria de la estrella abarca más píxeles, así que al 100% de zoom la estela se nota más. El tamaño físico de un píxel es el paso de píxel, en micrómetros (µm).
 
-## La regla NPF: apertura y paso de píxel juntos
+## ¿Cuánto se mueven las estrellas en 20.8 segundos?
 
-Propuesta por el astrofotógrafo francés Frédéric Michaud y popularizada por PhotoPills, la regla NPF combina la apertura (N) y el paso de píxel (p, en micrómetros), calculando el tiempo máximo de exposición como (35 × N + 30 × p) ÷ f, donde f es la distancia focal real del objetivo, no un equivalente de recorte. Cerrar más el diafragma, o pasar a un sensor con paso de píxel más ajustado (mayor resolución), acortan el tiempo máximo resultante.
+La Tierra gira una vez al día, así que las estrellas cercanas al ecuador celeste se mueven unos 15 segundos de arco por segundo (un segundo de arco es 1/3600 de grado). Un objetivo de 24 mm con la regla de los 500 da 500 ÷ 24 = 20.8 s, tiempo durante el cual una estrella recorre unos 313 segundos de arco.
 
-## Mismo objetivo, distinto cuerpo: lo que dicen los números
+El ángulo que cubre un píxel es su paso dividido por la distancia focal. Un sensor de fotograma completo de 24 MP (unos 6.0 µm) ve unos 52 segundos de arco por píxel, así que la estrella se mueve unos 6 píxeles. Uno de fotograma completo de 61 MP (unos 3.8 µm) ve unos 32 segundos de arco por píxel, así que la estrella se mueve unos 10 píxeles. Los mismos 20.8 s, estelas muy distintas. Estas cifras valen para estrellas cerca del ecuador; cuanto más cerca del polo apuntes, menos se mueven.
 
-Tomemos un objetivo de 24mm en formato completo a f/2.8. La regla de 500 da una sola respuesta sin importar el cuerpo: 500 ÷ 24 ≈ 20,8 segundos. Al calcular con la regla NPF usando el paso de píxel real de cada cuerpo, el resultado cambia notablemente. En un cuerpo de unos 24 megapíxeles (paso de píxel de unos 6,0µm) da alrededor de 11,5 segundos; en uno de unos 61 megapíxeles (paso de píxel de unos 3,76µm), alrededor de 8,8 segundos. Mismo objetivo, misma apertura, y la diferencia entre 20,8 y 8,8 segundos es más del doble — confiar en el número de la regla de 500 en un cuerpo de alta resolución te deja con estrellas visiblemente alargadas.
+## La regla NPF
 
-## Qué introducir realmente en la calculadora
+Ideada por el astrofotógrafo francés Frédéric Michaud y popularizada por PhotoPills, la regla NPF usa la apertura (N), el paso de píxel (p, en µm) y la distancia focal real del objetivo (f, sin conversión por recorte):
 
-La calculadora de astrofotografía de ExifLens (/tools/astrophotography-calculator) calcula el paso de píxel automáticamente en cuanto eliges un formato de sensor (formato completo, APS-C, Micro Cuatro Tercios, etc.) y un preajuste de megapíxeles, así que no hace falta buscar la especificación en micrómetros por tu cuenta. Solo hay que introducir la distancia focal real del objetivo y la apertura con la que se va a disparar, y muestra los resultados de la regla de 500 y de la regla NPF uno junto al otro, para saber al instante en cuál confiar.
+(35 × N + 30 × p) ÷ f
 
-## El error habitual: reutilizar el número de un cuerpo antiguo en uno nuevo
+Los píxeles más pequeños o una apertura más cerrada acortan el resultado. La apertura cuenta porque con aperturas grandes las estrellas se hinchan, lo que oculta algo de movimiento, mientras que al cerrar se hacen más pequeñas y definidas, y el mismo movimiento se nota más.
 
-Es común seguir usando un número memorizado como "20 segundos" después de pasar a un cuerpo de mayor resolución. El desenfoque que era invisible en el sensor antiguo, de menor resolución, se hace evidente en el nuevo, sobre todo al imprimir en grande o recortar al 100% para redes sociales. Cada vez que cambies de cuerpo, recalcula el tiempo de exposición — no arrastres el número anterior.
+## El mismo objetivo, distintos cuerpos
 
-## Lista de verificación de campo
+Fotograma completo, 24 mm a f/2.8:
 
-- La regla de 500 solo mira la distancia focal; la regla NPF también tiene en cuenta la apertura y el paso de píxel — es normal que ambas no coincidan.
-- El paso de píxel depende del tamaño del sensor y la resolución, así que a mayor número de megapíxeles, más corto es tu tiempo máximo de exposición seguro.
-- Elige un formato de sensor y un preajuste de megapíxeles en la calculadora y el paso de píxel se calcula solo — no hace falta buscar la especificación.
-- ¿Compraste un cuerpo nuevo o cambiaste a un objetivo con otro factor de recorte? Recalcula — no reutilices un número memorizado antes.
-- Si vas a imprimir en grande o a ver la imagen al 100%, confía en el número de la regla NPF antes que en el de la regla de 500.
+| Regla | Cálculo | Exposición máxima | Movimiento de la estrella (cerca del ecuador) |
+|---|---|---|---|
+| Regla de los 500 | 500 ÷ 24 | unos 20.8 s | unos 6 px (24 MP) / unos 10 px (61 MP) |
+| NPF, 24 MP (6.0 µm) | (35 × 2.8 + 30 × 6.0) ÷ 24 | unos 11.6 s | unos 3 px |
+| NPF, 61 MP (3.8 µm) | (35 × 2.8 + 30 × 3.8) ÷ 24 | unos 8.8 s | unos 4 px |
+
+Con la NPF, los dos sensores acaban con una estela de tres o cuatro píxeles. Si usas un número fijo para todos los cuerpos, como hace la regla de los 500, la cámara de alta resolución produce estrellas visiblemente estiradas.
+
+## Cambiar la distancia focal
+
+La regla de los 500 da un número por objetivo; la NPF depende también del sensor. Fotograma completo, f/2.8, con píxeles de 6.0 µm (24 MP) y 3.8 µm (61 MP):
+
+| Distancia focal | Regla de los 500 | NPF (6.0 µm) | NPF (3.8 µm) |
+|---|---|---|---|
+| 14 mm | unos 35.7 s | unos 19.9 s | unos 15.1 s |
+| 20 mm | 25.0 s | unos 13.9 s | unos 10.6 s |
+| 24 mm | unos 20.8 s | unos 11.6 s | unos 8.8 s |
+| 35 mm | unos 14.3 s | unos 7.9 s | unos 6.1 s |
+
+Abre un 24 mm a f/1.8 y la NPF baja a unos 10.1 s en un sensor de 6.0 µm y a unos 7.4 s en uno de 3.8 µm. Un objetivo más luminoso reúne más luz en menos tiempo, pero sus discos estelares más grandes hacen que la NPF permita una exposición más corta.
+
+Una rareza: con la regla de los 500, una estrella se mueve el mismo número de píxeles con cualquier distancia focal, unos 6 en un sensor de 6.0 µm y unos 10 en uno de 3.8 µm. Los objetivos más cortos permiten tiempos más largos, pero cada píxel también cubre una porción de cielo más ancha. La regla falla en las cámaras de alta resolución por el paso de píxel, no por la distancia focal.
+
+## Cómo hallar tu paso de píxel
+
+La calculadora lo rellena a partir de un preajuste, pero puedes calcularlo: divide el ancho del sensor entre su número de píxeles en horizontal. Un sensor de fotograma completo de 36 mm con 6000 píxeles de ancho son 6.0 µm, y con 9504 píxeles son unos 3.8 µm. Un sensor APS-C de 23.5 mm de ancho con 6000 píxeles son unos 3.9 µm.
+
+En un cuerpo recortado, introduce la distancia focal real del objetivo, no la equivalente. Una cámara APS-C de 24 MP (3.9 µm) con un 16 mm f/2.8 da (35 × 2.8 + 30 × 3.9) ÷ 16 = unos 13.4 s. La regla de los 500 con el equivalente de 24 mm habría dicho 20.8 s, una gran diferencia.
+
+## Apuntando hacia el polo celeste
+
+Todo lo anterior vale para el ecuador celeste, donde las estrellas se mueven más rápido. La velocidad escala con el coseno de la declinación, así que a 60° es la mitad, y cerca del polo casi no hay movimiento. En el hemisferio norte eso significa la estrella Polar; en el sur, la zona del polo sur celeste, donde no hay una estrella brillante que lo marque (la más cercana es Sigma Octantis, muy tenue). Cuando disparas hacia el polo puedes alargar algo más que lo que sugiere la NPF; cuando disparas hacia el ecuador, o hacia el centro galáctico, ciñete al valor calculado.
+
+## Usar la calculadora
+
+Elige el formato de sensor y el preajuste de megapíxeles en la [calculadora de astrofotografía](/tools/astrophotography-calculator) y calculará el paso de píxel, para que no tengas que buscar el dato en micrómetros. Introduce la distancia focal real y la apertura y verás los valores de la regla de los 500 y de la NPF uno al lado del otro. Elegir el lugar y el momento de la sesión viene antes; ese proceso está en la [guía de planificación de la Vía Láctea](/guides/astro-calculator-milky-way-planning).
+
+## Cuerpo nuevo, números nuevos
+
+Tras pasar a un cuerpo de mayor resolución, mucha gente sigue usando un número antiguo como «20 segundos». Las estelas que nunca aparecían en una cámara de menor resolución se vuelven evidentes en recortes al 100% o en copias grandes. Si cambias de cuerpo o de objetivo, vuelve a calcular la exposición desde cero.
+
+## Qué recordar
+
+- La regla de los 500 solo mira la distancia focal; la NPF usa también la apertura y el paso de píxel, por eso las dos cifras difieren.
+- Más megapíxeles (menor paso de píxel) significan una exposición segura más corta.
+- Si vas a imprimir en grande o a recortar, fíate del número de la NPF.

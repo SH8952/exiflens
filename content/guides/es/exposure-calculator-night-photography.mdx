@@ -1,7 +1,8 @@
 ---
-title: "Usando la calculadora de exposición para ajustes rápidos en fotografía nocturna"
-description: "Una lectura del fotómetro que funciona en trípode a menudo se desmorona en cuanto cambias un solo ajuste — una apertura más cerrada, un obturador más rápido, o disparar a pulso. Así se usa una calculadora de exposición para resolver el compromiso en segundos en vez de a base de prueba y error."
+title: "Calculadora de exposición para fotografía nocturna: apertura, velocidad e ISO con trípode"
+description: "Clavas una exposición nocturna con trípode, cierras un paso el diafragma para mantener nítido el skyline y de pronto el obturador tarda minutos. Cambios de combinación con la misma luz, hasta dónde sube el ISO y por qué a pulso no hay solución."
 publishedAt: "2026-09-26"
+updatedAt: "2026-12-01"
 tags: ["calculadora-de-exposicion", "fotografía nocturna", "larga-exposicion"]
 category: "Fundamentos de cámara y exposición"
 image: "/guides/images/exposure-calculator-night-photography.webp"
@@ -9,28 +10,63 @@ imageCredit: "Axel Baillat"
 imageCreditUrl: "https://unsplash.com/@ascallen?utm_source=ExifLens&utm_medium=referral"
 ---
 
-Un paisaje urbano nocturno da una exposición manejable en trípode, y en el momento en que cierras el diafragma para más profundidad de campo, o pruebas la misma toma a pulso, hay que rehacer todo el cálculo desde cero. Las exposiciones nocturnas rozan el límite de lo físicamente posible con un objetivo y sensor dados, lo que hace que los compromisos entre apertura, velocidad de obturación e ISO sean mucho menos indulgentes que de día.
+Clavas una exposición nocturna con trípode, cierras el diafragma un paso para mantener todo el skyline nítido, y de pronto el tiempo de obturación son minutos. De noche, la apertura, la velocidad y el ISO están todos cerca de lo que el objetivo y el sensor pueden dar, así que un cambio que de día no importaría obliga a hacer un cálculo nuevo.
 
-## Por qué el cálculo de exposición nocturna importa más que de día
+Abajo paso unos cuantos de esos cambios por la [calculadora de pasos de exposición](/tools/exposure-stops-calculator). La base es f/2.8, 30 s, ISO 1600.
 
-De día, mover uno o dos pasos entre apertura, obturador e ISO rara vez saca a alguno de los tres de un rango cómodo. De noche, la velocidad de obturación de partida ya se mide en segundos, y la luz disponible es tan escasa que un cambio "pequeño" — digamos, cerrar dos pasos para más profundidad de campo — puede empujar la compensación necesaria hacia velocidades de obturación medidas en minutos, o valores ISO muy por encima de lo que un sensor puede usar limpiamente. Hacer ese cálculo mentalmente bajo presión, con una fila de turistas cruzando el encuadre, es donde ocurren los errores.
+## El mismo brillo, distintas combinaciones
 
-## Un ejemplo concreto: cambiar velocidad de obturación por profundidad de campo
+Cada paso que cierras la apertura reduce la luz a la mitad. Para mantener el brillo, duplicas el tiempo de obturación o duplicas el ISO. Desde la base:
 
-Supón que un paisaje urbano nocturno mide f/2.8, 30 segundos, ISO 1600 en trípode, y quieres más profundidad de campo para una toma con un edificio iluminado en primer plano y el skyline detrás. Cerrar a f/8 cuesta poco más de 3 pasos de luz. Compensar solo con la velocidad de obturación estira la exposición a unos 245 segundos — más de 4 minutos, manejable en trípode pero que añade tiempo considerable a cada toma, incluyendo la reducción de ruido por exposición larga en cámara, que puede volver a duplicarlo. Compensar con ISO en cambio te lleva a aproximadamente ISO 13,000, cambiando una espera más larga por más ruido visible. Ver ambos números antes de disparar te permite elegir realmente el compromiso en vez de descubrirlo exposición tras exposición.
+| Apertura | Compensación con la velocidad (ISO 1600) | Compensación con el ISO (30 s) |
+|---|---|---|
+| f/2.8 | 30 s | ISO 1600 |
+| f/4 | 60 s | ISO 3200 |
+| f/5.6 | 120 s | ISO 6400 |
+| f/8 | 240 s | ISO 12 800 |
 
-## Dónde los números muestran el límite real de disparar a pulso de noche
+Están redondeados a pasos completos. Estrictamente, de f/2.8 a f/8 son unos 3.03 pasos, lo que da unos 245 s o aproximadamente ISO 13 000. La tabla muestra lo que cuestan tres pasos de cierre: esperar cuatro minutos o aceptar mucho más ruido. Cuál elijas depende de la escena. Las opciones de reducción de ruido están en [ajustes de reducción de ruido con poca luz](/guides/low-light-noise-reduction-settings).
 
-Supón que esa misma exposición de f/2.8, 30 segundos, ISO 1600 es tu lectura precisa para la escena, y quieres disparar a pulso en vez de trípode, lo que necesita algo cercano a 1/60s para evitar el movimiento de la cámara. Eso es unos 10.8 pasos más rápido que 30 segundos, lo que significa que compensar solo con ISO requeriría aproximadamente ISO 2,880,000 — un valor que ningún sensor de consumo alcanza. Incluso llevando al máximo el techo de ISO nativo típico de una cámara, alrededor de 102,400, todavía te faltarían unos 4.8 pasos de la luz que esa exposición de 30 segundos estaba captando. Esa brecha es la calculadora confirmando lo que tu instinto podría resistirse a aceptar: a este nivel de brillo, ningún ajuste de ISO hace que esa escena sea viable a pulso a 1/60s. Las opciones honestas son un trípode, un objetivo mucho más luminoso, luz añadida, o aceptar un desenfoque de movimiento visible.
+Otro coste: si la reducción de ruido de larga exposición está activada, la cámara suele tardar otro tanto en procesar. Un disparo de 240 segundos supone quedarte allí casi 8 minutos, y la luz puede cambiar en ese tiempo.
 
-## Usar la calculadora para comprobar antes de disparar
+## En el otro sentido: hasta dónde tiene que subir el ISO
 
-El Triángulo de exposición / Conversor de pasos de ExifLens (/tools/exposure-stops-calculator) toma tu línea base medida — apertura, velocidad de obturación e ISO — más el único ajuste que quieres cambiar, y te dice exactamente qué debe pasar a ser el otro ajuste para mantener la misma exposición. Antes de ajustar por profundidad de campo, movimiento o nivel de ruido en el campo, calcula los números una vez: si la velocidad de obturación o el ISO necesarios resultan estar fuera del rango que tu equipo puede manejar, esa es la señal para cambiar de plan — un objetivo más luminoso, una composición diferente, o aceptar los ajustes originales — en vez de descubrirlo después de varias exposiciones largas desperdiciadas.
+A veces necesitas una velocidad más corta a f/2.8, para congelar movimiento o evitar que las ramas se muevan con el viento. Cada vez que reduces el tiempo a la mitad, el ISO se duplica.
 
-## Lista de verificación de campo
+| Velocidad | ISO necesario (f/2.8) |
+|---|---|
+| 30 s | 1600 |
+| 15 s | 3200 |
+| unos 7.5 s | 6400 |
+| unos 4 s | 12 800 |
+| unos 2 s | 25 600 |
+| unos 1 s | 51 200 |
 
-- Vuelve a comprobar todo el compromiso de exposición tras cada cambio de apertura de noche; un cierre "pequeño" puede significar minutos extra de tiempo de obturación.
-- Compara la opción de compensar con ISO frente a la de compensar con obturador antes de decidir — una suele ser mucho más práctica que la otra para una toma dada.
-- Si un ISO requerido resulta superior a aproximadamente 25,600–51,200 en tu cámara, espera una pérdida visible de detalle y planifica la reducción de ruido en tu flujo de trabajo.
-- Disparar a pulso de noche tiene un límite físico real — si la calculadora pide un ISO que tu sensor no alcanza, un trípode no es opcional.
-- Ten en cuenta el tiempo de reducción de ruido por exposición larga (a menudo igual a la propia exposición) al planificar cuántas tomas puedes conseguir realmente antes de que cambie la luz.
+Subir el ISO no recoge más luz; amplifica la señal que tienes, así que la proporción de ruido crece. Cuánto puedes aceptar depende de tu cámara y del tamaño al que veas la foto. Usa la calculadora para saber qué es posible y luego halla tu límite real con fotos de prueba.
+
+## Fija la apertura y el ISO, cambia solo la velocidad
+
+Con menos variables, disparar de noche es más fácil. En mi [entrada sobre el festival de luces nocturno](/blog/night-light-festival-photography-shutter-speed-aperture) (en inglés) las tres tomas amplias fueron a f/11 e ISO 100, cambiando la velocidad a 1/2 s, 8 s y 25 s. Cada escena tenía un nivel de luz distinto, así que ajustando solo la velocidad se igualaba el brillo.
+
+Mi [entrada sobre la estrella de luz](/blog/night-photography-light-starburst-settings) (en inglés) incluye una tabla de conversión: f/11 a 30 s pasa a ser f/8 a 15 s. Es el mismo principio. Cada paso que abres la apertura reduce a la mitad el tiempo de obturación, y si recuerdas esa proporción puedes estimar una combinación viable sin abrir la calculadora.
+
+## ¿Y si quieres hacerlo a pulso?
+
+Supón que f/2.8, 30 s e ISO 1600 es lo correcto y quieres 1/60 s para disparar a pulso sin trepidación. La proporción de 30 s a 1/60 s es 30 × 60 = 1800, unos 10.8 pasos. Cubrirlo solo con el ISO exigiría 1600 × 1800, unos 2 880 000. Ninguna cámara llega a eso. Incluso una con un máximo nativo de ISO 102 400 solo te da 6 pasos desde ISO 1600, y te faltan unos 4.8 pasos.
+
+La conclusión es sencilla. Con este nivel de luz, el disparo a pulso no se resuelve con el ISO. Necesitas un trípode, un objetivo mucho más luminoso, luz adicional o aceptar algo de trepidación. Hacerlo en papel es mejor que descubrirlo a base de prueba y error sobre el terreno.
+
+## Si las estrellas deben seguir siendo puntos, la velocidad se fija primero
+
+En algunas escenas nocturnas, como un cielo estrellado, la velocidad tiene un techo. En fotograma completo con píxeles de 6.0 µm, 24 mm y f/2.8, la regla NPF da (35 × 2.8 + 30 × 6.0) ÷ 24 = unos 11.6 s. Recortar los 30 s de la base a 11.6 s pierde unos 1.4 pasos, y compensarlo con el ISO te lleva de 1600 a unos 4100. Aquí bloqueas la velocidad y dejas que el ISO haga el ajuste. [La guía de la regla NPF](/guides/astro-calculator-npf-rule) tiene el razonamiento detrás.
+
+## Orden de uso
+
+1. Introduce en la calculadora tu base medida (apertura, velocidad, ISO).
+2. Cambia un valor, como cerrar el diafragma o acortar la velocidad, y lee en qué se convierten los demás.
+3. Si la velocidad pasa de varios minutos o el ISO sobrepasa lo que tu cámara aguanta, cambia el plan.
+4. Si vas a usar reducción de ruido, cuenta el doble de tiempo de disparo.
+
+## Las fórmulas detrás
+
+Diferencia de pasos = 2 × log₂(razón de números f). La compensación del tiempo de obturación y del ISO son potencias de 2 elevadas a la diferencia de pasos. La NPF es (35 × apertura + 30 × paso de píxel en micrómetros) ÷ distancia focal. El tiempo que tarda la reducción de ruido de larga exposición depende de los ajustes de tu cámara.

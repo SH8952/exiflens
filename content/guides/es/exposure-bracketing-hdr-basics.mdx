@@ -1,7 +1,8 @@
 ---
-title: "Bracketing de exposición y fundamentos de HDR: capturar lo que el sensor no puede en una sola toma"
-description: "Cuando un cielo brillante y un interior oscuro conviven en el mismo encuadre, una sola exposición no basta. Aquí explicamos cómo configurar el bracketing AEB y evitar los errores más comunes al fusionar HDR."
+title: "Bracketing de exposición y HDR: cuándo hace falta y cómo disparar la serie"
+description: "Si ningún ajuste conserva a la vez la ventana y la cara, el límite no es tu técnica sino el rango dinámico del sensor. Cómo saber si una foto basta, cuántos fotogramas disparar, por qué fijar apertura e ISO y cómo evitar fantasmas."
 publishedAt: "2026-09-04"
+updatedAt: "2026-12-01"
 tags: ["bracketing-de-exposicion", "hdr", "rango-dinamico"]
 category: "Fundamentos de cámara y exposición"
 image: "/guides/images/exposure-bracketing-hdr-basics.webp"
@@ -9,37 +10,70 @@ imageCredit: "Federico Beccari"
 imageCreditUrl: "https://unsplash.com/@federize?utm_source=ExifLens&utm_medium=referral"
 ---
 
-Si alguna vez expusiste para un rostro junto a una ventana y el paisaje de fuera terminó quemado, o expusiste para la ventana y la cara quedó hundida en sombra, eso no es un problema de técnica: es que el rango dinámico de tu sensor (la diferencia entre el tono más claro y el más oscuro que puede registrar) se queda corto frente al contraste real de la escena. Ninguna exposición única puede resolver eso. La solución es disparar varias exposiciones del mismo encuadre y combinarlas después, una técnica llamada bracketing de exposición, cuyo resultado fusionado se conoce como HDR (High Dynamic Range).
+Fotografías a alguien sentado junto a una ventana. Si expones para la cara, la ventana se quema. Si expones para la ventana, la cara se oscurece. Cuando ningún ajuste consigue las dos cosas, lo más probable es que el límite no sea tu habilidad. El rango de brillo de la escena es mayor que el que el sensor puede registrar en un solo fotograma: su rango dinámico.
 
-## Cómo configurar el AEB (bracketing automático de exposición)
+Disparar varios fotogramas con exposiciones distintas se llama bracketing, y combinarlos en una sola imagen es una fusión HDR. Pero no toda escena a contraluz lo necesita, así que esta guía empieza por cómo saber cuándo sí.
 
-La mayoría de las cámaras permiten fijar tanto el número de tomas como el intervalo en pasos (EV) desde el menú AEB. Para una escena a contraluz normal, donde la diferencia entre interior y exterior no es extrema, suele bastar con 3 tomas a ±2EV (por ejemplo -2EV/0EV/+2EV). Pero en una escena extrema —un cielo de atardecer contra un primer plano oscuro— 5 tomas a ±1EV (-2/-1/0/+1/+2EV) capturan la transición tonal con más finura, lo que reduce notablemente el banding (bandas de color) y el ruido al fusionar después. La mayoría de las cámaras limita el AEB a 3 tomas, así que para ir más allá hay que cambiar la velocidad de obturación manualmente entre disparo y disparo.
+## Comprueba si un fotograma basta
 
-## Por qué solo se debe tocar la velocidad de obturación
+Haz una foto y mira el histograma. Si la gráfica se corta contra el borde derecho, las altas luces están recortadas. Si se corta contra el izquierdo, las sombras están aplastadas. El aviso de altas luces de tu cámara, las zonas que parpadean en la reproducción, te dice lo mismo.
 
-El bracketing solo funciona bien si la apertura y el ISO se mantienen fijos y toda la variación de exposición recae en la velocidad de obturación. Cambiar la apertura entre tomas altera también la profundidad de campo, lo que desalinea los bordes al fusionar. Cambiar el ISO hace que el patrón de ruido varíe de una toma a otra, lo que le complica al software de fusión unir los tonos con suavidad. Fija f/8 e ISO 100, y mueve solo la velocidad de obturación entre 1/500s (-2EV), 1/125s (0EV) y 1/30s (+2EV): las tres tomas conservan la misma profundidad de campo y el mismo carácter de ruido, así que la fusión queda coherente.
+Cuando solo está recortado un extremo y solo un poco, mover la exposición más o menos un paso y arreglar el resto desde el archivo RAW lo resuelve casi siempre. El bracketing es para escenas en las que los dos extremos están muy recortados, donde salvar un lado hace perder el otro. Lo básico del histograma está en la [guía del histograma](/guides/how-to-read-a-histogram), y el rango del sensor en la [guía del rango dinámico](/guides/understanding-dynamic-range).
 
-## Por qué el trípode es casi obligatorio
+Esa decisión se ve en acción en la entrada de mi blog sobre [callejones con el sol duro del mediodía](/blog/harsh-midday-sunlight-alley-photography-exposure) (en inglés). Ocho fotogramas tomados más o menos a la misma hora midieron entre EV 12.0 y 14.9, unos 3 pasos de diferencia según la escena. Esa entrada protege primero el cielo y las paredes brillantes y levanta las zonas oscuras desde el RAW. Si el desnivel dentro de un único fotograma es mayor que eso, es cuando recurres al bracketing.
 
-Como la técnica depende de fusionar varias tomas, hasta un movimiento mínimo entre disparos aparece como bordes duplicados o borrosos en la fusión. Si no puedes usar trípode, dispara la ráfaga AEB en modo de disparo continuo a alta velocidad para que las tres tomas ocurran en una fracción de segundo, minimizando la deriva por el pulso de la mano, y asegúrate de aplicar después el paso de alineación en tu software de fusión. La alineación automática funciona razonablemente bien en escenas planas, pero puede dejar distorsión visible en escenas con mucha perspectiva, así que trátala como respaldo y no como sustituto del trípode.
+## Cuántos fotogramas y a qué distancia
 
-## El fantasma (ghosting) con sujetos en movimiento
+La mayoría de las cámaras tienen un menú AEB (bracketing automático de exposición) para elegir el número de fotogramas y el espaciado.
 
-Cualquier elemento que cambie de posición entre tomas —hojas movidas por el viento, una persona caminando, agua ondulándose— tiende a aparecer como una imagen doble translúcida tras la fusión, un problema conocido como ghosting. La mayoría del software HDR (Lightroom, Photomatix y similares) ofrece eliminación de fantasmas, pero funciona tomando la exposición de una sola toma de referencia solo para esa zona, lo cual no es una solución perfecta. Para una calle concurrida con mucho movimiento, a menudo una sola exposición RAW recuperada con los deslizadores de luces/sombras en la edición se ve más natural que una fusión de bracketing.
+| Escena | Sugerencia | Exposiciones |
+|---|---|---|
+| Escena típica a contraluz | 3 fotogramas, ±2 EV | -2 / 0 / +2 EV |
+| Contraste extremo, como un cielo de atardecer sobre un primer plano oscuro | 5 fotogramas, a 1 EV | -2 / -1 / 0 / +1 / +2 EV |
 
-## Por qué RAW importa aquí
+Con 5 fotogramas más juntos, las mezclas salen más suaves y se ven menos bandas o ruido. Aun así, muchas cámaras limitan el AEB a 3 fotogramas, y si necesitas más tendrás que cambiar la velocidad a mano.
 
-Los fotogramas en JPEG ya están comprimidos a datos tonales de 8 bits, lo que limita cuánta información de brillo tiene disponible la fusión. RAW conserva el rango tonal original de 12 a 14 bits, así que fusionar las mismas tres exposiciones produce una transición notablemente más suave entre el cielo y la sombra. La diferencia entre RAW y JPEG se hace más evidente cuanto más agresivo es el tone mapping (cuanto más marcado ese aspecto "HDR" exagerado), así que vale la pena disparar las secuencias de bracketing en RAW pese al mayor peso de archivo.
+## Cambia solo la velocidad de obturación
 
-## Un error habitual
+Mantén fijas la apertura y el ISO y varía la velocidad. Una apertura distinta cambia la profundidad de campo de un fotograma a otro, y los bordes no coinciden en la fusión. Un ISO distinto cambia el patrón de ruido y dificulta que el programa una los tonos con suavidad.
 
-Es fácil fijar un intervalo de pasos demasiado ajustado —±0.3EV, por ejemplo— y terminar con tres tomas que apenas amplían el rango dinámico real. El intervalo debe ajustarse a la diferencia de brillo real de la escena, y conviene revisar en la pantalla trasera de la cámara, justo después de disparar, las luces de la toma más clara y las sombras de la más oscura, para detectar tonos quemados o hundidos antes de dejar el lugar.
+Por ejemplo, fija f/8 e ISO 100 y dispara a 1/500 s (-2 EV), 1/125 s (0 EV) y 1/30 s (+2 EV). Dos pasos son un factor de 4, así que cada escalón multiplica el tiempo del obturador por cuatro. Los tres fotogramas comparten profundidad de campo y ruido, y eso mantiene el resultado natural.
 
-## Lista de verificación práctica
+## Sin trípode
 
-- Fija la apertura y el ISO, y varía solo la velocidad de obturación en el bracketing.
-- Prueba 3 tomas a ±2EV para escenas a contraluz normales, y 5 tomas a ±1EV para rangos dinámicos extremos.
-- Usa trípode cuando puedas; si no, recurre al disparo continuo para minimizar la deriva por el pulso de la mano.
-- En escenas con mucho movimiento, considera una sola exposición RAW con recuperación de luces/sombras en vez de bracketing.
-- Dispara en RAW para conservar la mayor cantidad de información tonal posible para la fusión.
-- Revisa in situ el recorte de luces y sombras en tu toma más clara y más oscura antes de continuar.
+Los fotogramas se apilan uno sobre otro, así que incluso un pequeño movimiento entre ellos produce bordes dobles o falta de nitidez. Lo seguro es un trípode. Si no puedes usarlo, dispara una ráfaga AEB de 3 fotogramas en el modo de avance más rápido para reducir la diferencia entre ellos y activa la alineación al fusionar. La alineación se las arregla bien con escenas planas, pero puede dejar distorsión en escenas con mucha perspectiva. Usa trípode siempre que puedas.
+
+## Lo que se mueve deja fantasmas
+
+Las hojas con viento, la gente caminando y las ondas del agua cambian de lugar entre fotogramas, y la imagen fusionada los muestra semitransparentes y duplicados. Eso es el efecto fantasma. Programas como Lightroom y Photomatix tienen opciones de eliminación de fantasmas que usan un fotograma de referencia en la zona afectada, y no son perfectas. En escenas concurridas, como una calle llena de gente, un único RAW con los deslizadores de luces y sombras suele verse más natural que una fusión de bracketing.
+
+## Dispara en RAW
+
+Los JPEG guardan 8 bits por canal, así que cada fotograma tiene poca información tonal para fusionar. El RAW conserva de 12 a 14 bits, por lo que la transición entre cielo y sombras es mucho más suave tras fusionar los mismos tres fotogramas. Cuanto más fuerte sea el mapeo tonal, mayor es la diferencia, así que dispara los brackets en RAW siempre que puedas.
+
+## Decide qué tienes que proteger
+
+El AEB hace el bracketing por encima y por debajo de lo que la cámara midió como 0 EV, de modo que el valor base importa. En un atardecer donde el cielo es el tema, primero busca el fotograma más oscuro que evita recortar las nubes y sube desde ahí. En un interior donde quieres ver lo que hay fuera de la ventana, basa el bracket en el fotograma donde la ventana está bien expuesta. Cuando sabes qué zona tiene que sobrevivir, el número de fotogramas y el espaciado salen solos.
+
+Mantén también el mismo orden de disparo cada vez, de oscuro a claro o al revés. Así encuentras las series fácilmente en la carpeta y evitas que el programa de fusión agrupe mal los fotogramas.
+
+## Después de la fusión, da un paso atrás
+
+Un mapeo tonal intenso saca detalle en las sombras, pero tiende a dejar halos, esos contornos luminosos alrededor de los bordes brillantes. Una imagen puede verse genial justo al terminarla y pasada de rosca al mirarla más tarde. Lleva los deslizadores hasta el final y luego retrocede a la mitad más o menos, y compara con una versión de un solo fotograma. La prueba es si se parece a lo que viste allí de pie.
+
+## Lo que suele pasarse por alto
+
+Poner el espaciado demasiado cerrado, como ±0.3 EV, te da tres fotogramas que apenas amplían el rango. Ajusta el espaciado al contraste de la escena. Y revisa la pantalla justo después de disparar: mira las altas luces de tu fotograma más claro y las sombras del más oscuro para confirmar que ninguno está aplastado. Te ahorra tener que repetir la toma.
+
+## Repaso rápido antes de disparar
+
+- ¿Están fijos la apertura y el ISO, y solo cambia la velocidad?
+- ¿Empezaste con 3 fotogramas a ±2 EV, o con 5 a 1 EV para escenas extremas?
+- ¿Estás sobre un trípode, o en ráfaga para reducir el movimiento?
+- Con muchos sujetos en movimiento, ¿pensaste en un solo RAW?
+- ¿Estás disparando en RAW?
+- ¿Revisaste en pantalla los fotogramas más claro y más oscuro?
+
+## Para seguir leyendo
+
+- [TechRadar: Bracketing explained](https://www.techradar.com/how-to/photography-video-capture/cameras/bracketing-explained-what-you-need-to-know-about-maximising-detail-1321001) cubre el AEB, la apertura fija y los fundamentos de la fusión HDR.
