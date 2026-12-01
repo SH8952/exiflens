@@ -1117,7 +1117,8 @@
     "ctaToolText": "このガイドの内容を「{tool}」で試してみましょう。",
     "ctaToolButton": "無料で使う",
     "homeToolName": "EXIF解析 & NDフィルター計算機",
-    "homeToolDescription": "写真の撮影情報を読み取り、NDフィルターの長時間露光時間を計算します。"
+    "homeToolDescription": "写真の撮影情報を読み取り、NDフィルターの長時間露光時間を計算します。",
+    "relatedBlogPosts": "自分で撮影した写真で読む関連記事"
   },
   "Blog": {
     "title": "ブログ",
@@ -1132,7 +1133,8 @@
     "updatedOn": "{date} 更新",
     "authorName": "Photographer SH",
     "pageLabel": "{page}ページ",
-    "pagination": "ブログのページ移動"
+    "pagination": "ブログのページ移動",
+    "relatedGuidesTitle": "あわせて読みたいガイド"
   },
   "Faq": {
     "title": "よくある質問",
@@ -3352,5 +3354,14 @@
     "description": "ページの読み込み中にエラーが発生しました。しばらくしてからもう一度お試しください。",
     "retry": "再試行",
     "home": "ホームへ"
+  },
+  "AuthorBox": {
+    "title": "執筆者について",
+    "name": "Photographer SH",
+    "gear": "主な使用機材：Canon EOS R5 Mark II · EOS R7（RFレンズ中心）",
+    "bodyGuide": "このガイドは、Photographer SHが実際にカメラを使いながらまとめたものです。自分で撮影した写真は、ブログで撮影情報（EXIF）とともに見られます。",
+    "bodyBlog": "この記事の写真はすべてPhotographer SHが自分で撮影したもので、写真の下に撮影情報（EXIF）を載せています。",
+    "aboutLink": "自己紹介と機材の一覧を見る →",
+    "blogLink": "ブログ記事をもっと見る →"
   }
 }

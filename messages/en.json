@@ -1117,7 +1117,8 @@
     "ctaToolText": "Put this guide into practice with the {tool}.",
     "ctaToolButton": "Try it free",
     "homeToolName": "EXIF Analyzer & ND Filter Calculator",
-    "homeToolDescription": "Read your photo's camera settings and calculate long-exposure times for ND filters."
+    "homeToolDescription": "Read your photo's camera settings and calculate long-exposure times for ND filters.",
+    "relatedBlogPosts": "Related posts with photos taken by the author"
   },
   "Blog": {
     "title": "Blog",
@@ -1132,7 +1133,8 @@
     "updatedOn": "Updated {date}",
     "authorName": "Photographer SH",
     "pageLabel": "Page {page}",
-    "pagination": "Blog pagination"
+    "pagination": "Blog pagination",
+    "relatedGuidesTitle": "Guides to read next"
   },
   "Faq": {
     "title": "Frequently Asked Questions",
@@ -3352,5 +3354,14 @@
     "description": "An error occurred while loading this page. Please try again in a moment.",
     "retry": "Try again",
     "home": "Go to home"
+  },
+  "AuthorBox": {
+    "title": "About the author",
+    "name": "Photographer SH",
+    "gear": "Main gear: Canon EOS R5 Mark II · EOS R7 (mostly RF lenses)",
+    "bodyGuide": "This guide was written by Photographer SH while working with these cameras and settings. Photos shot by the author are on the blog, shown with their EXIF data.",
+    "bodyBlog": "Every photo in this post was taken by Photographer SH, with the shooting data (EXIF) listed under each photo.",
+    "aboutLink": "About the author and full gear list →",
+    "blogLink": "More blog posts →"
   }
 }

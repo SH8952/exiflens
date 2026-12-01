@@ -1117,7 +1117,8 @@
     "ctaToolText": "Pon en práctica esta guía con {tool}.",
     "ctaToolButton": "Probar gratis",
     "homeToolName": "Analizador EXIF y calculadora de filtros ND",
-    "homeToolDescription": "Lee los ajustes de cámara de tu foto y calcula tiempos de larga exposición con filtros ND."
+    "homeToolDescription": "Lee los ajustes de cámara de tu foto y calcula tiempos de larga exposición con filtros ND.",
+    "relatedBlogPosts": "Artículos relacionados con fotos del autor"
   },
   "Blog": {
     "title": "Blog",
@@ -1132,7 +1133,8 @@
     "updatedOn": "Actualizado el {date}",
     "authorName": "Photographer SH",
     "pageLabel": "Página {page}",
-    "pagination": "Paginación del blog"
+    "pagination": "Paginación del blog",
+    "relatedGuidesTitle": "Guías para seguir leyendo"
   },
   "Faq": {
     "title": "Preguntas Frecuentes",
@@ -3352,5 +3354,14 @@
     "description": "Se produjo un error al cargar esta página. Inténtalo de nuevo en un momento.",
     "retry": "Reintentar",
     "home": "Ir al inicio"
+  },
+  "AuthorBox": {
+    "title": "Sobre el autor",
+    "name": "Photographer SH",
+    "gear": "Equipo principal: Canon EOS R5 Mark II · EOS R7 (sobre todo objetivos RF)",
+    "bodyGuide": "Esta guía la escribió Photographer SH usando estas cámaras y ajustes.",
+    "bodyBlog": "Todas las fotos de este artículo las tomó Photographer SH, con los datos de disparo (EXIF) bajo cada foto.",
+    "aboutLink": "Sobre el autor y lista completa de equipo →",
+    "blogLink": "Más artículos del blog →"
   }
 }

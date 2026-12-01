@@ -28,6 +28,10 @@ import { MdxTable } from "@/components/mdx-table";
 import { GuideToc } from "@/components/guides/guide-toc";
 import { GuideFloatingToc } from "@/components/guides/guide-floating-toc";
 import { ReadingProgress } from "@/components/guides/reading-progress";
+import { AuthorBox } from "@/components/author-box";
+import { getGuideMeta } from "@/lib/guides";
+import { getGuidesForBlog } from "@/lib/guide-blog-links";
+import type { Locale } from "@/i18n/routing";
 
 // 2026-10-18 CPU 다이어트: 레이아웃이 더 이상 요청 헤더를 읽지 않아 대부분의 페이지가
 // 정적으로 만들어진다. 이 페이지는 블로그 예약 발행 날짜 판정(lib/blog.ts isBlogPublished) 때문에
@@ -119,6 +123,11 @@ export default async function BlogPostPage({
   if (!compiled) notFound();
   const { Content, meta, headings } = compiled;
   const relatedPosts = getRelatedBlogPosts(slug, 3, locale as BlogLocale);
+  // 2026-12-01: 이 글과 주제가 맞는 가이드(매핑: src/lib/guide-blog-links.ts). 해당 언어에 없는 가이드는 건너뛴다.
+  const relatedGuideLinks = getGuidesForBlog(slug)
+    .map((guideSlug) => getGuideMeta(locale as Locale, guideSlug))
+    .filter((g): g is NonNullable<typeof g> => g !== null)
+    .slice(0, 3);
   const otherLocales = getBlogLocalesFor(slug).filter((l) => l !== locale);
   const url = `${SITE_URL}/${locale}/blog/${slug}`;
 
@@ -247,6 +256,31 @@ export default async function BlogPostPage({
       </article>
 
       <GuideToolCta locale={locale} />
+
+      {relatedGuideLinks.length > 0 ? (
+        <nav
+          aria-label={t("relatedGuidesTitle")}
+          className="flex flex-col gap-3 border-t border-border pt-6"
+        >
+          <h2 className="text-lg font-semibold tracking-tight">
+            {t("relatedGuidesTitle")}
+          </h2>
+          <ul className="flex flex-col gap-2">
+            {relatedGuideLinks.map((guide) => (
+              <li key={guide.slug}>
+                <Link
+                  href={`/guides/${guide.slug}`}
+                  className="text-sm text-primary hover:underline"
+                >
+                  {guide.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ) : null}
+
+      <AuthorBox locale={locale} variant="blog" />
 
       <nav
         aria-label={t("relatedPosts")}

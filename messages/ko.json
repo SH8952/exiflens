@@ -1119,7 +1119,8 @@
     "ctaToolText": "이 가이드와 함께 쓰기 좋은 무료 도구: {tool}",
     "ctaToolButton": "무료로 사용하기",
     "homeToolName": "EXIF 분석 & ND 필터 계산기",
-    "homeToolDescription": "사진의 촬영 정보를 읽고 ND 필터 장노출 시간을 계산합니다."
+    "homeToolDescription": "사진의 촬영 정보를 읽고 ND 필터 장노출 시간을 계산합니다.",
+    "relatedBlogPosts": "직접 촬영한 사진으로 보는 관련 글"
   },
   "Blog": {
     "title": "블로그",
@@ -1134,7 +1135,8 @@
     "updatedOn": "{date} 업데이트",
     "authorName": "Photographer SH",
     "pageLabel": "{page}페이지",
-    "pagination": "블로그 페이지 이동"
+    "pagination": "블로그 페이지 이동",
+    "relatedGuidesTitle": "이 글과 이어서 읽을 가이드"
   },
   "Faq": {
     "title": "자주 묻는 질문",
@@ -3354,5 +3356,14 @@
     "description": "페이지를 불러오는 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.",
     "retry": "다시 시도",
     "home": "홈으로"
+  },
+  "AuthorBox": {
+    "title": "글쓴이",
+    "name": "Photographer SH",
+    "gear": "주 사용 장비: Canon EOS R5 Mark II · EOS R7 (RF 렌즈 중심)",
+    "bodyGuide": "Photographer SH가 카메라를 직접 사용하며 정리한 가이드입니다. 직접 촬영한 사진은 블로그에서 촬영 정보(EXIF)와 함께 볼 수 있습니다.",
+    "bodyBlog": "이 글에 실린 사진은 모두 Photographer SH가 직접 촬영했고, 사진 아래에 촬영 정보(EXIF)를 함께 적었습니다.",
+    "aboutLink": "소개와 장비 전체 보기 →",
+    "blogLink": "블로그 글 더 보기 →"
   }
 }

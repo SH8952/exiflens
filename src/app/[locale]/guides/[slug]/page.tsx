@@ -28,6 +28,9 @@ import { GuideToc } from "@/components/guides/guide-toc";
 import { GuideFloatingToc } from "@/components/guides/guide-floating-toc";
 import { ReadingProgress } from "@/components/guides/reading-progress";
 import { ShareButton } from "@/components/share-button";
+import { AuthorBox } from "@/components/author-box";
+import { getBlogMeta, isBlogLocale } from "@/lib/blog";
+import { getBlogSlugsForGuide } from "@/lib/guide-blog-links";
 import { ALL_TOOLS, getVisibleTools } from "@/lib/tools-roster";
 
 export function generateStaticParams() {
@@ -127,6 +130,14 @@ export default async function GuidePage({
           };
         })
       : [];
+  // 2026-12-01: 이 가이드와 주제가 맞는 직접 촬영 블로그 글(매핑: src/lib/guide-blog-links.ts).
+  // 블로그가 없는 언어(es)와 예약 발행 전 글은 건너뛴다.
+  const relatedBlogPosts = isBlogLocale(locale)
+    ? getBlogSlugsForGuide(slug)
+        .map((blogSlug) => getBlogMeta(blogSlug, locale))
+        .filter((p): p is NonNullable<typeof p> => p !== null)
+        .slice(0, 3)
+    : [];
   // 한국어: 단어 중간에서 줄바꿈되지 않도록 어절 단위로 줄바꿈(긴 영문·주소는 필요할 때만 끊김).
   const koWrap =
     locale === "ko" ? "[word-break:keep-all] [overflow-wrap:break-word]" : "";
@@ -263,6 +274,31 @@ export default async function GuidePage({
       </article>
 
       <GuideToolCta locale={locale} slug={slug} position="bottom" />
+
+      {relatedBlogPosts.length > 0 ? (
+        <nav
+          aria-label={t("relatedBlogPosts")}
+          className="flex flex-col gap-3 border-t border-border pt-6"
+        >
+          <h2 className="text-lg font-semibold tracking-tight">
+            {t("relatedBlogPosts")}
+          </h2>
+          <ul className="flex flex-col gap-2">
+            {relatedBlogPosts.map((post) => (
+              <li key={post.slug}>
+                <Link
+                  href={`/blog/${post.slug}`}
+                  className="text-sm text-primary hover:underline"
+                >
+                  {post.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ) : null}
+
+      <AuthorBox locale={locale} variant="guide" />
 
       {relatedGuides.length > 0 ? (
         <nav
