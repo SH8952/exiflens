@@ -3760,50 +3760,98 @@
     "disclaimer": "Guardar como JPG o WebP provoca una pérdida de calidad pequeña y difícil de notar. Conserva tus originales importantes antes de comprimir.",
     "sections": [
       {
-        "heading": "Cómo usarlo",
+        "heading": "Paso a paso",
+        "steps": [
+          "Arrastra tus imágenes o pulsa «Elegir imágenes» para añadir hasta 20 a la vez.",
+          "Elige entre «Ajustar por calidad» y «Alcanzar un tamaño objetivo». Si tienes un límite de tamaño para subir el archivo, la segunda opción es más cómoda.",
+          "Si lo necesitas, fija una anchura máxima y el formato de salida.",
+          "Pulsa «Procesar». Cada imagen muestra cuánto se ha reducido y puedes descargarlas una a una o todas juntas en un ZIP."
+        ]
+      },
+      {
+        "heading": "Formas de reducir un archivo y qué hace cada una",
+        "body": [
+          "El JPG y el WebP ahorran espacio descartando detalles que el ojo apenas distingue. Si bajas demasiado la calidad, aparecen manchas en forma de bloques."
+        ],
+        "table": {
+          "headers": [
+            "Método",
+            "Efecto",
+            "Notas"
+          ],
+          "rows": [
+            [
+              "Calidad entre 70 y 85",
+              "El tamaño baja mucho con poca diferencia visible",
+              "Se aplica a JPG y WebP"
+            ],
+            [
+              "Reducir el ancho y el alto en píxeles",
+              "El método más fiable",
+              "1600–1920 px bastan para pantallas y blogs, mientras que las fotos de móvil suelen superar los 4000 px"
+            ],
+            [
+              "Cambiar el formato de salida",
+              "Una foto en PNG pesa mucho menos como JPG o WebP",
+              "El PNG no pierde calidad, así que un valor de calidad no lo reduce"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Qué pasa con la información de tu foto al guardar",
+        "body": [
+          "Esta herramienta vuelve a guardar la imagen, por lo que los datos de la cámara y la ubicación GPS se eliminan por defecto. Ese valor por defecto es la opción segura para fotos que van a redes sociales o foros."
+        ],
+        "table": {
+          "headers": [
+            "Modo de guardado",
+            "Información de la foto"
+          ],
+          "rows": [
+            [
+              "Por defecto",
+              "Se eliminan EXIF y GPS"
+            ],
+            [
+              "JPG guardado como JPG",
+              "Puedes elegir «Conservar todo» o «Eliminar solo la ubicación»"
+            ]
+          ]
+        },
+        "note": "Al guardar un JPG como JPG, la imagen se gira tal como se ve en pantalla, así que la etiqueta de orientación vuelve al valor normal y se descarta la miniatura incrustada. Los colores se guardan en sRGB, el estándar de la web."
+      },
+      {
+        "heading": "Si no se alcanza el tamaño objetivo",
         "list": [
-          "Arrastra las imágenes o pulsa Elegir imágenes para añadir hasta 20 a la vez.",
-          "Elige Ajustar la calidad o Ajustar a un tamaño objetivo. Si un sitio impone un límite de peso, la opción de tamaño objetivo es más cómoda.",
-          "Si hace falta, define un ancho máximo y un formato de salida.",
-          "Pulsa Procesar para ver el tamaño guardado de cada imagen y descárgalas una a una o todas juntas en un ZIP."
-        ]
-      },
-      {
-        "heading": "Por qué baja el peso",
-        "body": [
-          "JPG y WebP guardan la imagen descartando detalles que el ojo humano apenas nota. Cuanto menor es el valor de calidad, más se descarta y más pequeño queda el archivo. Si lo bajas demasiado, aparecen manchas en forma de bloques. Un valor entre 70 y 85 suele reducir mucho el peso casi sin diferencia visible.",
-          "Reducir el número de píxeles es el método más fiable. Las fotos del móvil suelen superar los 4000 píxeles de ancho, pero para un blog o para verlas en pantalla bastan de 1600 a 1920 píxeles."
-        ]
-      },
-      {
-        "heading": "Información de la foto (EXIF) y ubicación",
-        "body": [
-          "Como esta herramienta vuelve a guardar la foto, los datos de la cámara y la ubicación GPS se eliminan de forma predeterminada. Es la opción segura para fotos que publicas en redes sociales o foros.",
-          "Al guardar un JPG como JPG puedes elegir conservar todo o eliminar solo la ubicación. La foto se guarda ya girada a su orientación visible, así que la etiqueta de orientación se restablece y se descarta la miniatura incrustada. Los colores se guardan en sRGB, el estándar de la web."
-        ]
+          "Si ni siquiera la calidad más baja llega al objetivo, verás un mensaje.",
+          "Reduce la anchura máxima o fija un objetivo algo más holgado y vuelve a intentarlo.",
+          "Cambiar la salida a WebP puede dar un archivo más pequeño con la misma calidad visual."
+        ],
+        "note": "Todo se ejecuta en tu navegador y tus fotos no se envían a ningún servidor. Al cerrar la pestaña se borran los resultados, así que descarga antes los archivos que necesites."
       }
     ],
     "faqTitle": "Preguntas frecuentes",
     "faq": [
       {
         "question": "¿Se suben mis fotos a un servidor?",
-        "answer": "No. Todo se procesa dentro de tu navegador y tus fotos no se envían a ningún sitio. Las imágenes procesadas desaparecen al cerrar la pestaña, así que descarga los resultados que necesites."
+        "answer": "No. Todo el procesado ocurre en tu navegador y no se envía nada a ningún sitio. Al cerrar la pestaña se borran las imágenes procesadas, así que asegúrate de descargar lo que necesites."
       },
       {
-        "question": "¿Se estropeará la calidad al comprimir?",
-        "answer": "Con una calidad de JPG o WebP de entre 70 y 85, la diferencia es difícil de ver en pantalla. Si necesitas un archivo aún más pequeño, reducir el ancho máximo suele dañar menos la calidad que bajar más el valor de calidad."
+        "question": "¿Reducir el archivo empeorará mucho la calidad?",
+        "answer": "Con una calidad de aproximadamente 70–85, el JPG y el WebP se ven muy parecidos al original en pantalla. Si necesitas bajar más, reducir la anchura máxima cuesta menos calidad que seguir bajando el valor de calidad."
       },
       {
-        "question": "¿Por qué mi PNG no se reduce mucho?",
-        "answer": "PNG es un formato sin pérdida, así que un valor de calidad no puede reducirlo. Para fotos, cambia el formato de salida a JPG o WebP, o reduce el ancho máximo. Un PNG transparente guardado como JPG recibe un fondo blanco donde era transparente."
+        "question": "¿Por qué no se reduce un PNG?",
+        "answer": "El PNG guarda las imágenes sin perder calidad, así que un ajuste de calidad no puede reducirlo. Con fotos, prueba a guardar como JPG o WebP, o reduce la anchura máxima. Guardar como JPG un PNG con fondo transparente vuelve blanca la zona transparente."
       },
       {
-        "question": "Fijé un tamaño objetivo pero el resultado es mayor.",
-        "answer": "Según la foto, incluso la calidad mínima puede no alcanzar el objetivo, y aparece un aviso. Reduce el ancho máximo o sube un poco el objetivo e inténtalo de nuevo."
+        "question": "He fijado un tamaño objetivo pero el resultado es mayor.",
+        "answer": "Según el tamaño y el contenido de la imagen, puede que ni la calidad más baja llegue al objetivo, y aparece un mensaje. Reduce la anchura máxima o sube un poco el objetivo y vuelve a probar."
       },
       {
-        "question": "¿Qué pasa con la ubicación al comprimir?",
-        "answer": "De forma predeterminada se eliminan el EXIF y el GPS. Solo al guardar un JPG como JPG puedes conservar todo o eliminar únicamente la ubicación. Si solo quieres ocultar la ubicación, también sirve la herramienta de eliminación de EXIF."
+        "question": "¿Qué pasa con los datos de ubicación al comprimir?",
+        "answer": "Por defecto se eliminan EXIF y GPS. Solo al guardar un JPG como JPG puedes elegir «Conservar todo» o «Eliminar solo la ubicación». Si tu único objetivo es ocultar la ubicación, también sirve la herramienta de eliminar EXIF."
       }
     ],
     "exampleLeftAlt": "Una foto original de alta resolución y mucho peso",
@@ -3845,48 +3893,89 @@
     "disclaimer": "Agrandar una foto más allá de su tamaño original no añade detalle y la vuelve borrosa. Si necesitas una imagen más grande, parte del original más grande que tengas.",
     "sections": [
       {
-        "heading": "Tres formas de definir el tamaño",
-        "list": [
-          "Ajustar dentro de un tamaño máximo: defines límites de ancho y alto y la foto se reduce para caber en ellos manteniendo sus proporciones. Es la opción más habitual.",
-          "Escalar por porcentaje: cambia el tamaño en relación con el original, por ejemplo al 50 por ciento. Útil para reducir muchas fotos en la misma proporción.",
-          "Definir un tamaño exacto: fuerza la foto al ancho y alto que indiques. Si la proporción es distinta, la foto se deforma, así que úsalo solo cuando el tamaño sea obligatorio."
-        ]
+        "heading": "Tres formas de fijar el tamaño",
+        "table": {
+          "headers": [
+            "Modo",
+            "Qué hace",
+            "Cuándo usarlo"
+          ],
+          "rows": [
+            [
+              "Ajustar dentro de un tamaño máximo",
+              "Reduce la imagen para que quepa en tus límites de ancho y alto manteniendo las proporciones",
+              "La opción más habitual"
+            ],
+            [
+              "Escalar por porcentaje",
+              "Cambia el tamaño respecto al original, por ejemplo al 50 %",
+              "Al reducir muchas fotos en la misma proporción"
+            ],
+            [
+              "Tamaño exacto",
+              "Fuerza la imagen al ancho y alto que escribes",
+              "Solo cuando se exige un tamaño, como la medida de una foto de carnet (la imagen se deforma si las proporciones son distintas)"
+            ]
+          ]
+        }
       },
       {
         "heading": "Tamaños recomendados según el uso",
         "body": [
-          "Una foto de blog de 800 a 1200 píxeles de ancho se ve nítida en casi todas las pantallas. Más grande solo añade peso y ralentiza la página. En Instagram, 1080×1350 es el estándar vertical y 1080×1080 el cuadrado.",
-          "Imprimir requiere tanto un tamaño de impresión como una resolución. Para imprimir A4 (210×297 mm) a 300 ppp necesitas unos 2480×3508 píxeles. Para comprobar antes la calidad de impresión, usa la calculadora de resolución de impresión junto con esta herramienta."
-        ]
+          "Son pautas de uso común."
+        ],
+        "table": {
+          "headers": [
+            "Uso",
+            "Tamaño recomendado"
+          ],
+          "rows": [
+            [
+              "Fotos en una entrada de blog",
+              "800–1200 px de ancho (más grande solo añade peso y ralentiza la página)"
+            ],
+            [
+              "Instagram vertical",
+              "1080×1350"
+            ],
+            [
+              "Instagram cuadrado",
+              "1080×1080"
+            ],
+            [
+              "Impresión en A4 (300 dpi)",
+              "aprox. 2480×3508 px"
+            ]
+          ]
+        },
+        "note": "Para imprimir importan el tamaño y la resolución, así que comprueba antes la calculadora de resolución de impresión."
       },
       {
-        "heading": "Muchas fotos a la vez",
+        "heading": "Redimensionar muchas fotos a la vez",
         "body": [
-          "Puedes procesar hasta 20 fotos con los mismos ajustes y descargar los resultados en un solo ZIP. Los nombres de archivo guardados incluyen el nuevo tamaño, por ejemplo photo-1200x800.jpg, para distinguirlos de los originales. Al reducir, la imagen se achica en varios pasos en lugar de uno solo, lo que atenúa los bordes dentados."
-        ]
+          "Puedes procesar hasta 20 imágenes con los mismos ajustes y descargar los resultados en un único ZIP. Los nombres de archivo guardados incluyen el nuevo tamaño (por ejemplo foto-1200x800.jpg), así que se distinguen fácilmente de los originales.",
+          "Al reducir, la herramienta baja el tamaño por etapas en lugar de hacerlo de golpe, lo que disminuye los bordes dentados. Por defecto nunca aplica un tamaño mayor que el original."
+        ],
+        "note": "Todo se ejecuta en tu navegador y tus fotos no se envían a ningún servidor. Al cerrar la pestaña se borran los resultados, así que descarga antes los archivos que necesites."
       }
     ],
     "faqTitle": "Preguntas frecuentes",
     "faq": [
       {
-        "question": "¿Puedo definir solo el ancho y mantener las proporciones?",
-        "answer": "Sí. En Ajustar dentro de un tamaño máximo, escribe solo el ancho y deja el alto en 0. El alto se calcula automáticamente."
+        "question": "¿Puedo fijar solo el ancho y mantener las proporciones?",
+        "answer": "Sí. En «Ajustar dentro de un tamaño máximo», escribe el ancho y deja el alto en 0, y el alto se calcula automáticamente."
       },
       {
-        "question": "¿Cambiar el tamaño reduce también el peso del archivo?",
-        "answer": "Normalmente mucho. Si reduces a la mitad el ancho y el alto, quedan una cuarta parte de los píxeles y el archivo se reduce de forma parecida. Si necesitas alcanzar un peso exacto, usa el compresor de imágenes."
+        "question": "¿Una imagen más pequeña significa un archivo más pequeño?",
+        "answer": "Normalmente, mucho más. Reducir a la mitad el ancho y el alto deja una cuarta parte de los píxeles, así que el archivo se reduce en una proporción parecida. Si necesitas un tamaño de archivo exacto, usa el compresor de imágenes."
       },
       {
-        "question": "¿Agrandar una foto pequeña la hace más nítida?",
-        "answer": "No. Agrandar no puede crear detalle que nunca existió, así que la foto se ve borrosa. Por eso, de forma predeterminada no se aplican tamaños mayores que el original."
+        "question": "¿Ampliar una foto pequeña la hace más nítida?",
+        "answer": "No. Ampliar no puede crear detalles que nunca existieron, así que la imagen se ve borrosa. Por eso la herramienta no aplica por defecto un tamaño mayor que el original."
       },
       {
-        "question": "¿Se suben mis fotos a un servidor?",
-        "answer": "No. Todo se procesa dentro de tu navegador y tus fotos no se envían a ningún sitio."
-      },
-      {
-        "question": "¿Se elimina la ubicación al cambiar el tamaño?",
-        "answer": "De forma predeterminada se eliminan los datos de la cámara y la ubicación. Al activar Conservar EXIF, la información se traslada solo al guardar un JPG como JPG. Si no quieres exponer tu ubicación, déjalo desactivado."
+        "question": "¿Cambiar el tamaño elimina los datos de ubicación?",
+        "answer": "Por defecto se eliminan tanto los datos de la cámara como la ubicación. Activar «Conservar EXIF» traspasa la información, pero solo cuando un JPG se guarda como JPG. Si no quieres exponer tu ubicación, déjalo desactivado."
       }
     ],
     "exampleLeftAlt": "Una foto grande antes de cambiar su tamaño",
@@ -3907,48 +3996,68 @@
     "disclaimer": "Al convertir no se conservan los datos de la cámara ni la ubicación. Guarda tus originales aparte. La conversión de HEIC puede tardar un poco en algunos navegadores.",
     "sections": [
       {
-        "heading": "¿Qué formato elegir?",
-        "list": [
-          "JPG: el formato de foto más extendido, que abren casi todos los programas y sitios. La opción habitual para envíos e impresión.",
-          "PNG: sin pérdida y con transparencia. Bueno para logotipos, capturas de pantalla e imágenes con mucho texto, pero pesado para fotos.",
-          "WebP: más ligero que JPG con la misma calidad, por lo que es ideal para páginas web. Algunos programas antiguos no pueden abrirlo."
-        ]
+        "heading": "¿A qué formato conviene convertir?",
+        "table": {
+          "headers": [
+            "Formato",
+            "Características",
+            "Bueno para"
+          ],
+          "rows": [
+            [
+              "JPG",
+              "Se abre en casi cualquier programa y sitio",
+              "La opción por defecto para entregas e impresión"
+            ],
+            [
+              "PNG",
+              "Sin pérdida y con transparencia, pero las fotos pesan mucho",
+              "Logotipos, capturas de pantalla e imágenes con mucho texto"
+            ],
+            [
+              "WebP",
+              "Más pequeño que el JPG con la misma calidad",
+              "Páginas web (puede no abrirse en programas antiguos)"
+            ]
+          ]
+        }
       },
       {
         "heading": "Convertir fotos HEIC del iPhone",
         "body": [
-          "De forma predeterminada, los iPhone guardan las fotos en el formato compacto HEIC. Windows y algunos sitios de compras o administraciones no pueden leerlo, así que hay que pasarlo a JPG.",
-          "Al elegir un archivo HEIC, primero se descodifica a JPG y después se guarda en el formato que hayas elegido. Si un HEIC contiene varias imágenes, solo se convierte la principal."
-        ]
+          "Por defecto, el iPhone guarda las fotos en el formato compacto HEIC. Windows y algunos sitios de compras o de trámites no pueden leerlo, así que necesitas JPG."
+        ],
+        "steps": [
+          "Elige tus archivos HEIC. Puedes añadir varios a la vez.",
+          "Deja el formato de destino en JPG y fija la calidad.",
+          "La herramienta primero decodifica el archivo y luego lo guarda en el formato que elegiste."
+        ],
+        "note": "Si un archivo HEIC contiene varias imágenes, solo se convierte la principal."
       },
       {
         "heading": "Qué cambia al convertir",
-        "body": [
-          "JPG y WebP tienen pérdida, así que cada conversión cuesta un poco de calidad. Convierte una sola vez desde el original siempre que sea posible. Al pasar un PNG transparente a JPG, la zona transparente se rellena de blanco o del color que elijas. Al convertir no se conservan el EXIF ni el GPS."
-        ]
+        "list": [
+          "El JPG y el WebP tienen pérdida, así que cada conversión cuesta un poco de calidad. Si puedes, convierte una sola vez desde el original.",
+          "Convertir un PNG transparente a JPG rellena la zona transparente de blanco (o del color que elijas).",
+          "Al cambiar de formato no se conservan los datos EXIF ni GPS.",
+          "Un GIF animado se convierte solo a partir de su primer fotograma."
+        ],
+        "note": "Todo se ejecuta en tu navegador y tus fotos no se envían a ningún servidor. Al cerrar la pestaña se borran los resultados, así que descarga antes los archivos que necesites."
       }
     ],
     "faqTitle": "Preguntas frecuentes",
     "faq": [
       {
         "question": "¿Puedo convertir fotos HEIC del iPhone a JPG?",
-        "answer": "Sí. Elige tus archivos HEIC y deja JPG como formato de destino. La conversión se hace en tu navegador y las fotos no se suben."
+        "answer": "Sí. Elige los archivos HEIC y deja el formato de destino en JPG. La conversión se hace en tu navegador y tus fotos no se suben."
       },
       {
-        "question": "¿Se suben mis fotos a un servidor?",
-        "answer": "No. Toda la conversión se hace dentro de tu navegador y tus fotos no se envían a ningún sitio."
+        "question": "¿Convertir reduce la calidad?",
+        "answer": "Convertir a PNG no pierde nada. Al guardar como JPG o WebP hay una ligera pérdida según el valor de calidad, y con 90 o más es difícil de ver."
       },
       {
-        "question": "¿Se pierde calidad al convertir?",
-        "answer": "Convertir a PNG no pierde nada. Guardar como JPG o WebP pierde un poco según el valor de calidad, y por encima de 90 la diferencia es difícil de ver."
-      },
-      {
-        "question": "¿Se convierten los GIF animados?",
-        "answer": "Solo se convierte el primer fotograma de un GIF animado. La animación no se conserva."
-      },
-      {
-        "question": "¿Puedo convertir archivos RAW?",
-        "answer": "No. Esta herramienta admite JPG, PNG, WebP, GIF, BMP, AVIF y HEIC. Los archivos RAW como CR3, NEF o ARW no son compatibles."
+        "question": "¿Puede convertir archivos RAW?",
+        "answer": "No. La herramienta admite JPG, PNG, WebP, GIF, BMP, AVIF y HEIC. Los archivos RAW como CR3, NEF y ARW no son compatibles."
       }
     ],
     "exampleLeftAlt": "Un archivo de foto antes de convertirlo",
@@ -3986,47 +4095,69 @@
     "sections": [
       {
         "heading": "Cómo recortar",
-        "list": [
-          "Elige una imagen y el área de recorte empieza abarcando toda la foto.",
-          "Arrastra sobre la foto para dibujar un área nueva, arrastra dentro del área para moverla y arrastra los cuatro puntos de las esquinas para cambiar su tamaño.",
-          "Elige una proporción como 1:1, 4:3 o 16:9 en lugar de Libre y el área mantiene esa proporción mientras la ajustas.",
-          "Pulsa Aplicar y se genera el resultado con un enlace de descarga."
+        "steps": [
+          "Elige una imagen y el área de recorte empieza cubriendo toda la foto.",
+          "Arrastra sobre la foto para dibujar un área nueva, arrastra dentro del área para moverla y arrastra el tirador de una esquina para cambiar su tamaño.",
+          "Elige una proporción como 1:1, 4:3 o 16:9 en lugar de «Libre» y el área mantiene esa proporción mientras la ajustas.",
+          "Pulsa «Aplicar» y se crea el resultado con un enlace de descarga."
         ]
       },
       {
         "heading": "Proporciones de recorte según el uso",
-        "body": [
-          "1:1 sirve para fotos de perfil y publicaciones cuadradas de Instagram, y 3:4 se acerca a la proporción vertical del feed de Instagram. 16:9 encaja con las miniaturas de YouTube y las diapositivas de presentaciones, mientras que 3:2 y 4:3 se acercan a la proporción original de las cámaras y funcionan bien para imprimir. 9:16 es el formato vertical de Shorts, Reels e Historias."
-        ]
+        "table": {
+          "headers": [
+            "Proporción",
+            "Uso habitual"
+          ],
+          "rows": [
+            [
+              "1:1",
+              "Fotos de perfil y publicaciones cuadradas de Instagram"
+            ],
+            [
+              "4:5",
+              "Fotos verticales en el feed de Instagram"
+            ],
+            [
+              "16:9",
+              "Miniaturas de YouTube y diapositivas de presentaciones"
+            ],
+            [
+              "3:2, 4:3",
+              "Cercanas a la proporción nativa de la cámara, una opción segura para imprimir"
+            ],
+            [
+              "9:16",
+              "Formatos de vídeo vertical como Shorts, Reels e Historias"
+            ]
+          ]
+        }
       },
       {
         "heading": "Girar y voltear",
         "body": [
-          "A veces una foto del móvil se ve de lado porque en el archivo solo se guardó una marca de rotación. Esta herramienta carga la foto tal como la ves, así que un giro de 90 grados se aplica exactamente a lo que hay en pantalla. Los selfis que se ven en espejo se corrigen con un volteo horizontal."
-        ]
+          "A veces una foto de móvil aparece tumbada de lado porque el archivo solo guarda una etiqueta de rotación. Esta herramienta carga la foto tal como se ve en pantalla, así que un giro de 90° aparece en el resultado exactamente como lo ves. Un selfi que ha quedado en espejo se corrige con el volteo horizontal."
+        ],
+        "note": "Todo se ejecuta en tu navegador y tus fotos no se envían a ningún servidor. Al cerrar la pestaña se borran los resultados, así que descarga antes los archivos que necesites."
       }
     ],
     "faqTitle": "Preguntas frecuentes",
     "faq": [
       {
         "question": "¿Cómo recorto con una proporción exacta?",
-        "answer": "Elige la proporción que quieras en Proporción del recorte, por ejemplo 1:1 o 16:9. Se mantiene mientras dibujas o arrastras las esquinas."
-      },
-      {
-        "question": "¿Se suben mis fotos a un servidor?",
-        "answer": "No. Todo se procesa dentro de tu navegador y tu foto no se envía a ningún sitio."
+        "answer": "Elige la proporción que quieres (por ejemplo 1:1 o 16:9) en el menú de proporción de recorte. Se mantiene fija mientras dibujas el área o arrastras una esquina."
       },
       {
         "question": "¿Recortar reduce la calidad?",
-        "answer": "El recorte en sí conserva los píxeles del área seleccionada con su resolución original. La foto se vuelve a guardar como JPG o WebP, así que según el ajuste de calidad es posible una pérdida muy pequeña, apenas visible con un ajuste alto."
+        "answer": "El recorte en sí no reduce la resolución. Toma los píxeles del área seleccionada tal cual. El resultado se vuelve a guardar como JPG o WebP, así que con un ajuste de calidad alto casi no hay diferencia visible."
       },
       {
-        "question": "Mi foto girada vuelve a verse girada en otro sitio.",
-        "answer": "Esta herramienta aplica el giro a los propios píxeles y guarda un valor de orientación normal, así que otros programas la muestran igual."
+        "question": "Mi foto girada se ve de nuevo girada en otros programas.",
+        "answer": "Esta herramienta aplica la rotación a los píxeles reales y guarda la etiqueta de orientación como normal, así que la imagen se ve igual en otros programas."
       },
       {
         "question": "¿Puedo recortar varias fotos a la vez?",
-        "answer": "Cada foto necesita su propia área de recorte, así que se procesan de una en una. Para reducir muchas fotos al mismo tamaño, usa Cambiar tamaño de imágenes."
+        "answer": "Cada foto necesita su propia área de recorte, así que se tratan una a una. Para reducir muchas fotos al mismo tamaño, usa el redimensionador de imágenes."
       }
     ],
     "exampleLeftAlt": "La foto completa antes de recortarla",
@@ -4078,49 +4209,72 @@
     "disclaimer": "Las imágenes con marca de agua se guardan como archivos nuevos, separados de tus originales. Conserva los originales. Una marca de agua no puede impedir por completo el uso no autorizado.",
     "sections": [
       {
-        "heading": "Cómo usarlo",
-        "list": [
-          "Añade fotos y aparece una vista previa con la primera.",
-          "Elige texto o una imagen de logotipo y escribe el texto o elige el archivo del logotipo.",
-          "Ajusta posición, tamaño y opacidad y comprueba la vista previa.",
-          "Pulsa Procesar para aplicar los mismos ajustes a todas las fotos y descárgalas una a una o en un ZIP."
+        "heading": "Cómo usarla",
+        "steps": [
+          "Añade tus fotos y la primera aparece como vista previa.",
+          "Elige texto o una imagen de logotipo, y escribe el texto o elige el archivo del logotipo.",
+          "Ajusta la posición, el tamaño y la opacidad mientras miras la vista previa.",
+          "Pulsa «Procesar» y los mismos ajustes se aplican a todas las fotos, listas para descargar una a una o en un ZIP."
         ]
       },
       {
         "heading": "Visible pero sin molestar",
         "body": [
-          "Una marca pequeña en una esquina no estropea la foto, pero es fácil de recortar. Una marca tenue repetida por toda la foto protege mejor, pero estorba al verla. Elige según tu objetivo. Una opacidad de entre el 40 y el 60 por ciento y un tamaño del 4 al 8 por ciento del ancho de la foto es un buen punto de partida.",
-          "El texto blanco puede perderse en fotos claras, así que conviene dejar la sombra activada. Para logotipos, un PNG con fondo transparente se integra de forma natural en la foto sin un recuadro alrededor."
+          "Una opacidad del 40–60 % y un tamaño del 4–8 % del ancho de la imagen es un punto de partida seguro."
+        ],
+        "table": {
+          "headers": [
+            "Colocación",
+            "Ventaja",
+            "Inconveniente"
+          ],
+          "rows": [
+            [
+              "Pequeña en una esquina",
+              "No estropea la foto",
+              "Es fácil de recortar"
+            ],
+            [
+              "Repetida y tenue por toda la imagen",
+              "Protege mucho más contra el robo",
+              "Distrae al ver la foto"
+            ]
+          ]
+        },
+        "list": [
+          "El texto blanco puede desaparecer en una foto clara, así que activa la sombra para que se lea.",
+          "Para un logotipo, usa un PNG con fondo transparente para que se asiente sobre la foto sin un borde rectangular."
         ]
       },
       {
         "heading": "Derechos de autor y atribución",
         "body": [
-          "Una marca de agua es solo una atribución visible y no sustituye a los derechos legales. Los derechos de autor pertenecen al fotógrafo desde que se toma la foto, y también puedes dejar tu nombre en los datos EXIF. Esta herramienta elimina el EXIF de forma predeterminada, así que activa Conservar EXIF si quieres mantenerlo."
-        ]
+          "Una marca de agua es solo una atribución visible y no sustituye a los derechos legales. Los derechos de autor de una foto pertenecen al fotógrafo desde el momento en que la hace, y puede ayudar incluir también tu nombre como titular del copyright en los datos de la cámara (EXIF)."
+        ],
+        "note": "Esta herramienta elimina el EXIF por defecto, así que activa «Conservar EXIF» si quieres mantenerlo. En un resultado guardado no se puede deshacer la marca de agua, así que guarda tus originales en otro sitio. Tus fotos y archivos de logotipo no se envían a ningún servidor."
       }
     ],
     "faqTitle": "Preguntas frecuentes",
     "faq": [
       {
         "question": "¿Puedo añadir la misma marca de agua a muchas fotos a la vez?",
-        "answer": "Sí. Puedes aplicar los mismos ajustes a hasta 20 fotos y descargarlas en un ZIP. Los tamaños son relativos al ancho de cada foto, así que las fotos de distinta resolución quedan con un aspecto parecido."
-      },
-      {
-        "question": "¿Se suben mis fotos a un servidor?",
-        "answer": "No. Todo se procesa dentro de tu navegador y ni las fotos ni los archivos de logotipo se envían a ningún sitio."
+        "answer": "Sí. Puedes aplicar los mismos ajustes a hasta 20 fotos y descargarlas en un ZIP. El tamaño se escala con el ancho de cada foto, así que se ve parecido incluso en fotos de distinta resolución."
       },
       {
         "question": "¿Puedo quitar la marca de agua más tarde?",
-        "answer": "En el resultado guardado, la marca de agua está integrada en la foto y no se puede deshacer. Por eso debes conservar tus originales aparte."
+        "answer": "En un resultado guardado, la marca de agua queda fundida con la imagen y no se puede deshacer, así que guarda siempre los originales aparte."
       },
       {
-        "question": "¿Se admiten marcas de agua con acentos o caracteres especiales?",
-        "answer": "Sí. El texto se dibuja con las fuentes instaladas en tu dispositivo, incluidas letras con acentos, números y símbolos como ©. Las formas pueden variar ligeramente entre dispositivos."
+        "question": "¿En qué parte de la foto debería ir la marca de agua?",
+        "answer": "Una marca pequeña en una esquina mantiene limpia la foto pero es fácil de recortar, mientras que una repetición tenue por toda la imagen protege más pero distrae al espectador. Elige según tu objetivo."
+      },
+      {
+        "question": "¿Puedo usar texto con tildes o caracteres especiales?",
+        "answer": "Sí. La herramienta dibuja el texto con las fuentes instaladas en tu dispositivo, incluidas letras con tilde y la ñ, números y símbolos como ©, además de otros sistemas de escritura que tus fuentes admitan. Las fuentes cambian de un dispositivo a otro, así que las formas pueden variar un poco."
       },
       {
         "question": "¿Añadir una marca de agua reduce la calidad?",
-        "answer": "La marca de agua se dibuja con la resolución original, así que el tamaño no cambia. Guardar como JPG o WebP puede costar una pérdida mínima según el ajuste, apenas visible con un ajuste alto."
+        "answer": "La marca se dibuja en la resolución original, así que el tamaño no cambia. Al guardar como JPG o WebP puede haber una ligera pérdida según el ajuste de calidad, y con un ajuste alto casi no se nota."
       }
     ],
     "exampleLeftAlt": "Una foto antes de añadir la marca de agua",
@@ -4161,49 +4315,72 @@
     "disclaimer": "Los rostros no se detectan automáticamente, así que debes marcar cada área tú mismo. Comprueba la vista previa para asegurarte de que todo queda cubierto antes de guardar. Un mosaico débil aún puede ser legible.",
     "sections": [
       {
-        "heading": "Cómo usarlo",
-        "list": [
-          "Elige una foto y aparece el editor.",
-          "Arrastra sobre cada parte que quieras ocultar. Añade tantas áreas como necesites y usa Deshacer la última área para corregir un error.",
-          "Elige el método y la intensidad, y la vista previa se actualiza al instante.",
-          "Pulsa Aplicar mosaico y el resultado se genera con la resolución original y un enlace de descarga."
+        "heading": "Cómo usarla",
+        "steps": [
+          "Elige una foto y aparece la pantalla de edición.",
+          "Arrastra sobre la parte que quieres ocultar para dibujar un área. Puedes añadir varias seguidas, y «Deshacer la última área» quita una que dibujaste por error.",
+          "Elige el método y la intensidad y la vista previa se actualiza al instante.",
+          "Pulsa «Aplicar mosaico» y el resultado se crea en la resolución original con un enlace de descarga."
         ]
       },
       {
-        "heading": "¿Qué método es más seguro?",
-        "body": [
-          "Un recuadro negro borra por completo la información de esa zona, así que es el más fiable. Úsalo para matrículas, direcciones, teléfonos y números de documento, donde el texto nunca debe poder leerse.",
-          "El pixelado y el desenfoque se ven más naturales, pero con poca intensidad el texto o los rostros pueden seguir siendo reconocibles. Cubre un área generosa y sube la intensidad, a partir de 7. Esta herramienta dimensiona las celdas del mosaico en relación con el área, así que sigue siendo difícil de leer incluso en fotos grandes."
-        ]
+        "heading": "¿Qué método es el más seguro?",
+        "table": {
+          "headers": [
+            "Método",
+            "Características",
+            "Ideal para"
+          ],
+          "rows": [
+            [
+              "Recuadro negro",
+              "Borra por completo la información, así que es lo más seguro",
+              "Matrículas, direcciones, teléfonos y números de documento, cualquier cosa cuyo texto no deba poder leerse"
+            ],
+            [
+              "Mosaico",
+              "Se ve natural pero puede reconocerse si la intensidad es baja",
+              "Caras y similares (usa un área amplia y una intensidad de 7 o más)"
+            ],
+            [
+              "Desenfoque",
+              "Se ve natural pero puede reconocerse si la intensidad es baja",
+              "Caras y similares (usa un área amplia y una intensidad de 7 o más)"
+            ]
+          ]
+        },
+        "note": "La herramienta fija el tamaño de los bloques del mosaico en proporción al área, así que incluso las fotos grandes quedan difíciles de leer."
       },
       {
         "heading": "Comprueba antes de publicar",
-        "body": [
-          "La información personal de una foto no es solo lo que se ve. Los datos EXIF pueden contener coordenadas de ubicación. De forma predeterminada, esta herramienta vuelve a guardar la foto y elimina el EXIF y el GPS. Revisa también los reflejos en ventanas o gafas de sol y el texto que se transparenta por detrás de un documento."
+        "list": [
+          "Los datos de la cámara (EXIF) pueden incluir coordenadas de ubicación. Por defecto esta herramienta vuelve a guardar la foto y elimina EXIF y GPS.",
+          "Los reflejos en el cristal o en unas gafas de sol son fáciles de pasar por alto.",
+          "Revisa también el texto que se transparenta desde el reverso de un documento."
         ]
       }
     ],
     "faqTitle": "Preguntas frecuentes",
     "faq": [
       {
-        "question": "¿Encuentra los rostros y los oculta automáticamente?",
-        "answer": "No. Por ahora marcas tú cada área arrastrando. Así la foto permanece en tu dispositivo y puedes ver y elegir exactamente qué se oculta."
+        "question": "¿Encuentra caras y las oculta automáticamente?",
+        "answer": "No. Por ahora marcas tú mismo las áreas arrastrando. Así es como la herramienta mantiene tus fotos fuera de un servidor, y te permite ver exactamente qué estás ocultando."
       },
       {
         "question": "¿Se suben mis fotos a un servidor?",
-        "answer": "No. Todo se procesa dentro de tu navegador y tu foto no se envía a ningún sitio, así que es seguro usarla con fotos sensibles."
+        "answer": "No. Todo se ejecuta en tu navegador y no se envía nada a ningún sitio, así que puedes usarla con fotos sensibles con tranquilidad."
       },
       {
         "question": "¿Se puede restaurar más tarde la parte oculta?",
-        "answer": "El resultado guardado no conserva los píxeles originales, por lo que no se puede restaurar por medios habituales. Con poca intensidad todavía se puede adivinar la forma aproximada, así que sube la intensidad o usa el recuadro negro."
+        "answer": "Los datos de píxeles originales no se conservan en el archivo guardado, así que no se pueden restaurar por medios normales. Con una intensidad baja, sin embargo, la forma aún puede intuirse, así que sube la intensidad o usa el recuadro negro."
       },
       {
-        "question": "¿Cómo debo ocultar matrículas o direcciones?",
-        "answer": "Para información que no debe poder leerse, usa el recuadro negro. El pixelado y el desenfoque pueden dejar el texto legible si la intensidad no es lo bastante alta."
+        "question": "¿Cómo oculto una matrícula o una dirección?",
+        "answer": "Para todo lo que no deba poder leerse, usa el recuadro negro. Un mosaico o un desenfoque pueden dejar el texto legible si la intensidad no es lo bastante alta."
       },
       {
-        "question": "¿Qué pasa con la ubicación al guardar?",
-        "answer": "De forma predeterminada se eliminan el EXIF y la ubicación. Solo un JPG guardado con Conservar EXIF activado mantiene la información original de la foto."
+        "question": "¿Qué pasa con los datos de ubicación al guardar?",
+        "answer": "Por defecto se eliminan EXIF y ubicación. Solo un JPG guardado con «Conservar EXIF» activado mantiene la información original de la foto."
       }
     ],
     "exampleLeftAlt": "Una foto donde se ven datos personales",
