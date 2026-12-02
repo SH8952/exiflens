@@ -3,6 +3,9 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/input";
+import { parseExifFile } from "@/lib/exif";
+import { inferSensorFromCameraModel } from "@/lib/camera-sensor-map";
+import { extractRawPreviewBlob, isRawExtension } from "@/lib/raw-exif";
 import { publishShareState } from "@/lib/share-state";
 import {
   parseBoundedNumber,
@@ -18,7 +21,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import {
-  APERTURE_PRESETS,
+  APERTURE_STEPS,
   DEFAULT_APERTURE,
   DEFAULT_FOCAL_LENGTH_MM,
   DEFAULT_SUBJECT_DISTANCE_M,
@@ -27,6 +30,7 @@ import {
   SENSOR_PRESETS,
   calculateDof,
   formatDistanceMeters,
+  inferSensorFromCropFactor,
   type SensorPresetId,
 } from "@/lib/dof-calculator";
 
@@ -50,7 +54,7 @@ export function DofCalculatorCard() {
     const q = readSharedParams();
     if (!q) return;
     const f = parseBoundedNumber(q.get("f"), 1, 2000);
-    const a = parseNumberChoice(q.get("a"), APERTURE_PRESETS);
+    const a = parseNumberChoice(q.get("a"), APERTURE_STEPS);
     const s = parseStringChoice(
       q.get("s"),
       SENSOR_PRESETS.map((p) => p.id),
@@ -64,6 +68,100 @@ export function DofCalculatorCard() {
     if (d !== null) setSubjectDistance(d);
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
+
+  const [isDragging, setIsDragging] = React.useState(false);
+  const [photoBusy, setPhotoBusy] = React.useState(false);
+  const [photoMessage, setPhotoMessage] = React.useState<string | null>(null);
+  const fileInputRef = React.useRef<HTMLInputElement>(null);
+  const [photoInfo, setPhotoInfo] = React.useState<{
+    name: string;
+    thumbUrl: string | null;
+    focal: string | null;
+    aperture: string | null;
+    sensor: string | null;
+  } | null>(null);
+  const thumbUrlRef = React.useRef<string | null>(null);
+  const setThumb = (url: string | null) => {
+    if (thumbUrlRef.current) URL.revokeObjectURL(thumbUrlRef.current);
+    thumbUrlRef.current = url;
+  };
+  React.useEffect(() => () => setThumb(null), []);
+
+  // 사진 1장의 EXIF에서 초점거리·조리개·센서 크기를 읽어 입력값에 채운다.
+  // 브라우저 안에서만 처리하며 사진은 저장·전송하지 않는다. 피사체 거리는 건드리지 않는다.
+  const handlePhoto = async (file: File | undefined) => {
+    if (!file) return;
+    setPhotoBusy(true);
+    setPhotoMessage(null);
+    try {
+      const data = await parseExifFile(file);
+      let thumb: string | null = null;
+      try {
+        if (isRawExtension(file.name)) {
+          const blob = await extractRawPreviewBlob(file);
+          if (blob) thumb = URL.createObjectURL(blob);
+        } else if (file.type.startsWith("image/")) {
+          thumb = URL.createObjectURL(file);
+        }
+      } catch {
+        thumb = null;
+      }
+      const items: string[] = [];
+      if (data.focalLengthMm !== null) {
+        const mm = Math.round(data.focalLengthMm * 10) / 10;
+        if (mm >= 1 && mm <= 2000) {
+          setFocalLength(mm);
+          items.push("F:" + t("photoItemFocal", { value: mm }));
+        }
+      }
+      const apertureValue = data.aperture ? Number(data.aperture.replace("f/", "")) : NaN;
+      if (Number.isFinite(apertureValue) && apertureValue > 0) {
+        // 목록에 없는 값은 8% 이내로 가장 가까운 값으로 맞추고 그 사실을 카드에 표시한다.
+        const nearest = APERTURE_STEPS.reduce((best, f) =>
+          Math.abs(Math.log(f / apertureValue)) <
+          Math.abs(Math.log(best / apertureValue))
+            ? f
+            : best,
+        );
+        if (Math.abs(Math.log(nearest / apertureValue)) <= 0.08) {
+          setAperture(nearest);
+          items.push(
+            "A:" +
+              (nearest === apertureValue
+                ? t("photoItemAperture", { value: nearest })
+                : t("photoItemApertureNear", {
+                    from: apertureValue,
+                    value: nearest,
+                  })),
+          );
+        }
+      }
+      const inferred =
+        inferSensorFromCropFactor(data.focalLengthMm, data.focalLength35mm) ??
+        inferSensorFromCameraModel(data.camera);
+      if (inferred) {
+        setSensorId(inferred);
+        const label = SENSOR_PRESETS.find((s) => s.id === inferred)?.label ?? inferred;
+        items.push("S:" + t("photoItemSensor", { value: label }));
+      }
+      setThumb(thumb);
+      setPhotoInfo({
+        name: file.name,
+        thumbUrl: thumb,
+        focal: items.find((x) => x.startsWith("F:"))?.slice(2) ?? null,
+        aperture: items.find((x) => x.startsWith("A:"))?.slice(2) ?? null,
+        sensor: items.find((x) => x.startsWith("S:"))?.slice(2) ?? null,
+      });
+      if (items.length === 0) setPhotoMessage(t("photoNone"));
+    } catch {
+      setThumb(null);
+      setPhotoInfo(null);
+      setPhotoMessage(t("photoError"));
+    } finally {
+      setPhotoBusy(false);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+    }
+  };
 
   const sensor =
     SENSOR_PRESETS.find((s) => s.id === sensorId) ?? SENSOR_PRESETS[0];
@@ -108,6 +206,76 @@ export function DofCalculatorCard() {
         {t("cardTitle")}
       </h2>
       <div className="flex flex-col gap-3 text-sm">
+        <div
+          onDragOver={(e) => {
+            e.preventDefault();
+            setIsDragging(true);
+          }}
+          onDragLeave={() => setIsDragging(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setIsDragging(false);
+            void handlePhoto(e.dataTransfer.files[0]);
+          }}
+          onClick={() => fileInputRef.current?.click()}
+          className={`flex cursor-pointer flex-col items-center gap-1 rounded-lg border-2 border-dashed px-3 py-4 text-center transition-colors ${
+            isDragging
+              ? "border-primary bg-primary/10"
+              : "border-border hover:border-primary/60"
+          }`}
+        >
+          <span className="font-medium">
+            {photoBusy ? t("photoLoading") : isDragging ? t("photoDropActive") : t("photoDropHint")}
+          </span>
+          <span className="text-xs text-muted-foreground">{t("photoSub")}</span>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/*,.arw,.cr2,.cr3,.nef,.raf,.orf,.rw2,.dng,.pef,.srw"
+            className="sr-only"
+            onChange={(e) => void handlePhoto(e.target.files?.[0])}
+          />
+        </div>
+        {photoInfo ? (
+          <div className="flex items-center gap-3 rounded-lg border border-border bg-muted/30 p-2">
+            {photoInfo.thumbUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={photoInfo.thumbUrl}
+                alt=""
+                className="size-14 shrink-0 rounded-md object-cover"
+              />
+            ) : (
+              <div className="size-14 shrink-0 rounded-md bg-muted" />
+            )}
+            <div className="flex min-w-0 flex-1 flex-col gap-0.5 text-xs">
+              <span className="truncate font-medium text-sm">{photoInfo.name}</span>
+              <span className="text-muted-foreground">
+                {photoInfo.focal ?? t("photoFocalMissing")} ·{" "}
+                {photoInfo.aperture ?? t("photoApertureMissing")} ·{" "}
+                {photoInfo.sensor ?? t("photoSensorMissing")}
+              </span>
+            </div>
+            <button
+              type="button"
+              aria-label={t("photoRemove")}
+              onClick={() => {
+                setThumb(null);
+                setPhotoInfo(null);
+                setPhotoMessage(null);
+              }}
+              className="shrink-0 rounded-md px-2 py-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+            >
+              ✕
+            </button>
+          </div>
+        ) : null}
+        {photoMessage ? (
+          <p className="text-xs text-muted-foreground" role="status">
+            {photoMessage}
+          </p>
+        ) : null}
+
         <label className="flex flex-col gap-1.5">
           <span className="text-muted-foreground">{t("focalLength")}</span>
           <Input
@@ -132,7 +300,7 @@ export function DofCalculatorCard() {
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              {APERTURE_PRESETS.map((f) => (
+              {APERTURE_STEPS.map((f) => (
                 <SelectItem key={f} value={String(f)}>
                   f/{f}
                 </SelectItem>

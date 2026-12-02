@@ -8,6 +8,10 @@ export type ParsedExif = {
   aperture: string | null;
   iso: string | null;
   focalLength: string | null;
+  /** Actual focal length in mm (number), for calculators. */
+  focalLengthMm: number | null;
+  /** 35mm-equivalent focal length in mm, when the camera recorded it. */
+  focalLength35mm: number | null;
   /** Decimal-degree GPS coordinates, when the photo has embedded location data. */
   gps: { latitude: number; longitude: number } | null;
   /** Date the photo was taken, formatted "YYYY-MM-DD" (used by the EXIF frame generator). */
@@ -95,6 +99,11 @@ function formatFocalLength(value: [number, number] | undefined): string | null {
   const mm = rationalToSeconds(value);
   if (mm === null) return null;
   return `${Math.round(mm)}mm`;
+}
+
+function parsePositiveNumber(value: unknown): number | null {
+  const n = Array.isArray(value) ? Number(value[0]) : Number(value);
+  return Number.isFinite(n) && n > 0 ? n : null;
 }
 
 function firstString(value: string[] | string | undefined): string | null {
@@ -204,6 +213,8 @@ export async function parseExifFile(file: File): Promise<ParsedExif> {
     aperture: formatAperture(exif.FNumber?.value as [number, number] | undefined),
     iso,
     focalLength: formatFocalLength(exif.FocalLength?.value as [number, number] | undefined),
+    focalLengthMm: rationalToSeconds(exif.FocalLength?.value as [number, number] | undefined),
+    focalLength35mm: parsePositiveNumber(exif.FocalLengthIn35mmFilm?.value),
     gps,
     takenAt,
   };

@@ -1451,7 +1451,23 @@
           "title": "Usando la calculadora de DoF para lograr el desenfoque de fondo perfecto en retratos"
         }
       ]
-    }
+    },
+    "photoDropHint": "Arrastra una foto aquí o haz clic para elegirla",
+    "photoDropActive": "Suéltala aquí",
+    "photoLoading": "Leyendo la foto...",
+    "photoSub": "Rellena distancia focal, apertura y tamaño del sensor (se procesa en tu navegador, sin subirla)",
+    "photoItemFocal": "distancia focal {value} mm",
+    "photoItemAperture": "apertura f/{value}",
+    "photoItemSensor": "sensor {value}",
+    "photoFilled": "Valores tomados de la foto: {items}.",
+    "photoSensorManual": "No se pudo determinar el tamaño del sensor; elígelo manualmente.",
+    "photoNone": "No se pudo leer la distancia focal ni la apertura de esta foto.",
+    "photoError": "No se pudo leer la foto. Prueba con otro archivo.",
+    "photoFocalMissing": "distancia focal no encontrada",
+    "photoApertureMissing": "apertura no encontrada",
+    "photoSensorMissing": "sensor no encontrado (elígelo manualmente)",
+    "photoRemove": "Cerrar información de la foto",
+    "photoItemApertureNear": "apertura f/{from} → aplicada como f/{value}"
   },
   "ExposureCalculator": {
     "shareText": "Desde {baseline}: al cambiar {changed} a {newValue} → {compensate} a {compValue}",

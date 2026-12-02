@@ -162,6 +162,15 @@ export async function parseRawExifFile(file: File): Promise<ParsedExif> {
       aperture,
       iso,
       focalLength,
+      focalLengthMm:
+        typeof meta.focal_len === "number" && meta.focal_len > 0
+          ? meta.focal_len
+          : null,
+      focalLength35mm:
+        typeof meta.lens?.FocalLengthIn35mmFormat === "number" &&
+        meta.lens.FocalLengthIn35mmFormat > 0
+          ? meta.lens.FocalLengthIn35mmFormat
+          : null,
       gps: parseRawGps(meta.gps_data),
       takenAt: formatRawTakenDate(meta.timestamp),
     };

@@ -1451,7 +1451,23 @@
           "title": "Using the DoF Calculator to Nail Portrait Background Blur"
         }
       ]
-    }
+    },
+    "photoDropHint": "Drop a photo here or click to choose one",
+    "photoDropActive": "Drop it here",
+    "photoLoading": "Reading photo...",
+    "photoSub": "Fills focal length, aperture and sensor size automatically (processed in your browser, never uploaded)",
+    "photoItemFocal": "focal length {value}mm",
+    "photoItemAperture": "aperture f/{value}",
+    "photoItemSensor": "sensor {value}",
+    "photoFilled": "Filled from the photo: {items}.",
+    "photoSensorManual": "The sensor size could not be determined, so please choose it manually.",
+    "photoNone": "No focal length or aperture could be read from this photo.",
+    "photoError": "Could not read the photo. Please try another file.",
+    "photoFocalMissing": "focal length not found",
+    "photoApertureMissing": "aperture not found",
+    "photoSensorMissing": "sensor not found (choose manually)",
+    "photoRemove": "Close photo info",
+    "photoItemApertureNear": "aperture f/{from} → applied as f/{value}"
   },
   "ExposureCalculator": {
     "shareText": "From {baseline}: change {changed} to {newValue} → set {compensate} to {compValue}",

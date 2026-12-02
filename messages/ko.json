@@ -1453,7 +1453,23 @@
           "title": "심도 계산기로 인물사진 배경 흐림 정확히 맞추는 법"
         }
       ]
-    }
+    },
+    "photoDropHint": "사진을 끌어다 놓거나 클릭해서 선택하세요",
+    "photoDropActive": "여기에 놓으세요",
+    "photoLoading": "사진을 읽는 중...",
+    "photoSub": "초점거리·조리개·센서 크기를 자동으로 채웁니다 (브라우저에서만 처리, 업로드 없음)",
+    "photoItemFocal": "초점거리 {value}mm",
+    "photoItemAperture": "조리개 f/{value}",
+    "photoItemSensor": "센서 {value}",
+    "photoFilled": "사진에서 {items} 값을 채웠습니다.",
+    "photoSensorManual": "센서 크기는 확인하지 못해 직접 선택해 주세요.",
+    "photoNone": "이 사진에서 읽을 수 있는 초점거리·조리개 정보가 없습니다.",
+    "photoError": "사진을 읽지 못했습니다. 다른 파일로 시도해 주세요.",
+    "photoFocalMissing": "초점거리 확인 안 됨",
+    "photoApertureMissing": "조리개 확인 안 됨",
+    "photoSensorMissing": "센서 확인 안 됨 (직접 선택)",
+    "photoRemove": "사진 정보 닫기",
+    "photoItemApertureNear": "조리개 f/{from} → f/{value}로 반영"
   },
   "ExposureCalculator": {
     "shareText": "{baseline} 기준 · {changed}을(를) {newValue}(으)로 바꾸면 → {compensate} {compValue}",

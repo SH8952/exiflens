@@ -53,6 +53,16 @@ export const MAX_CUSTOM_COC_MM = 0.1;
 
 export const APERTURE_PRESETS = [1.4, 1.8, 2, 2.8, 4, 5.6, 8, 11, 16, 22];
 
+/**
+ * Full-stop and third-stop apertures. Used by the DOF calculator's aperture
+ * list so photos shot at values like f/3.5 or f/4.5 can be applied exactly.
+ * (The hyperfocal table and advanced card keep the shorter APERTURE_PRESETS.)
+ */
+export const APERTURE_STEPS = [
+  1.2, 1.4, 1.6, 1.8, 2, 2.2, 2.5, 2.8, 3.2, 3.5, 4, 4.5, 5, 5.6, 6.3, 7.1, 8,
+  9, 10, 11, 13, 14, 16, 18, 20, 22,
+];
+
 export const DEFAULT_FOCAL_LENGTH_MM = 50;
 export const DEFAULT_APERTURE = 2.8;
 export const DEFAULT_SUBJECT_DISTANCE_M = 5;
@@ -224,4 +234,23 @@ export function formatAperture(aperture: number): string {
 
 export function formatMicrons(mm: number): string {
   return `${(mm * 1000).toFixed(1)}µm`;
+}
+
+/**
+ * Infers a sensor preset from the crop factor (35mm-equivalent focal length
+ * divided by the actual focal length). Returns null when the value does not
+ * match any preset range, so the caller leaves the sensor untouched.
+ */
+export function inferSensorFromCropFactor(
+  actualMm: number | null,
+  equivalentMm: number | null,
+): SensorPresetId | null {
+  if (!actualMm || !equivalentMm || actualMm <= 0 || equivalentMm <= 0) return null;
+  const crop = equivalentMm / actualMm;
+  if (crop < 0.9) return "medium-format";
+  if (crop < 1.15) return "full-frame";
+  if (crop < 1.8) return "aps-c";
+  if (crop < 2.3) return "micro-four-thirds";
+  if (crop < 3.2) return "one-inch";
+  return null;
 }

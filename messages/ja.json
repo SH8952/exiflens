@@ -1451,7 +1451,23 @@
           "title": "DoF計算機で人物写真の背景ボケを正確に決める方法"
         }
       ]
-    }
+    },
+    "photoDropHint": "写真をドラッグ＆ドロップ、またはクリックして選択",
+    "photoDropActive": "ここにドロップしてください",
+    "photoLoading": "写真を読み込み中...",
+    "photoSub": "焦点距離・絞り・センササイズを自動入力します（ブラウザ内で処理、アップロードなし）",
+    "photoItemFocal": "焦点距離 {value}mm",
+    "photoItemAperture": "絞り f/{value}",
+    "photoItemSensor": "センサー {value}",
+    "photoFilled": "写真から{items}を入力しました。",
+    "photoSensorManual": "センササイズは判定できなかったため、手動で選択してください。",
+    "photoNone": "この写真から焦点距離・絞りの情報を読み取れませんでした。",
+    "photoError": "写真を読み込めませんでした。別のファイルをお試しください。",
+    "photoFocalMissing": "焦点距離が不明",
+    "photoApertureMissing": "絞りが不明",
+    "photoSensorMissing": "センサー不明（手動で選択）",
+    "photoRemove": "写真情報を閉じる",
+    "photoItemApertureNear": "絞り f/{from} → f/{value}として反映"
   },
   "ExposureCalculator": {
     "shareText": "{baseline} を基準に {changed} を {newValue} に変更 → {compensate} は {compValue}",
