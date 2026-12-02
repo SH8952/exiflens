@@ -3765,50 +3765,98 @@
     "disclaimer": "Saving as JPG or WebP causes a small loss of quality that is hard to notice. Keep your important originals before compressing.",
     "sections": [
       {
-        "heading": "How to use it",
+        "heading": "Step by step",
+        "steps": [
+          "Drag your images in or press \"Choose images\" to add up to 20 at a time.",
+          "Pick either \"Set by quality\" or \"Hit a target size\". If you have an upload size limit, the target size option is easier.",
+          "If you need to, set a maximum width and the output format.",
+          "Press \"Process\". Each image shows how much smaller it got, and you can download them one by one or all at once as a ZIP."
+        ]
+      },
+      {
+        "heading": "Ways to shrink a file, and what each does",
+        "body": [
+          "JPG and WebP save space by discarding detail the eye can barely tell apart. Push quality too low and blocky patches appear."
+        ],
+        "table": {
+          "headers": [
+            "Method",
+            "Effect",
+            "Notes"
+          ],
+          "rows": [
+            [
+              "Set quality to 70–85",
+              "File size drops a lot with little visible change",
+              "Applies to JPG and WebP"
+            ],
+            [
+              "Reduce width and height in pixels",
+              "The most reliable method",
+              "1,600–1,920 px is plenty for screens and blogs, while phone photos are often over 4,000 px"
+            ],
+            [
+              "Change the output format",
+              "A PNG photo becomes much smaller as JPG or WebP",
+              "PNG is lossless, so a quality value will not shrink it"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "What happens to your photo info when you save",
+        "body": [
+          "This tool re-saves the picture, so camera data and GPS location are removed by default. That default is the safe choice for photos headed to social media or forums."
+        ],
+        "table": {
+          "headers": [
+            "Save mode",
+            "Photo info"
+          ],
+          "rows": [
+            [
+              "Default",
+              "EXIF and GPS both removed"
+            ],
+            [
+              "JPG saved as JPG",
+              "You can choose \"Keep everything\" or \"Remove location only\""
+            ]
+          ]
+        },
+        "note": "When you save a JPG as a JPG, the picture is rotated to the way it looks on screen, so the orientation tag is reset to normal and the embedded preview thumbnail is dropped. Colors are saved in the web-standard sRGB."
+      },
+      {
+        "heading": "If the target size cannot be reached",
         "list": [
-          "Drag images in or press Choose images to add up to 20 at once.",
-          "Pick either Set quality or Fit a target size. If a site gives a size limit, the target option is easier.",
-          "If needed, set a maximum width and an output format.",
-          "Press Process to see the saved size for every image, then download them one by one or all together as a ZIP."
-        ]
-      },
-      {
-        "heading": "Why file size drops",
-        "body": [
-          "JPG and WebP save an image by discarding detail the human eye struggles to notice. The lower the quality value, the more is discarded and the smaller the file becomes. Go too low and blocky patches appear. A value between 70 and 85 usually cuts the size a lot with almost no visible difference.",
-          "Reducing the number of pixels is the most reliable method. Phone photos are often more than 4000 pixels wide, but 1600 to 1920 pixels is plenty for a blog or on-screen use."
-        ]
-      },
-      {
-        "heading": "Photo info (EXIF) and location",
-        "body": [
-          "Because this tool re-saves your photo, camera details and GPS location are removed by default. That default is the safe choice for photos you post on social media or forums.",
-          "When saving a JPG as a JPG you can choose to keep everything or remove only the location. The photo is saved already rotated to its visible orientation, so the orientation tag is reset and the embedded preview thumbnail is dropped. Colors are saved in the web standard sRGB."
-        ]
+          "If even the lowest quality cannot reach the target, you will see a message.",
+          "Reduce the maximum width or set a slightly larger target and try again.",
+          "Switching the output to WebP can give a smaller file at the same visual quality."
+        ],
+        "note": "Everything runs in your browser and your photos are never sent to a server. Closing the tab clears the results, so download the files you need first."
       }
     ],
     "faqTitle": "Frequently asked questions",
     "faq": [
       {
         "question": "Are my photos uploaded to a server?",
-        "answer": "No. Everything is processed inside your browser and your photos are not sent anywhere. Processed images disappear when you close the tab, so download the results you need."
+        "answer": "No. All processing happens in your browser and nothing is sent anywhere. Closing the tab clears the processed images, so be sure to download what you need."
       },
       {
-        "question": "Will compressing ruin the quality?",
-        "answer": "At a JPG or WebP quality of about 70 to 85, the difference is hard to see on screen. If you need a smaller file than that, reducing the maximum width usually harms quality less than lowering quality further."
+        "question": "Will shrinking the file hurt the quality a lot?",
+        "answer": "At a quality of about 70–85, JPG and WebP look very close to the original on a screen. If you need to go smaller than that, reducing the maximum width costs less quality than lowering the quality value further."
       },
       {
-        "question": "Why doesn't my PNG get much smaller?",
-        "answer": "PNG is a lossless format, so a quality value cannot shrink it. For photos, switch the output format to JPG or WebP, or reduce the maximum width. A transparent PNG saved as JPG gets a white background where it was transparent."
+        "question": "Why won't a PNG get smaller?",
+        "answer": "PNG stores images without losing any quality, so a quality setting cannot shrink it. For photos, try saving as JPG or WebP, or reduce the maximum width. Saving a PNG with a transparent background as JPG turns the transparent area white."
       },
       {
-        "question": "I set a target size but the result is larger.",
-        "answer": "Depending on the photo, even the lowest quality may not reach the target, and a notice appears. Reduce the maximum width or raise the target a little and try again."
+        "question": "I set a target size but the result is bigger.",
+        "answer": "Depending on the image's size and content, even the lowest quality may not reach the target, and a message appears. Reduce the maximum width or raise the target a little and try again."
       },
       {
         "question": "What happens to location data when I compress?",
-        "answer": "By default EXIF and GPS are removed. Only when saving a JPG as a JPG can you keep everything or remove only the location. If hiding location is all you need, the EXIF Remover tool also works."
+        "answer": "By default EXIF and GPS are both removed. Only when saving a JPG as a JPG can you choose \"Keep everything\" or \"Remove location only\". If hiding the location is your only goal, the EXIF Remover tool also works."
       }
     ],
     "exampleLeftAlt": "A large high-resolution original photo",
@@ -3851,47 +3899,88 @@
     "sections": [
       {
         "heading": "Three ways to set the size",
-        "list": [
-          "Fit within a maximum size: set width and height limits and the photo is shrunk to fit inside them while keeping its proportions. This is the most common choice.",
-          "Scale by percentage: change the size relative to the original, such as 50 percent. Handy for shrinking many photos by the same amount.",
-          "Set an exact size: forces the photo to the width and height you enter. If the ratio differs the photo is distorted, so use it only when a size is strictly required."
-        ]
+        "table": {
+          "headers": [
+            "Mode",
+            "What it does",
+            "When to use it"
+          ],
+          "rows": [
+            [
+              "Fit within a maximum size",
+              "Shrinks the image to fit inside your width and height limits while keeping its proportions",
+              "The most common choice"
+            ],
+            [
+              "Scale by percentage",
+              "Changes the size relative to the original, such as 50%",
+              "When shrinking many photos by the same amount"
+            ],
+            [
+              "Exact size",
+              "Forces the image to the width and height you type",
+              "Only when a size is mandated, such as an ID photo spec (the picture is distorted if the proportions differ)"
+            ]
+          ]
+        }
       },
       {
         "heading": "Recommended sizes by use",
         "body": [
-          "A blog photo 800 to 1200 pixels wide looks sharp on most screens. Anything larger just adds weight and slows the page. On Instagram, 1080×1350 is the portrait standard and 1080×1080 the square standard.",
-          "Printing needs both a print size and a resolution. To print A4 (210×297 mm) at 300 dpi you need about 2480×3508 pixels. To check print quality first, use the Print Resolution Calculator alongside this tool."
-        ]
+          "These are commonly used guidelines."
+        ],
+        "table": {
+          "headers": [
+            "Use",
+            "Recommended size"
+          ],
+          "rows": [
+            [
+              "Blog post photos",
+              "800–1,200 px wide (anything larger only adds file size and slows the page)"
+            ],
+            [
+              "Instagram portrait",
+              "1080×1350"
+            ],
+            [
+              "Instagram square",
+              "1080×1080"
+            ],
+            [
+              "A4 print (300 dpi)",
+              "about 2480×3508 px"
+            ]
+          ]
+        },
+        "note": "For print, size and resolution both matter, so check the Print Resolution Calculator first."
       },
       {
-        "heading": "Many photos at once",
+        "heading": "Resizing many photos at once",
         "body": [
-          "You can process up to 20 photos with the same settings and download the results as one ZIP. Saved file names include the new size, for example photo-1200x800.jpg, so they stay distinct from the originals. When shrinking, the image is reduced in several steps rather than one jump, which reduces jagged edges."
-        ]
+          "You can process up to 20 images with the same settings and download the results as a single ZIP. Saved file names include the new size (for example photo-1200x800.jpg), so they are easy to tell apart from the originals.",
+          "When shrinking, the tool reduces the size in steps rather than all at once, which cuts down on jagged edges. By default it never applies a size larger than the original."
+        ],
+        "note": "Everything runs in your browser and your photos are never sent to a server. Closing the tab clears the results, so download the files you need first."
       }
     ],
     "faqTitle": "Frequently asked questions",
     "faq": [
       {
         "question": "Can I set only the width and keep the proportions?",
-        "answer": "Yes. In Fit within a maximum size, enter only the width and leave the height at 0. The height is calculated automatically."
+        "answer": "Yes. In \"Fit within a maximum size\", enter the width and leave the height at 0, and the height is worked out automatically."
       },
       {
-        "question": "Does resizing also reduce file size?",
-        "answer": "Usually by a lot. Halving the width and height leaves a quarter of the pixels, and the file shrinks accordingly. If you need to hit an exact file size, use the Image Compressor."
+        "question": "Does a smaller image mean a smaller file?",
+        "answer": "Usually by a lot. Halving the width and height leaves a quarter of the pixels, so the file shrinks by about that much. If you need to hit an exact file size, use the Image Compressor."
       },
       {
         "question": "Does enlarging a small photo make it sharper?",
-        "answer": "No. Enlarging cannot create detail that was never there, so the photo looks blurry. That is why sizes larger than the original are not applied by default."
+        "answer": "No. Enlarging cannot create detail that was never there, so the picture looks soft. That is why the tool will not apply a size larger than the original by default."
       },
       {
-        "question": "Are my photos uploaded to a server?",
-        "answer": "No. Everything is processed inside your browser and your photos are not sent anywhere."
-      },
-      {
-        "question": "Is location data removed when I resize?",
-        "answer": "By default camera info and location are removed. Turning on Keep EXIF carries the info over only when saving a JPG as a JPG. If you do not want to expose your location, leave it off."
+        "question": "Does resizing remove location data?",
+        "answer": "By default, camera info and location are both removed. Turning on \"Keep EXIF\" carries the info over, but only when a JPG is saved as a JPG. If you do not want to expose your location, leave it off."
       }
     ],
     "exampleLeftAlt": "A large photo before resizing",
@@ -3912,48 +4001,68 @@
     "disclaimer": "Camera info and location are not kept when converting. Keep your originals separately. HEIC conversion can take a while in some browsers.",
     "sections": [
       {
-        "heading": "Which format should you choose?",
-        "list": [
-          "JPG: the most widely used photo format, opened by almost every program and site. The default choice for submissions and printing.",
-          "PNG: lossless and supports transparency. Good for logos, screenshots and text-heavy images, but files are large for photos.",
-          "WebP: smaller than JPG at the same quality, so it suits web pages. Some older programs cannot open it."
-        ]
+        "heading": "Which format should you convert to?",
+        "table": {
+          "headers": [
+            "Format",
+            "Traits",
+            "Good for"
+          ],
+          "rows": [
+            [
+              "JPG",
+              "Opens in almost every program and site",
+              "The default for submissions and printing"
+            ],
+            [
+              "PNG",
+              "Lossless with transparency support, but photos get large",
+              "Logos, screenshots and images with lots of text"
+            ],
+            [
+              "WebP",
+              "Smaller than JPG at the same quality",
+              "Web pages (may not open in older programs)"
+            ]
+          ]
+        }
       },
       {
         "heading": "Converting iPhone HEIC photos",
         "body": [
-          "By default iPhones save photos in the compact HEIC format. Windows and some shopping or government submission sites cannot read it, so it has to become JPG.",
-          "When you choose a HEIC file, it is first decoded to JPG and then saved in the format you picked. If a HEIC file contains several images, only the main one is converted."
-        ]
+          "By default an iPhone saves photos in the compact HEIC format. Windows and some shopping or government upload sites cannot read it, so you need JPG instead."
+        ],
+        "steps": [
+          "Choose your HEIC files. You can add several at once.",
+          "Leave the target format as JPG and set the quality.",
+          "The tool first decodes the file, then saves it in the format you picked."
+        ],
+        "note": "If a HEIC file contains several pictures, only the main one is converted."
       },
       {
         "heading": "What changes during conversion",
-        "body": [
-          "JPG and WebP are lossy, so each conversion costs a little quality. Convert once from the original whenever possible. Turning a transparent PNG into JPG fills the transparent area with white or the color you pick. Converting does not keep EXIF and GPS information."
-        ]
+        "list": [
+          "JPG and WebP are lossy, so each conversion costs a little quality. If you can, convert once from the original.",
+          "Converting a transparent PNG to JPG fills the transparent area with white (or the color you choose).",
+          "Changing format does not carry over EXIF or GPS data.",
+          "An animated GIF is converted from its first frame only."
+        ],
+        "note": "Everything runs in your browser and your photos are never sent to a server. Closing the tab clears the results, so download the files you need first."
       }
     ],
     "faqTitle": "Frequently asked questions",
     "faq": [
       {
         "question": "Can I convert iPhone HEIC photos to JPG?",
-        "answer": "Yes. Choose your HEIC files and leave the target as JPG. The conversion happens in your browser and the photos are not uploaded."
-      },
-      {
-        "question": "Are my photos uploaded to a server?",
-        "answer": "No. Every conversion is done inside your browser and your photos are not sent anywhere."
+        "answer": "Yes. Choose the HEIC files and leave the target format on JPG. The conversion happens in your browser and your photos are not uploaded."
       },
       {
         "question": "Does converting reduce quality?",
-        "answer": "Converting to PNG loses nothing. Saving as JPG or WebP loses a little depending on the quality value, and above 90 the difference is hard to see."
+        "answer": "Converting to PNG loses nothing. When saving as JPG or WebP there is slight loss depending on the quality value, and at 90 or above it is hard to see."
       },
       {
-        "question": "Are animated GIFs converted?",
-        "answer": "Only the first frame of an animated GIF is converted. The animation is not kept."
-      },
-      {
-        "question": "Can I convert RAW files?",
-        "answer": "No. This tool supports JPG, PNG, WebP, GIF, BMP, AVIF and HEIC. RAW files such as CR3, NEF or ARW are not supported."
+        "question": "Can it convert RAW files?",
+        "answer": "No. The tool supports JPG, PNG, WebP, GIF, BMP, AVIF and HEIC. RAW files such as CR3, NEF and ARW are not supported."
       }
     ],
     "exampleLeftAlt": "A photo file before conversion",
@@ -3991,43 +4100,65 @@
     "sections": [
       {
         "heading": "How to crop",
-        "list": [
-          "Choose an image and the crop area starts as the whole photo.",
-          "Drag on the photo to draw a new area, drag inside the area to move it, and drag the four corner dots to resize it.",
-          "Pick a ratio such as 1:1, 4:3 or 16:9 instead of Free and the area keeps that ratio as you adjust it.",
-          "Press Apply and the result is made with a download link."
+        "steps": [
+          "Choose an image and the crop area starts out covering the whole picture.",
+          "Drag on the picture to draw a new area, drag inside the area to move it, and drag a corner handle to resize it.",
+          "Pick a ratio such as 1:1, 4:3 or 16:9 instead of \"Free\" and the area keeps that ratio as you adjust it.",
+          "Press \"Apply\" and the result is created with a download link."
         ]
       },
       {
         "heading": "Crop ratios by use",
-        "body": [
-          "1:1 suits profile pictures and square Instagram posts, and 3:4 is close to the portrait ratio used in the Instagram feed. 16:9 fits YouTube thumbnails and presentation slides, while 3:2 and 4:3 are near the native ratio of cameras and work well for printing. 9:16 is the vertical format for Shorts, Reels and Stories."
-        ]
+        "table": {
+          "headers": [
+            "Ratio",
+            "Typical use"
+          ],
+          "rows": [
+            [
+              "1:1",
+              "Profile pictures and square Instagram posts"
+            ],
+            [
+              "4:5",
+              "Portrait photos in the Instagram feed"
+            ],
+            [
+              "16:9",
+              "YouTube thumbnails and presentation slides"
+            ],
+            [
+              "3:2, 4:3",
+              "Close to the camera's native ratio, a safe choice for printing"
+            ],
+            [
+              "9:16",
+              "Vertical video formats such as Shorts, Reels and Stories"
+            ]
+          ]
+        }
       },
       {
         "heading": "Rotating and flipping",
         "body": [
-          "A phone photo sometimes looks sideways because only a rotation flag was saved in the file. This tool loads the photo as you see it, so a 90 degree rotation is applied to exactly what is on screen. Selfies that look mirrored can be corrected with a horizontal flip."
-        ]
+          "A phone photo sometimes appears lying on its side because the file only stores a rotation tag. This tool loads the photo the way it looks on screen, so a 90° rotation shows up in the result exactly as you see it. A selfie that has been mirrored can be corrected with the horizontal flip."
+        ],
+        "note": "Everything runs in your browser and your photos are never sent to a server. Closing the tab clears the results, so download the files you need first."
       }
     ],
     "faqTitle": "Frequently asked questions",
     "faq": [
       {
         "question": "How do I crop to an exact ratio?",
-        "answer": "Choose the ratio you want under Crop ratio, for example 1:1 or 16:9. It is kept while you draw or drag the corners."
-      },
-      {
-        "question": "Are my photos uploaded to a server?",
-        "answer": "No. Everything is processed inside your browser and your photo is not sent anywhere."
+        "answer": "Choose the ratio you want (for example 1:1 or 16:9) in the crop ratio menu. It stays fixed while you draw the area or drag a corner."
       },
       {
         "question": "Does cropping reduce quality?",
-        "answer": "Cropping itself keeps the pixels of the selected area at their original resolution. The photo is re-saved as JPG or WebP, so a very small loss is possible depending on the quality setting, and with a high setting it is barely visible."
+        "answer": "Cropping itself does not reduce resolution. It takes the pixels in the selected area as they are. The result is saved again as JPG or WebP, so a high quality setting leaves almost no visible difference."
       },
       {
-        "question": "My rotated photo looks turned again somewhere else.",
-        "answer": "This tool applies the rotation to the pixels themselves and saves a normal orientation value, so other programs show it the same way."
+        "question": "My rotated photo looks turned back in other programs.",
+        "answer": "This tool applies the rotation to the actual pixels and saves the orientation tag as normal, so the picture shows the same way in other programs."
       },
       {
         "question": "Can I crop several photos at once?",
@@ -4084,48 +4215,71 @@
     "sections": [
       {
         "heading": "How to use it",
-        "list": [
-          "Add photos and a preview appears using the first one.",
+        "steps": [
+          "Add your photos and the first one appears as a preview.",
           "Choose text or a logo image, then enter the text or pick the logo file.",
-          "Adjust position, size and opacity and check the preview.",
-          "Press Process to apply the same settings to every photo and download them one by one or as a ZIP."
+          "Adjust position, size and opacity while watching the preview.",
+          "Press \"Process\" and the same settings are applied to every photo, ready to download one by one or as a ZIP."
         ]
       },
       {
-        "heading": "Visible but not annoying",
+        "heading": "Noticeable without being annoying",
         "body": [
-          "A small mark in a corner does not spoil the photo but is easy to crop out. A faint mark repeated across the whole photo protects better but gets in the way of viewing. Choose based on your purpose. Around 40 to 60 percent opacity and 4 to 8 percent of the photo width is a sensible start.",
-          "White text can disappear on bright photos, so keep the shadow on. For logos, a PNG with a transparent background sits naturally on the photo without a box around it."
+          "Opacity of 40–60% and a size of 4–8% of the image width is a safe place to start."
+        ],
+        "table": {
+          "headers": [
+            "Placement",
+            "Advantage",
+            "Drawback"
+          ],
+          "rows": [
+            [
+              "Small in a corner",
+              "Does not spoil the photo",
+              "Easy to crop out"
+            ],
+            [
+              "Faint repeat across the whole image",
+              "Much stronger against theft",
+              "Distracts from viewing"
+            ]
+          ]
+        },
+        "list": [
+          "White text can disappear on a bright photo, so turn on the shadow to keep it readable.",
+          "For a logo, use a PNG with a transparent background so it sits on the photo without a boxy edge."
         ]
       },
       {
         "heading": "Copyright and credit",
         "body": [
-          "A watermark is only a visible credit and does not replace legal rights. Copyright belongs to the photographer from the moment the photo is taken, and you can also leave your name in the EXIF data. This tool removes EXIF by default, so turn on Keep EXIF if you want to retain it."
-        ]
+          "A watermark is only a visible credit and does not replace legal rights. Copyright in a photo belongs to the photographer from the moment it is taken, and it can help to also put your name in the camera data (EXIF) as the copyright holder."
+        ],
+        "note": "This tool removes EXIF by default, so turn on \"Keep EXIF\" if you want to keep it. A saved result cannot have its watermark undone, so keep your originals somewhere separate. Your photos and logo files are not sent to a server."
       }
     ],
     "faqTitle": "Frequently asked questions",
     "faq": [
       {
         "question": "Can I add the same watermark to many photos at once?",
-        "answer": "Yes. You can apply the same settings to up to 20 photos and download them as a ZIP. Sizes are relative to each photo's width, so photos of different resolutions get a similar look."
-      },
-      {
-        "question": "Are my photos uploaded to a server?",
-        "answer": "No. Everything is processed inside your browser and neither photos nor logo files are sent anywhere."
+        "answer": "Yes. You can apply the same settings to up to 20 photos and download them as a ZIP. The size scales with each photo's width, so it looks similar even on photos with different resolutions."
       },
       {
         "question": "Can I remove the watermark later?",
-        "answer": "In the saved result the watermark is merged into the photo and cannot be undone. That is why you must keep your originals separately."
+        "answer": "In a saved result the watermark is merged into the picture and cannot be undone, so always keep the originals separately."
       },
       {
-        "question": "Do watermarks support non-English text?",
-        "answer": "Yes. Text is drawn using fonts installed on your device, including letters, numbers and symbols such as ©. Shapes may differ slightly between devices."
+        "question": "Where on the photo should the watermark go?",
+        "answer": "A small mark in a corner keeps the photo clean but is easy to crop out, while a faint repeat across the image protects better but distracts the viewer. Choose to suit your purpose."
+      },
+      {
+        "question": "Can I use non-English text?",
+        "answer": "Yes. The tool draws text in the fonts installed on your device, including Latin letters, numbers and symbols such as ©, as well as other writing systems your fonts support. Fonts differ between devices, so the shapes can vary slightly."
       },
       {
         "question": "Does adding a watermark reduce quality?",
-        "answer": "The watermark is drawn at the original resolution, so the size does not change. Saving as JPG or WebP can cost a very small amount of quality depending on the setting, barely visible at a high setting."
+        "answer": "The mark is drawn at the original resolution, so the size does not change. Saving as JPG or WebP can cause slight loss depending on the quality setting, and a high setting makes it almost invisible."
       }
     ],
     "exampleLeftAlt": "A photo before adding a watermark",
@@ -4167,24 +4321,47 @@
     "sections": [
       {
         "heading": "How to use it",
-        "list": [
-          "Choose a photo and the editor appears.",
-          "Drag over each part to hide. Add as many areas as you need and use Undo last area to remove a mistake.",
-          "Pick the method and strength, and the preview updates right away.",
-          "Press Apply mosaic and the result is made at the original resolution with a download link."
+        "steps": [
+          "Choose a photo and the editing screen appears.",
+          "Drag across the part you want to hide to draw an area. You can add several in a row, and \"Undo last area\" removes one you drew by mistake.",
+          "Pick the method and strength and the preview updates right away.",
+          "Press \"Apply mosaic\" and the result is created at the original resolution with a download link."
         ]
       },
       {
         "heading": "Which method is safest?",
-        "body": [
-          "A black box erases the information in that area completely, so it is the most reliable. Use it for license plates, addresses, phone numbers and ID numbers, where text must never be readable.",
-          "Pixelate and blur look more natural, but at low strength text or faces may remain recognizable. Cover a generous area and set the strength high, around 7 or more. This tool sizes the mosaic cells relative to the area, so it stays hard to read even on large photos."
-        ]
+        "table": {
+          "headers": [
+            "Method",
+            "Traits",
+            "Best for"
+          ],
+          "rows": [
+            [
+              "Solid black box",
+              "Wipes out the information entirely, so it is the surest",
+              "Plates, addresses, phone numbers and ID numbers, anything whose text must not be readable"
+            ],
+            [
+              "Mosaic",
+              "Looks natural but can be recognized if the strength is low",
+              "Faces and similar (use a wide area and strength 7 or higher)"
+            ],
+            [
+              "Blur",
+              "Looks natural but can be recognized if the strength is low",
+              "Faces and similar (use a wide area and strength 7 or higher)"
+            ]
+          ]
+        },
+        "note": "The tool sets the size of the mosaic blocks in proportion to the area, so even large photos end up hard to read."
       },
       {
         "heading": "Check before you post",
-        "body": [
-          "Personal information in a photo is not only what you can see. The EXIF data can contain location coordinates. By default this tool re-saves the photo and removes EXIF and GPS. Also look again for reflections in windows or sunglasses and for text showing through the back of a document."
+        "list": [
+          "Camera data (EXIF) can include location coordinates. By default this tool re-saves the photo and removes EXIF and GPS.",
+          "Reflections in glass or in sunglasses are easy to miss.",
+          "Check for text showing through from the back of a document as well."
         ]
       }
     ],
@@ -4192,23 +4369,23 @@
     "faq": [
       {
         "question": "Does it find faces and hide them automatically?",
-        "answer": "No. For now you drag to mark each area yourself. This lets the photo stay on your device, and you can see and choose exactly what is hidden."
+        "answer": "No. For now you drag to mark the areas yourself. That is how the tool keeps photos off a server, and it lets you see exactly what you are hiding."
       },
       {
         "question": "Are my photos uploaded to a server?",
-        "answer": "No. Everything is processed inside your browser and your photo is not sent anywhere, so it is safe to use with sensitive photos."
+        "answer": "No. Everything runs in your browser and nothing is sent anywhere, so you can use it for sensitive photos with confidence."
       },
       {
         "question": "Can the hidden part be restored later?",
-        "answer": "The saved result does not keep the original pixels, so it cannot be restored by ordinary means. At low strength the rough shape may still be guessed, so raise the strength or use the black box."
+        "answer": "The original pixel data is not kept in the saved file, so it cannot be restored by ordinary means. At a low strength, though, the shape may still be guessable, so raise the strength or use the black box."
       },
       {
-        "question": "How should I hide license plates or addresses?",
-        "answer": "For information that must not be readable, use the black box. Pixelate and blur can leave text readable unless the strength is high enough."
+        "question": "How should I hide a plate number or an address?",
+        "answer": "For anything whose text must not be readable, use the solid black box. A mosaic or blur can leave text readable unless the strength is high enough."
       },
       {
         "question": "What happens to location data when I save?",
-        "answer": "By default EXIF and location are removed. Only a JPG saved with Keep EXIF turned on retains the original photo info."
+        "answer": "By default EXIF and location are both removed. Only a JPG saved with \"Keep EXIF\" turned on keeps the original photo info."
       }
     ],
     "exampleLeftAlt": "A photo where personal details are visible",
