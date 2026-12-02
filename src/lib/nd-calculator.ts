@@ -95,3 +95,47 @@ export function formatCountdownClock(remainingSeconds: number): string {
   const ss = String(seconds).padStart(2, "0");
   return hours > 0 ? `${hours}:${mm}:${ss}` : `${mm}:${ss}`;
 }
+
+/**
+ * Scene recipes for the ND calculator (average conditions, ISO 100). Picking one
+ * sets BOTH the base shutter speed and the ND strength so a beginner with no
+ * reference photo gets a ready-made recipe. Conditions and tips live in the
+ * "Home" messages (ndPresetItems.<id>); users are told to fine-tune.
+ */
+export const ND_SCENE_PRESETS: { id: string; baseSeconds: number; stops: number }[] = [
+  { id: "waterfall", baseSeconds: 1 / 30, stops: 6 },
+  { id: "sea", baseSeconds: 1 / 15, stops: 10 },
+  { id: "clouds", baseSeconds: 1 / 60, stops: 10 },
+  { id: "waves", baseSeconds: 1 / 30, stops: 3 },
+  { id: "crowd", baseSeconds: 1 / 100, stops: 10 },
+  { id: "dawnCity", baseSeconds: 1 / 15, stops: 5 },
+  { id: "traffic", baseSeconds: 1 / 100, stops: 10 },
+  { id: "portraitFlash", baseSeconds: 1 / 3200, stops: 4 },
+  { id: "portraitWater", baseSeconds: 1 / 30, stops: 5 },
+  { id: "video", baseSeconds: 1 / 1600, stops: 5 },
+];
+
+/**
+ * Common retail name for an ND strength given in stops (1→ND2 … 9→ND512,
+ * 10→ND1000, 15→ND32000). `exact` is false for fractional stops, in which case
+ * the name is the nearest whole-stop filter. `light` is the light reduction
+ * factor (1/light) for the rounded stops.
+ */
+export function ndNameForStops(stops: number): {
+  name: string;
+  exact: boolean;
+  light: number;
+  roundedStops: number;
+} {
+  const r = Math.max(0, Math.round(stops));
+  let n: number;
+  if (r < 10) n = Math.pow(2, r);
+  else if (r === 20) n = 1_000_000;
+  else n = 1000 * Math.pow(2, r - 10);
+  return {
+    name: `ND${n}`,
+    exact: Number.isInteger(stops),
+    light: Math.pow(2, r),
+    roundedStops: r,
+  };
+}

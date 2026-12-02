@@ -65,12 +65,12 @@
     "gpsMapTitle": "Mapa de la ubicación GPS",
     "gpsMapClose": "Cerrar",
     "ndSectionTitle": "Calculadora de filtro ND",
-    "baseShutter": "Velocidad base",
+    "baseShutter": "Velocidad correcta sin ND",
     "ndFilter": "Filtro ND",
     "customStops": "Pasos personalizados",
-    "customStopsLabel": "Pasos",
+    "customStopsLabel": "Pasos (1 paso = la mitad de luz)",
     "detected": "detectado",
-    "newShutter": "Nueva velocidad",
+    "newShutter": "Velocidad a ajustar con el ND puesto",
     "startTimer": "Iniciar temporizador",
     "stopTimer": "Detener",
     "restartTimer": "Empezar de nuevo",
@@ -152,7 +152,75 @@
     "crossLinkTitle": "Herramienta relacionada",
     "crossLinkDescription": "¿Vas a grabar con dron de noche o durante la hora dorada? Revisa el viento y las condiciones meteorológicas antes de volar.",
     "crossLinkCta": "Consultar el clima de vuelo del dron",
-    "crossLinkCtaAria": "Abre FlyDroneMap en una pestaña nueva — consultar el clima de vuelo del dron"
+    "crossLinkCtaAria": "Abre FlyDroneMap en una pestaña nueva — consultar el clima de vuelo del dron",
+    "ndPresetLabel": "Escena (opcional)",
+    "ndPresetNone": "Elegir manualmente",
+    "ndPresetSummary": "Condiciones supuestas: {condition}",
+    "ndPresetItems": {
+      "waterfall": {
+        "name": "Cascadas y arroyos sedosos",
+        "tip": "Elige según la longitud del agua y el detalle de las ondas que quieras conservar. Con un polarizador se oscurece aprox. 1–2 pasos más.",
+        "condition": "arroyo en sombra, f/11, ISO 100"
+      },
+      "sea": {
+        "name": "Mar o lago liso",
+        "tip": "Con un filtro de 15 pasos puede llegar a 10–15 minutos, pero expón solo el tiempo necesario.",
+        "condition": "alrededor del amanecer o atardecer, f/11, ISO 100"
+      },
+      "clouds": {
+        "name": "Nubes en movimiento",
+        "tip": "El tiempo necesario depende de la velocidad de las nubes (viento).",
+        "condition": "cielo nublado, f/11, ISO 100"
+      },
+      "waves": {
+        "name": "Olas con textura",
+        "tip": "Conserva algo de textura en la espuma. En escenas de surf prueba entre 1/4 s y 4 s.",
+        "condition": "día nublado o luz temprana/tardía, f/11, ISO 100"
+      },
+      "crowd": {
+        "name": "Eliminar personas y multitudes",
+        "tip": "Expón más tiempo del que tardan en cruzar el encuadre (12–15 s si cruzan en 10 s) y usa f/20 o más abierto. Las personas que se quedan quietas seguirán apareciendo.",
+        "condition": "día soleado, f/16, ISO 100"
+      },
+      "dawnCity": {
+        "name": "Ciudad y arquitectura al amanecer",
+        "tip": "Hay poca luz a esta hora, así que suele bastar una densidad menor (3–6 pasos).",
+        "condition": "antes del amanecer, f/8, ISO 100"
+      },
+      "traffic": {
+        "name": "Estelas de tráfico, humo y vapor de día",
+        "tip": "El humo y el vapor pueden necesitar exposiciones más largas.",
+        "condition": "día soleado, f/16, ISO 100"
+      },
+      "portraitFlash": {
+        "name": "Retrato diurno, apertura abierta + flash",
+        "tip": "En exteriores con luz de día, a f/1.4–f/2.8 con flash, ajusta entre 3 y 6 pasos.",
+        "condition": "día soleado, f/2.8, ISO 100, sincronización de flash 1/200 s"
+      },
+      "portraitWater": {
+        "name": "Retrato + agua en movimiento (obturación lenta)",
+        "tip": "El flash mantiene nítido al sujeto mientras el agua del fondo se desenfoca. Alrededor de f/9 es un ejemplo.",
+        "condition": "sombra, f/9, ISO 100"
+      },
+      "video": {
+        "name": "Vídeo con obturador de 180° (exterior de día)",
+        "tip": "Un punto de partida habitual es ND8 (3 pasos) con sol normal, ND16 (4 pasos) en días claros y ND32 (5 pasos) con sol fuerte. A 50 fps el objetivo es 1/100 s, así que usa un paso menos.",
+        "condition": "día soleado, f/4, ISO 100, 1/50 s a 25 fps"
+      }
+    },
+    "ndSafetyTitle": "Antes de disparar",
+    "ndSafety1": "Fotografiar el sol directamente o ver un eclipse puede dañar tus ojos y el sensor. No mires el sol por un visor óptico; usa live view o EVF y, para eclipses, un filtro solar específico. La graduación de un filtro ND normal por sí sola no es suficiente.",
+    "ndSafety2": "Un ND variable tiene un rango continuo (aprox. 2–8 pasos), por lo que su marcado no indica la densidad exacta. Introduce la densidad que hayas comprobado como pasos personalizados.",
+    "ndSafety3": "Apilar más de dos filtros aumenta la pérdida de calidad, el viñeteo y las dominantes de color. Al apilar, introduce los pasos combinados como pasos personalizados.",
+    "ndSafety4": "Los filtros ND fuertes pueden desplazar los colores hacia cálido o azul. Dispara en RAW y corrige el balance de blancos.",
+    "ndSafety5": "Los tiempos y pasos de los ajustes preestablecidos son puntos de partida que cambian con la luz, el viento y la velocidad del sujeto. Revisa la exposición y ajusta.",
+    "ndSafety6": "Con un ND el visor se oscurece y enfocar cuesta más. Encuadra y enfoca antes de colocar el filtro.",
+    "ndPresetAvgNote": "Son valores medios. La luz, el clima, la apertura y el ISO reales variarán, así que ajusta un poco la velocidad correcta sin ND o los pasos del ND.",
+    "ndNumberExact": "{stops} pasos = {nd} (la luz se reduce a 1/{light})",
+    "ndNumberApprox": "{stops} pasos ≈ cercano a {nd} (la luz se reduce a aprox. 1/{light})",
+    "ndPresetFilter": "Filtro necesario: {nd} ({stops} pasos)",
+    "ndPresetInfoOpen": "Ver detalles de la escena",
+    "ndPresetInfoClose": "Cerrar"
   },
   "Frame": {
     "title": "Generador de Marcos EXIF",

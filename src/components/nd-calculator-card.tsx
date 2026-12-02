@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useTranslations } from "next-intl";
-import { CheckCircle2, Square, Timer } from "lucide-react";
+import { CheckCircle2, CircleHelp, Square, Timer } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -18,7 +18,9 @@ import {
   MAX_CUSTOM_STOPS,
   MIN_CUSTOM_STOPS,
   ND_FILTERS,
+  ND_SCENE_PRESETS,
   calculateExposureSeconds,
+  ndNameForStops,
   formatCountdownClock,
   formatExposureDuration,
 } from "@/lib/nd-calculator";
@@ -35,6 +37,9 @@ export function NdCalculatorCard() {
 
   const exifStatus = useExifStore((s) => s.status);
   const exifData = useExifStore((s) => s.data);
+
+  const [presetId, setPresetId] = React.useState<string | null>(null);
+  const [infoFor, setInfoFor] = React.useState<string | null>(null);
 
   const baseSeconds = useNdCalculatorStore((s) => s.baseSeconds);
   const filterId = useNdCalculatorStore((s) => s.filterId);
@@ -142,8 +147,39 @@ export function NdCalculatorCard() {
   const { status: timerStatus, remainingSeconds, start, reset } =
     useCountdownTimer(newShutterSeconds);
 
+  // 장면 프리셋: ND 필터(없는 단수는 직접 입력 단수)만 정한다. 기준 셔터는 건드리지 않는다.
+  const applyPreset = (id: string) => {
+    if (id === "none") {
+      setPresetId(null);
+      return;
+    }
+    const preset = ND_SCENE_PRESETS.find((p) => p.id === id);
+    if (!preset) return;
+    const match = ND_FILTERS.find((f) => f.stops === preset.stops);
+    if (match) {
+      setFilterId(match.id);
+    } else {
+      setFilterId("custom");
+      setCustomStops(preset.stops);
+    }
+    setBaseSeconds(preset.baseSeconds);
+    setPresetId(id);
+    reset();
+  };
+  const activePreset = ND_SCENE_PRESETS.find((p) => p.id === presetId) ?? null;
+  const showInfo = activePreset !== null && infoFor === activePreset.id;
+
+  React.useEffect(() => {
+    if (!showInfo) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setInfoFor(null);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [showInfo]);
+
   return (
-    <div className="rounded-xl border border-border bg-card p-5">
+    <div className="relative rounded-xl border border-border bg-card p-5">
       <div className="mb-4 flex items-center justify-between gap-2">
         <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
           {t("ndSectionTitle")}
@@ -162,6 +198,7 @@ export function NdCalculatorCard() {
             value={String(baseSeconds)}
             onValueChange={(value) => {
               setBaseSeconds(Number(value));
+              setPresetId(null);
               reset();
             }}
           >
@@ -183,12 +220,43 @@ export function NdCalculatorCard() {
           </Select>
         </label>
 
+        <div className="flex flex-col gap-1.5">
+          <div className="flex items-center gap-1.5">
+            <span className="text-muted-foreground">{t("ndPresetLabel")}</span>
+            {activePreset ? (
+              <button
+                type="button"
+                onClick={() => setInfoFor(presetId)}
+                aria-label={t("ndPresetInfoOpen")}
+                title={t("ndPresetInfoOpen")}
+                className="text-muted-foreground transition-colors hover:text-foreground"
+              >
+                <CircleHelp className="size-4" />
+              </button>
+            ) : null}
+          </div>
+          <Select value={presetId ?? "none"} onValueChange={applyPreset}>
+            <SelectTrigger className="w-full" aria-label={t("ndPresetLabel")}>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="none">{t("ndPresetNone")}</SelectItem>
+              {ND_SCENE_PRESETS.map((p) => (
+                <SelectItem key={p.id} value={p.id}>
+                  {t(`ndPresetItems.${p.id}.name`)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+
         <label className="flex flex-col gap-1.5">
           <span className="text-muted-foreground">{t("ndFilter")}</span>
           <Select
             value={filterId}
             onValueChange={(value) => {
               setFilterId(value as typeof filterId);
+              setPresetId(null);
               reset();
             }}
           >
@@ -221,10 +289,21 @@ export function NdCalculatorCard() {
                   setCustomStops(
                     Math.min(MAX_CUSTOM_STOPS, Math.max(MIN_CUSTOM_STOPS, next)),
                   );
+                  setPresetId(null);
                   reset();
                 }
               }}
             />
+            <span className="text-xs text-muted-foreground">
+              {(() => {
+                const nd = ndNameForStops(customStops);
+                return t(nd.exact ? "ndNumberExact" : "ndNumberApprox", {
+                  stops: customStops,
+                  nd: nd.name,
+                  light: nd.light.toLocaleString(),
+                });
+              })()}
+            </span>
           </label>
         ) : null}
 
@@ -253,6 +332,46 @@ export function NdCalculatorCard() {
           />
         ) : null}
       </div>
+
+      {showInfo && activePreset ? (
+        <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center p-5">
+          <div
+            role="dialog"
+            aria-labelledby="nd-preset-info-title"
+            className="pointer-events-auto flex w-full max-w-sm flex-col gap-1.5 rounded-lg border border-primary/60 bg-card px-3 py-3 text-xs leading-relaxed shadow-lg"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <span id="nd-preset-info-title" className="font-semibold text-foreground">
+                {t(`ndPresetItems.${activePreset.id}.name`)}
+              </span>
+              <button
+                type="button"
+                onClick={() => setInfoFor(null)}
+                aria-label={t("ndPresetInfoClose")}
+                title={t("ndPresetInfoClose")}
+                className="shrink-0 text-muted-foreground hover:text-foreground"
+              >
+                ✕
+              </button>
+            </div>
+            <span className="font-medium text-foreground">
+              {t("ndPresetSummary", {
+                condition: t(`ndPresetItems.${activePreset.id}.condition`),
+              })}
+            </span>
+            <span className="font-medium text-foreground">
+              {t("ndPresetFilter", {
+                nd: ndNameForStops(activePreset.stops).name,
+                stops: activePreset.stops,
+              })}
+            </span>
+            <span className="text-muted-foreground">
+              {t(`ndPresetItems.${activePreset.id}.tip`)}
+            </span>
+            <span className="text-foreground">{t("ndPresetAvgNote")}</span>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

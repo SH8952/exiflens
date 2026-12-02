@@ -65,12 +65,12 @@
     "gpsMapTitle": "GPS location map",
     "gpsMapClose": "Close",
     "ndSectionTitle": "ND Filter Calculator",
-    "baseShutter": "Base Shutter Speed",
+    "baseShutter": "Shutter speed without ND (correct exposure)",
     "ndFilter": "ND Filter",
     "customStops": "Custom stops",
-    "customStopsLabel": "Stops",
+    "customStopsLabel": "Stops (1 stop = half the light)",
     "detected": "detected",
-    "newShutter": "New Shutter Speed",
+    "newShutter": "Shutter speed to set with ND attached",
     "startTimer": "Start Countdown Timer",
     "stopTimer": "Stop",
     "restartTimer": "Start again",
@@ -152,7 +152,75 @@
     "crossLinkTitle": "Related tool",
     "crossLinkDescription": "Planning a drone shoot at night or during golden hour? Check wind and weather conditions before you fly.",
     "crossLinkCta": "Check drone flight weather",
-    "crossLinkCtaAria": "Opens FlyDroneMap in a new tab — check drone flight weather"
+    "crossLinkCtaAria": "Opens FlyDroneMap in a new tab — check drone flight weather",
+    "ndPresetLabel": "Shooting scene (optional)",
+    "ndPresetNone": "Choose manually",
+    "ndPresetSummary": "Assumed conditions: {condition}",
+    "ndPresetItems": {
+      "waterfall": {
+        "name": "Silky waterfalls and streams",
+        "tip": "Choose by the length of the flow and how much ripple detail you want to keep. Adding a polarizer darkens the scene by roughly 1–2 more stops.",
+        "condition": "shaded stream, f/11, ISO 100"
+      },
+      "sea": {
+        "name": "Smooth sea or lake surface",
+        "tip": "A 15-stop filter can stretch this to 10–15 minutes, but expose only as long as you need.",
+        "condition": "around sunrise or sunset, f/11, ISO 100"
+      },
+      "clouds": {
+        "name": "Streaking clouds",
+        "tip": "The time you need depends on how fast the clouds move (wind).",
+        "condition": "overcast sky, f/11, ISO 100"
+      },
+      "waves": {
+        "name": "Waves with texture kept",
+        "tip": "This keeps some texture in the surf. For surfing scenes, try anywhere from 1/4 s to 4 s.",
+        "condition": "cloudy day or early/late light, f/11, ISO 100"
+      },
+      "crowd": {
+        "name": "Removing people and crowds",
+        "tip": "Expose longer than people take to cross the frame (12–15 s if they cross in 10 s) and keep the aperture at f/20 or wider. People who stand still will remain.",
+        "condition": "sunny daytime, f/16, ISO 100"
+      },
+      "dawnCity": {
+        "name": "Dawn cityscapes and architecture",
+        "tip": "There is little light at this hour, so a lower strength (3–6 stops) is usually enough.",
+        "condition": "before sunrise, f/8, ISO 100"
+      },
+      "traffic": {
+        "name": "Daytime traffic trails, smoke and steam",
+        "tip": "Smoke and steam may need longer exposures.",
+        "condition": "sunny daytime, f/16, ISO 100"
+      },
+      "portraitFlash": {
+        "name": "Daylight portrait, wide aperture + flash",
+        "tip": "For outdoor daylight at f/1.4–f/2.8 with flash, adjust within 3–6 stops.",
+        "condition": "sunny daytime, f/2.8, ISO 100, flash sync 1/200 s"
+      },
+      "portraitWater": {
+        "name": "Portrait + moving water (dragged shutter)",
+        "tip": "The flash keeps the subject sharp while the water in the background blurs. Around f/9 is one example.",
+        "condition": "shade, f/9, ISO 100"
+      },
+      "video": {
+        "name": "Video 180° shutter (daylight outdoors)",
+        "tip": "A common starting point is ND8 (3 stops) for normal sun, ND16 (4 stops) for bright days and ND32 (5 stops) for harsh sun. At 50 fps the target is 1/100 s, so use one stop less.",
+        "condition": "sunny daytime, f/4, ISO 100, 1/50 s at 25 fps"
+      }
+    },
+    "ndSafetyTitle": "Before you shoot",
+    "ndSafety1": "Photographing the sun directly or watching an eclipse can damage your eyes and sensor. Never look at the sun through an optical viewfinder; use live view or an EVF, and use a dedicated solar filter for eclipses. A regular ND filter's stop rating alone is not enough.",
+    "ndSafety2": "A variable ND has a continuous range (about 2–8 stops), so its markings alone don't give an exact strength. Enter the strength you verified as custom stops.",
+    "ndSafety3": "Stacking more than two filters increases quality loss, vignetting and colour casts. When you stack, enter the combined stops as custom stops.",
+    "ndSafety4": "Strong ND filters can shift colours warm or blue. Shoot RAW and correct the white balance.",
+    "ndSafety5": "The times and stops in the presets are starting points that change with light, wind and subject speed. Check your exposure and adjust.",
+    "ndSafety6": "An ND filter makes the viewfinder dark and focusing harder. Compose and focus before attaching the filter.",
+    "ndPresetAvgNote": "These are averages. Real light, weather, aperture and ISO will differ, so fine-tune the no-ND shutter speed or the ND stops a little.",
+    "ndNumberExact": "{stops} stops = {nd} (light reduced to 1/{light})",
+    "ndNumberApprox": "{stops} stops ≈ close to {nd} (light reduced to about 1/{light})",
+    "ndPresetFilter": "Filter needed: {nd} ({stops} stops)",
+    "ndPresetInfoOpen": "Show scene details",
+    "ndPresetInfoClose": "Close"
   },
   "Frame": {
     "title": "EXIF Frame Generator",

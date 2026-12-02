@@ -4,6 +4,7 @@ import { AdZone } from "@/components/ad-zone";
 import { ExifUploader } from "@/components/exif-uploader";
 import { ExifPanel } from "@/components/exif-panel";
 import { NdCalculatorCard } from "@/components/nd-calculator-card";
+import { NdSafetyNotes } from "@/components/nd-safety-notes";
 import { isToolAccessible } from "@/lib/tools-roster";
 import { GearRecommendationSection } from "@/components/gear-recommendation-section";
 import { CrossLinkFlyDroneMap } from "@/components/cross-link/cross-link-flydronemap";
@@ -72,8 +73,11 @@ export default async function HomePage({
         <NdCalculatorCard />
       </section>
 
+      {/* 2026-12-02: ND 촬영 안전·유의사항(접이식). 카드 크기를 키우지 않기 위해 카드 아래에 둔다. */}
+      <NdSafetyNotes />
+
       {/* Privacy note: placed right under the EXIF/ND section (moved up from below the ad zone on 2026-11-22). */}
-      <p className="-mt-4 text-center text-xs text-muted-foreground">
+      <p className="-mt-2 text-center text-xs text-muted-foreground">
         {t("privacyNote")}
       </p>
 

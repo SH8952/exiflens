@@ -65,12 +65,12 @@
     "gpsMapTitle": "GPS 위치 지도",
     "gpsMapClose": "닫기",
     "ndSectionTitle": "ND 필터 계산기",
-    "baseShutter": "기준 셔터스피드",
+    "baseShutter": "ND 없이 적정 셔터스피드",
     "ndFilter": "ND 필터",
-    "customStops": "직접 입력 (스탑)",
-    "customStopsLabel": "스탑 수",
+    "customStops": "직접 입력 (stop)",
+    "customStopsLabel": "stop 수 (1 stop = 빛이 절반)",
     "detected": "감지됨",
-    "newShutter": "계산된 셔터스피드",
+    "newShutter": "ND 장착 후 설정할 셔터스피드",
     "startTimer": "타이머 시작",
     "stopTimer": "정지",
     "restartTimer": "다시 시작",
@@ -96,7 +96,7 @@
       },
       {
         "title": "ND 필터 장노출 시간 계산하기",
-        "body": "사진의 셔터스피드가 기준값으로 들어갑니다. ND 필터 강도나 스탑 수를 고르면 필요한 장노출 셔터스피드가 계산되고, 타이머로 노출 시간도 잴 수 있습니다."
+        "body": "사진의 셔터스피드가 기준값으로 들어갑니다. ND 필터 강도나 stop 수를 고르면 필요한 장노출 셔터스피드가 계산되고, 타이머로 노출 시간도 잴 수 있습니다."
       },
       {
         "title": "촬영정보 프레임 만들기",
@@ -153,7 +153,75 @@
     "crossLinkTitle": "관련 도구",
     "crossLinkDescription": "야간이나 일출·일몰 시간대에 드론 촬영을 계획하고 있다면, 비행 전 바람과 기상 조건을 먼저 확인해 보세요.",
     "crossLinkCta": "드론 비행 날씨 확인하기",
-    "crossLinkCtaAria": "새 탭에서 FlyDroneMap 열기 — 드론 비행 날씨 확인하기"
+    "crossLinkCtaAria": "새 탭에서 FlyDroneMap 열기 — 드론 비행 날씨 확인하기",
+    "ndPresetLabel": "촬영 장면 (선택)",
+    "ndPresetNone": "직접 선택",
+    "ndPresetSummary": "가정한 조건: {condition}",
+    "ndPresetItems": {
+      "waterfall": {
+        "name": "폭포·계곡의 부드러운 물",
+        "tip": "물줄기 길이와 남기고 싶은 물결 디테일에 따라 정합니다. 편광 필터를 함께 쓰면 약 1~2 stop이 더 어두워집니다.",
+        "condition": "그늘진 계곡, f/11, ISO 100"
+      },
+      "sea": {
+        "name": "잔잔한 바다·호수 수면",
+        "tip": "더 길게는 15 stop 필터로 10~15분까지 쓰기도 하지만 필요한 만큼만 노출하세요.",
+        "condition": "일출·일몰 전후, f/11, ISO 100"
+      },
+      "clouds": {
+        "name": "구름 흐름",
+        "tip": "구름이 흐르는 속도(바람 세기)에 따라 필요한 시간이 달라집니다.",
+        "condition": "흐린 하늘, f/11, ISO 100"
+      },
+      "waves": {
+        "name": "파도 질감 유지",
+        "tip": "파도의 결을 남기는 시간입니다. 서핑 장면은 1/4초~4초 범위로 시도해 보세요.",
+        "condition": "흐린 날·아침 저녁, f/11, ISO 100"
+      },
+      "crowd": {
+        "name": "사람·군중 지우기",
+        "tip": "사람이 화면을 지나가는 시간보다 길게(10초면 12~15초) 잡고, 조리개는 f/20 이하를 권장합니다. 멈춰 선 사람은 남을 수 있습니다.",
+        "condition": "맑은 낮, f/16, ISO 100"
+      },
+      "dawnCity": {
+        "name": "새벽 도심·건축",
+        "tip": "빛이 적은 시간대라 낮은 stop 수(3~6 stop)로 충분합니다.",
+        "condition": "해 뜨기 전, f/8, ISO 100"
+      },
+      "traffic": {
+        "name": "낮 차량 궤적·연기·증기",
+        "tip": "연기와 증기는 더 긴 노출이 필요할 수 있습니다.",
+        "condition": "맑은 낮, f/16, ISO 100"
+      },
+      "portraitFlash": {
+        "name": "인물 낮 개방 조리개 + 플래시",
+        "tip": "낮 야외에서 f/1.4~f/2.8 조리개와 플래시를 쓸 때 3~6 stop 범위에서 조절합니다.",
+        "condition": "맑은 낮, f/2.8, ISO 100, 플래시 동조 속도 1/200초"
+      },
+      "portraitWater": {
+        "name": "인물 + 물 흐름(셔터 끌기)",
+        "tip": "인물은 플래시로 선명하게, 배경의 물은 흐르게 하는 방식입니다. 조리개는 f/9 안팎이 한 예입니다.",
+        "condition": "그늘, f/9, ISO 100"
+      },
+      "video": {
+        "name": "영상 180도 셔터 (낮 야외)",
+        "tip": "보통 햇빛은 ND8(3 stop), 밝은 날은 ND16(4 stop), 강한 햇빛은 ND32(5 stop)가 출발점입니다. 50fps는 목표가 1/100초이므로 1 stop 낮춥니다.",
+        "condition": "맑은 낮, f/4, ISO 100, 25fps 기준 1/50초"
+      }
+    },
+    "ndSafetyTitle": "촬영 전 유의사항",
+    "ndSafety1": "태양을 직접 촬영하거나 일식을 볼 때는 눈과 센서가 손상될 위험이 있습니다. 광학 뷰파인더로 태양을 보지 말고 라이브뷰·EVF를 쓰며, 일식은 전용 필터를 사용하세요. 일반 ND 필터의 stop 수만으로는 충분하지 않습니다.",
+    "ndSafety2": "가변 ND는 stop 수가 연속값(약 2~8 stop)이라 필터 표기만으로 정확한 stop 수를 알기 어렵습니다. 직접 확인한 stop 수를 '직접 입력'에 넣어 계산하세요.",
+    "ndSafety3": "필터를 2장 넘게 겹치면 화질 저하, 비네팅, 색 틀어짐이 커집니다. 겹쳐 쓸 때는 합산 stop 수를 '직접 입력'에 넣으세요.",
+    "ndSafety4": "강한 ND는 색이 따뜻하거나 푸르게 틀어질 수 있습니다. RAW로 촬영하고 화이트밸런스를 보정하세요.",
+    "ndSafety5": "프리셋의 시간과 stop 수는 빛의 양, 바람, 피사체 속도에 따라 달라지는 시작점입니다. 노출을 확인하며 조절하세요.",
+    "ndSafety6": "ND를 달면 뷰파인더가 어두워져 초점 맞추기가 어렵습니다. 필터를 달기 전에 구도와 초점을 먼저 맞추세요.",
+    "ndPresetAvgNote": "평균적인 조건으로 계산한 값입니다. 실제 빛과 날씨, 조리개·ISO에 따라 달라지므로 ND 없이 적정 셔터스피드나 ND stop 수를 조금씩 조정하세요.",
+    "ndNumberExact": "{stops}stop = {nd} (빛이 1/{light}로 줄어듭니다)",
+    "ndNumberApprox": "{stops}stop ≈ {nd}에 가까움 (빛이 약 1/{light}로 줄어듭니다)",
+    "ndPresetFilter": "필요한 필터: {nd} ({stops}stop)",
+    "ndPresetInfoOpen": "이 촬영 장면 설명 보기",
+    "ndPresetInfoClose": "닫기"
   },
   "Frame": {
     "title": "EXIF 프레임 생성기",
