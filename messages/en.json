@@ -2837,53 +2837,124 @@
     "faqTitle": "Frequently Asked Questions",
     "faq": [
       {
-        "question": "Does the Sunny 16 rule still matter with modern light meters?",
-        "answer": "It's mainly useful as a sanity check, for manual-exposure film cameras without a working meter, or when you want a fast starting point before fine-tuning."
+        "question": "Is the Sunny 16 rule still useful today?",
+        "answer": "Camera meters have become very accurate, but the rule still helps when you shoot film, shoot fully manual, or doubt what auto exposure is telling you. Knowing the starting point makes it easy to tell whether the meter is off."
       },
       {
-        "question": "Why do the overcast variants use different apertures?",
-        "answer": "Each stop of the aperture roughly corresponds to a lighting condition letting in about half as much light as the one before it, so the rule widens the aperture by one stop per condition to keep the same shutter speed reasonable."
+        "question": "Why does the aperture change on cloudy days?",
+        "answer": "Thicker cloud means weaker light, so to keep the same shutter speed you have to open the aperture. Each step down from sunny f/16 calls for roughly one stop more light."
       },
       {
-        "question": "What if I want a specific shutter speed instead of a specific aperture?",
-        "answer": "Pick the aperture that gives you a shutter speed close to what you want — since the underlying math is stop-for-stop, you can also work backward from a target shutter speed using our exposure triangle calculator."
+        "question": "Can I set the shutter speed first and solve for the aperture?",
+        "answer": "This calculator takes the lighting, ISO and aperture and gives you the shutter speed. If you have a target shutter speed, change the aperture until the result lands close to it."
       }
     ],
     "exampleLeftAlt": "Photo taken outdoors in bright, direct sunlight",
     "exampleRightAlt": "Photo taken outdoors under overcast, cloudy skies",
     "sections": [
       {
-        "heading": "How the calculation works",
+        "heading": "Pick the light by looking at your shadow",
         "body": [
-          "For each lighting condition the calculator starts from a baseline aperture (sunny f/16, slight overcast f/11, overcast f/8, heavy overcast f/5.6, open shade or sunset f/4) with a shutter speed of about 1/100 s at ISO 100. It then recalculates the shutter speed, stop for stop, for the aperture and ISO you choose.",
-          "Opening the aperture by one stop halves the shutter time, and so does raising ISO by one stop. The calculator applies both in turn to reach the final value."
-        ]
+          "The edge of your shadow tells you more than the look of the sky. This calculator's baseline is the aperture that goes with a shutter speed of about 1/100 s at ISO 100."
+        ],
+        "table": {
+          "headers": [
+            "Lighting",
+            "What the shadow looks like",
+            "Baseline aperture"
+          ],
+          "rows": [
+            [
+              "Sunny",
+              "Dark shadow with crisp edges",
+              "f/16"
+            ],
+            [
+              "Slight overcast",
+              "Soft-edged shadow",
+              "f/11"
+            ],
+            [
+              "Overcast",
+              "Faint, barely visible shadow",
+              "f/8"
+            ],
+            [
+              "Heavy overcast",
+              "Almost no shadow",
+              "f/5.6"
+            ],
+            [
+              "Open shade or sunset",
+              "No shadow, shaded area or dusk",
+              "f/4"
+            ]
+          ]
+        }
       },
       {
-        "heading": "Worked examples",
-        "list": [
-          "In sunny conditions (f/16) at ISO 100 and f/16, the shutter speed is about 1/100 s. This is the classic Sunny 16 rule.",
-          "In sunny conditions at ISO 400 and f/8, it is about 1/1600 s. Opening two stops and raising ISO two stops makes the shutter four stops faster.",
-          "In sunny conditions at ISO 100, opening to f/5.6 gives about 1/800 s. It shows how fast the shutter has to be when you open up for a blurrier background.",
-          "On an overcast day (f/8) at ISO 400 and f/2.8, the result is about 1/3200 s.",
-          "In open shade (f/4) at ISO 100 and f/4, it is about 1/100 s, and at ISO 800 with f/2 it is about 1/3200 s."
-        ]
-      },
-      {
-        "heading": "When to use it",
+        "heading": "Switching to the aperture and ISO you want",
         "body": [
-          "Use it as a quick reference with film cameras that have no meter, when shooting in manual exposure, or when your camera's auto exposure looks off. It is also good practice to memorize rough starting values for each lighting condition before heading outdoors."
-        ]
+          "Every stop you open the aperture or raise ISO halves the shutter time. These are combinations you can check in the calculator."
+        ],
+        "table": {
+          "headers": [
+            "Light",
+            "ISO",
+            "Aperture",
+            "What changed",
+            "Shutter speed"
+          ],
+          "rows": [
+            [
+              "Sunny",
+              "100",
+              "f/16",
+              "Baseline",
+              "about 1/100 s"
+            ],
+            [
+              "Sunny",
+              "400",
+              "f/8",
+              "2 stops of aperture + 2 stops of ISO",
+              "about 1/1600 s"
+            ],
+            [
+              "Sunny",
+              "100",
+              "f/5.6",
+              "3 stops of aperture",
+              "about 1/800 s"
+            ],
+            [
+              "Overcast",
+              "400",
+              "f/2.8",
+              "3 stops of aperture + 2 stops of ISO",
+              "about 1/3200 s"
+            ],
+            [
+              "Open shade or sunset",
+              "800",
+              "f/2",
+              "2 stops of aperture + 3 stops of ISO",
+              "about 1/3200 s"
+            ]
+          ]
+        }
       },
       {
-        "heading": "Limits and common mistakes",
+        "heading": "Scenes where it will not fit",
+        "body": [
+          "The values are an estimate for ordinary outdoor daylight."
+        ],
         "list": [
-          "The values are estimates for typical outdoor daytime light. They may not hold for low sun in the morning or evening, strong reflections from snow or sand, or backlit scenes.",
-          "If your subject is unusually dark or bright, check with your camera's meter or a test shot and apply exposure compensation if needed.",
-          "Choosing the wrong lighting condition shifts the result by a stop or two. Judging by how sharp the edges of shadows are can help.",
-          "If the shutter speed comes out too slow, camera shake can appear. Raise ISO or open the aperture.",
-          "The displayed shutter speed is rounded to a near standard step. On a real camera, pick the closest available value."
-        ]
+          "Low sun in the early morning or evening, bright reflective surfaces such as snow or sand, and backlit scenes can all throw it off.",
+          "If your subject is very dark or very bright, check with the camera's meter or a test shot and add exposure compensation.",
+          "If the shutter speed comes out too slow, raise ISO or open the aperture to avoid camera shake."
+        ],
+        "note": "The shutter speed shown is rounded toward standard steps. On a real camera, choose the nearest available value."
       }
     ],
     "related": {
@@ -2933,50 +3004,93 @@
     "faq": [
       {
         "question": "What does \"diffraction-limited aperture\" mean?",
-        "answer": "It's the narrowest aperture (smallest f-number) past which diffraction becomes the main thing softening fine detail in a photo, for a given sensor size. Stopping down further still deepens depth of field, but at the cost of increasingly visible softening."
+        "answer": "It is the f-number at which the blur caused by light spreading as it passes through the aperture (the Airy disk) grows to the size your sensor counts as sharp. Close down past it and diffraction softness starts to show."
       },
       {
-        "question": "Why is the diffraction-limited aperture different for each sensor size?",
-        "answer": "It depends on the circle of confusion, which is based on sensor size (via the same values our DoF calculator uses) — a smaller sensor has a smaller circle of confusion, so diffraction becomes visible at a wider aperture (a lower f-number) than on a larger sensor."
+        "question": "Why is the limit different for each sensor size?",
+        "answer": "A smaller sensor has a smaller circle of confusion, so the same f-number's blur crosses the limit sooner. Full frame reaches it near f/22.4, while Micro Four Thirds reaches it near f/11.2."
       },
       {
-        "question": "Should I avoid diffraction-limited apertures entirely?",
-        "answer": "Not necessarily — depth of field is often more important to the final image than the small amount of softening near the diffraction limit. It matters most when you need maximum resolved detail, such as large prints or heavy crops."
+        "question": "Should I always avoid apertures beyond the limit?",
+        "answer": "No. In landscapes where front-to-back sharpness matters most, going past it can be the right choice. Just accept some softness and check with a test shot when you can."
+      },
+      {
+        "question": "How can I get more depth without hitting diffraction?",
+        "answer": "Choose an aperture inside the limit, focus near the hyperfocal distance, or take several frames at different focus distances and blend them with focus stacking."
+      },
+      {
+        "question": "Is my lens's sharpest aperture the same as the diffraction limit?",
+        "answer": "No. A lens is usually sharpest two or three stops from wide open, depending on its design. The diffraction limit is a separate threshold set by sensor size."
       }
     ],
     "exampleLeftAlt": "Photo shot at a wide aperture with sharp detail and shallow depth of field",
     "exampleRightAlt": "Photo shot at a very narrow aperture, softened by diffraction across the whole frame",
     "sections": [
       {
-        "heading": "How the calculation works",
+        "heading": "Diffraction-limited aperture by sensor",
         "body": [
-          "The Airy disk diameter is about 2.44 × wavelength × f-number, using a reference wavelength of 550 nm, the middle of visible light. The f-number at which that diameter equals the circle of confusion set by your sensor size is the diffraction-limited aperture: circle of confusion ÷ (2.44 × wavelength).",
-          "Depth of field uses the same hyperfocal formulas as the DoF calculator, so the diffraction limit and depth of field appear side by side for the same aperture. You can weigh the sharpness you lose to diffraction against the depth of field you gain by stopping down."
+          "The diffraction-limited aperture is the f-number at which the Airy disk diameter equals the sensor's circle of confusion. Smaller sensors reach it sooner."
+        ],
+        "table": {
+          "headers": [
+            "Sensor",
+            "Circle of confusion",
+            "Diffraction-limited aperture"
+          ],
+          "rows": [
+            [
+              "Medium format",
+              "0.036 mm",
+              "about f/26.8"
+            ],
+            [
+              "Full frame",
+              "0.03 mm",
+              "about f/22.4"
+            ],
+            [
+              "APS-C",
+              "0.02 mm",
+              "about f/14.9"
+            ],
+            [
+              "Micro Four Thirds",
+              "0.015 mm",
+              "about f/11.2"
+            ],
+            [
+              "1-inch",
+              "0.011 mm",
+              "about f/8.2"
+            ]
+          ]
+        },
+        "note": "At f/16 the Airy disk is about 0.0215 mm. That is smaller than the full-frame circle of confusion of 0.03 mm, so you are within the limit, but it exceeds it by about 7% on APS-C and about 43% on Micro Four Thirds."
+      },
+      {
+        "heading": "A routine for choosing the aperture",
+        "steps": [
+          "Decide on your nearest subject and the distance you will focus at, then check the depth of field you need.",
+          "If it falls short, close the aperture until the near limit reaches the distance you want.",
+          "Compare that aperture with your sensor's diffraction limit.",
+          "If you are over it, decide whether depth of field or sharpness matters more, and consider focus stacking if needed."
         ]
       },
       {
-        "heading": "Worked examples",
-        "list": [
-          "The diffraction-limited apertures by sensor are about f/22.4 for full frame, f/26.8 for medium format, f/14.9 for APS-C, f/11.2 for Micro Four Thirds and f/8.2 for 1-inch. The smaller the sensor, the sooner diffraction shows.",
-          "At f/16 the Airy disk is about 0.0215 mm (21.5 μm). That is smaller than the full-frame circle of confusion of 0.03 mm, so it is within the limit, but on APS-C (0.02 mm) it is about 7% past the limit and on Micro Four Thirds (0.015 mm) about 43% past.",
-          "On full frame with a 24 mm lens focused at 3 m, the near limit is about 1.35 m at f/8, about 0.87 m at f/16 and about 0.69 m at f/22. Beyond f/8, each extra stop buys less and less depth of field.",
-          "On APS-C with a 35 mm lens focused at 2 m, the sharp zone at f/8 is about 1.59 to 2.69 m, widening to about 1.33 to 4.07 m at f/16. But f/16 is past this sensor's diffraction limit of about f/14.9."
-        ]
-      },
-      {
-        "heading": "When to use it",
+        "heading": "How much depth do you gain by stopping down?",
         "body": [
-          "It is most useful in landscape and architecture work when deciding how far you can stop down for depth of field. If you plan large prints or heavy crops, you can check in advance how much an aperture past the diffraction limit will cost you."
+          "On a full-frame 24mm lens focused at 3 m (about 10 ft), the near limit is about 1.35 m at f/8, about 0.87 m at f/16 and about 0.69 m at f/22. Beyond f/8, each extra stop buys you less.",
+          "On APS-C at 35mm focused at 2 m, the sharp zone at f/8 is about 1.59–2.69 m, and at f/16 it widens to about 1.33–4.07 m. But f/16 is past this sensor's diffraction limit of about f/14.9."
         ]
       },
       {
-        "heading": "Limits and common mistakes",
+        "heading": "Cautions when reading the results",
         "list": [
-          "Passing the diffraction limit does not make a photo unusable. Softness grows gradually, and when depth of field matters more, an aperture past the limit can be the better choice.",
-          "The calculation is an approximation using a fixed wavelength and a standard circle of confusion, so real lens resolution and sensor megapixels will change the outcome.",
-          "A lens's sharpest aperture is usually two or three stops down from wide open, which is a separate factor from the diffraction limit.",
-          "Results assume screen-size viewing. At 100% zoom, diffraction can show at an earlier aperture.",
-          "A custom circle of confusion must be between 0.001 and 0.1 mm. Use it only when you know the right value for your sensor."
+          "Going past the diffraction limit does not make a photo unusable. Sharpness falls off gradually, and in scenes where depth matters more, a smaller aperture can be the better call.",
+          "The calculation uses a fixed wavelength (550 nm) and standard circles of confusion, so lens resolving power and sensor resolution will shift real results.",
+          "A lens's sharpest aperture is usually two or three stops down from wide open, and it is separate from the diffraction limit.",
+          "Results assume normal screen viewing. At 100% magnification you may see diffraction at an earlier aperture.",
+          "A custom circle of confusion must be between 0.001 and 0.1 mm."
         ]
       }
     ],
@@ -3020,51 +3134,126 @@
     "faqTitle": "Frequently Asked Questions",
     "faq": [
       {
-        "question": "What's the difference between this and the crop-factor calculator?",
-        "answer": "They use the same underlying formula, but this page is built around the field-of-view angle itself (useful when you need to know exactly how wide a shot will be), while the crop-factor calculator is built around comparing equivalent focal lengths and apertures across sensor sizes."
+        "question": "How is this different from the crop factor calculator?",
+        "answer": "The angle-of-view math is the same. This page is for when you only want the angles, without converting to an equivalent focal length."
       },
       {
-        "question": "Why are there three FOV values — horizontal, vertical, and diagonal?",
-        "answer": "Horizontal and vertical FOV describe how wide and how tall the frame is, using the sensor's width and height respectively. Diagonal FOV (using the sensor's diagonal measurement) is the single number most commonly quoted for a lens's overall angle of view, since it doesn't depend on whether the camera is held horizontally or vertically."
+        "question": "Why are there three angles: horizontal, vertical and diagonal?",
+        "answer": "The sensor is a rectangle, so it sees a different angle in each direction. Use horizontal and vertical for framing, and diagonal when comparing lenses."
       },
       {
-        "question": "Can I use this for a specific camera model instead of a general sensor size?",
-        "answer": "Yes — select \"Custom\" under Sensor Size and enter your camera's exact sensor width and height in millimeters, which you can usually find in its manufacturer specifications."
+        "question": "Can I calculate for my exact camera?",
+        "answer": "Yes. Choose \"Custom\" under sensor size and enter the sensor width and height in millimeters as published by the manufacturer."
       }
     ],
     "exampleLeftAlt": "Photo taken with a wide-angle lens showing a broad field of view",
     "exampleRightAlt": "Photo taken with a telephoto lens showing a narrow, zoomed-in field of view",
     "sections": [
       {
-        "heading": "How the calculation works",
+        "heading": "Angle of view by focal length on full frame",
         "body": [
-          "Field of view is 2 × atan(sensor dimension ÷ (2 × focal length)). The same formula is applied to the sensor's width, height and diagonal to give horizontal, vertical and diagonal field of view.",
-          "Field of view depends on both focal length and sensor size: longer focal lengths narrow it, and larger sensors widen it. The table below the calculator shows the field of view at common focal lengths from 14 mm to 300 mm for the sensor you pick."
-        ]
+          "These are common focal lengths on a full-frame (36×24 mm) sensor."
+        ],
+        "table": {
+          "headers": [
+            "Focal length",
+            "Horizontal",
+            "Vertical",
+            "Diagonal"
+          ],
+          "rows": [
+            [
+              "14mm",
+              "about 104.3°",
+              "about 81.2°",
+              "about 114.2°"
+            ],
+            [
+              "24mm",
+              "about 73.7°",
+              "about 53.1°",
+              "about 84.1°"
+            ],
+            [
+              "35mm",
+              "about 54.4°",
+              "about 37.8°",
+              "about 63.4°"
+            ],
+            [
+              "50mm",
+              "about 39.6°",
+              "about 27.0°",
+              "about 46.8°"
+            ],
+            [
+              "85mm",
+              "about 23.9°",
+              "about 16.1°",
+              "about 28.6°"
+            ],
+            [
+              "200mm",
+              "about 10.3°",
+              "about 6.9°",
+              "about 12.3°"
+            ]
+          ]
+        }
       },
       {
-        "heading": "Worked examples",
-        "list": [
-          "On full frame, 24 mm gives about 73.7° horizontal, 53.1° vertical and 84.1° diagonal. 50 mm gives about 39.6° horizontal, 27.0° vertical and 46.8° diagonal.",
-          "On full frame, 85 mm is about 28.6° diagonal, 200 mm about 12.3° and 14 mm about 114.2°. Diagonal is the figure most often quoted in lens descriptions.",
-          "On APS-C (23.5×15.6 mm), 50 mm gives about 26.4° horizontal, 17.7° vertical and 31.5° diagonal, framing narrower than the same lens on full frame.",
-          "A 25 mm lens on Micro Four Thirds (17.3×13 mm) gives about 46.8° diagonal, the same as 50 mm on full frame."
-        ]
-      },
-      {
-        "heading": "When to use it",
+        "heading": "The same 50mm lens on different sensors",
         "body": [
-          "It is useful for architecture and interior work, video and site documentation, anywhere you need to know how wide a scene will be framed as an angle. If you need the angle itself rather than crop factor or equivalent focal length, you can read it directly."
+          "With the same focal length, a smaller sensor records only the center of the scene."
+        ],
+        "table": {
+          "headers": [
+            "Sensor",
+            "Horizontal",
+            "Vertical",
+            "Diagonal"
+          ],
+          "rows": [
+            [
+              "Full frame",
+              "about 39.6°",
+              "about 27.0°",
+              "about 46.8°"
+            ],
+            [
+              "APS-C (23.5×15.6 mm)",
+              "about 26.4°",
+              "about 17.7°",
+              "about 31.5°"
+            ],
+            [
+              "Micro Four Thirds (17.3×13 mm)",
+              "about 19.6°",
+              "about 14.8°",
+              "about 24.4°"
+            ]
+          ]
+        },
+        "note": "A Micro Four Thirds 25mm lens has a diagonal angle of about 46.8°, the same as a 50mm lens on full frame."
+      },
+      {
+        "heading": "Working out the lens you need from the scene",
+        "body": [
+          "Once you know the angle you need, you can pick a lens before you leave home."
+        ],
+        "steps": [
+          "Decide how far away you will stand and how wide a strip you want to fit in. For example, 3 m (10 ft) wide from 5 m (16 ft) away.",
+          "The horizontal angle you need is 2 × atan(width ÷ (2 × distance)), which comes to about 33.4°.",
+          "On full frame, a horizontal angle of about 33.4° matches a focal length of about 60mm. Change the focal length in the calculator until you get close."
         ]
       },
       {
-        "heading": "Limits and common mistakes",
+        "heading": "Easy things to mix up",
         "list": [
-          "Do not mix up vertical and horizontal field of view. Turning the camera vertical swaps the two, but the diagonal stays the same.",
-          "The field of view quoted in lens marketing is usually diagonal. Comparing against a horizontal figure makes the numbers look different.",
-          "The calculation uses only sensor size and focal length. It does not account for lens distortion or the slight narrowing some lenses show at close focus.",
-          "For a specific camera, choose \"Custom\" under sensor size and enter the manufacturer's sensor width and height in millimeters.",
-          "The focal length to enter is the real one. Entering an equivalent focal length makes the field of view look too narrow for the sensor."
+          "Turning the camera to portrait orientation swaps horizontal and vertical, but the diagonal stays the same.",
+          "Lens makers usually quote the diagonal angle, so it will not match a number based on the horizontal angle.",
+          "Lens distortion and the slight narrowing of the view at close focus are not modeled.",
+          "The focal length shown is the real focal length. Entering an equivalent value gives a narrower angle than the lens actually has."
         ]
       }
     ],
@@ -3113,51 +3302,109 @@
     "faq": [
       {
         "question": "Where do I find my flash's guide number?",
-        "answer": "It's in the flash's manual or manufacturer spec sheet, usually listed at ISO 100 for a specific zoom head position (often 35mm or 50mm equivalent). If your flash has a zoom head, the guide number changes at each zoom setting — use the value for whatever zoom position you're actually shooting at."
+        "answer": "In the manual or the manufacturer's spec sheet. It is usually given for ISO 100 and a particular zoom position, often equivalent to 35mm or 50mm. Check the value for the position you use."
       },
       {
         "question": "Why does the guide number change with ISO?",
-        "answer": "A higher ISO makes the sensor more sensitive to the same amount of light, which is equivalent to boosting the flash's effective reach — but only by the square root of the ISO ratio, not proportionally. Doubling ISO increases the usable guide number (and distance) by about 41%, not 100%."
+        "answer": "A higher ISO makes the sensor more sensitive to the same light, which has the same effect as extending the flash's reach. It grows only by the square root of the ISO ratio, though."
       },
       {
-        "question": "Does this account for bounce flash or light modifiers?",
-        "answer": "No — guide numbers assume direct, undiffused flash in open conditions. Bouncing the flash off a ceiling or wall, or adding a diffuser/softbox, reduces the effective light reaching your subject, so you'll typically need a wider aperture or closer distance than this calculator suggests."
+        "question": "Does it account for bounce flash or light modifiers?",
+        "answer": "No. GN assumes direct, undiffused flash. If you bounce or use a modifier, correct the aperture with a test shot."
+      },
+      {
+        "question": "How should I change the calculation when using partial power?",
+        "answer": "Enter the full-power GN multiplied by the square root of the power ratio. At 1/4 power, the GN is cut in half."
       }
     ],
     "exampleLeftAlt": "Photo taken close to the flash, evenly and brightly lit",
     "exampleRightAlt": "Photo taken far from the flash, appearing dim and underexposed",
     "sections": [
       {
-        "heading": "How the calculation works",
+        "heading": "How ISO changes your reach",
         "body": [
-          "Guide number (GN) equals f-number × distance. Knowing GN, distance = GN ÷ f-number and f-number = GN ÷ distance. Manufacturers usually publish GN at ISO 100, so when you change ISO the calculator uses GN × √(ISO ÷ 100).",
-          "GN and distance are handled in the same unit, either meters or feet. One meter is about 3.28 feet."
-        ]
+          "Here is the reach of a GN 58 (m, ISO 100) flash at f/8. Quadrupling ISO only doubles the guide number, because it scales with the square root."
+        ],
+        "table": {
+          "headers": [
+            "ISO",
+            "Adjusted GN",
+            "Max distance at f/8"
+          ],
+          "rows": [
+            [
+              "100",
+              "58",
+              "about 7.25 m (23.8 ft)"
+            ],
+            [
+              "200",
+              "about 82",
+              "about 10.25 m (33.6 ft)"
+            ],
+            [
+              "400",
+              "about 116",
+              "about 14.5 m (47.6 ft)"
+            ],
+            [
+              "800",
+              "about 164",
+              "about 20.5 m (67.3 ft)"
+            ]
+          ]
+        }
       },
       {
-        "heading": "Worked examples",
-        "list": [
-          "A flash with GN 58 (m, ISO 100) used at f/8 can properly light a subject up to about 7.25 m away.",
-          "Raising the same flash to ISO 400 doubles GN to about 116, so at f/8 it reaches about 14.5 m. Four times the ISO but only twice the GN is the square-root relationship.",
-          "With a GN 60 (m, ISO 100) flash and a subject 5 m away, the aperture needed is f/12. At ISO 400 you need f/24.",
-          "Going from ISO 100 to 200 multiplies GN by about 1.41, so GN 58 becomes about 82.",
-          "A flash rated GN 190 (feet, ISO 100) used at f/5.6 reaches about 33.9 ft."
-        ]
+        "heading": "Solving for aperture from distance",
+        "steps": [
+          "Check the manufacturer's GN and its reference ISO, then adjust for your actual ISO with GN × √(ISO ÷ 100).",
+          "Aperture = GN ÷ distance. With a GN 60 (m, ISO 100) flash and a subject 5 m away, you need f/12.",
+          "Raise ISO to 400 and GN becomes 120, which calls for f/24. If you cannot reach that aperture, lower the flash power or move farther away."
+        ],
+        "note": "Feet work the same way. A GN 190 (feet, ISO 100) flash at f/5.6 reaches about 33.9 ft."
       },
       {
-        "heading": "When to use it",
+        "heading": "How much GN do you lose when you reduce power?",
         "body": [
-          "It helps when using flash in manual mode or with an off-camera strobe, to judge at which aperture and distance you get enough light. It is also good for building a reference chart ahead of time for events where distances change often."
-        ]
+          "GN scales with the square root of the power. Starting from a full-power GN of 60:"
+        ],
+        "table": {
+          "headers": [
+            "Power",
+            "GN"
+          ],
+          "rows": [
+            [
+              "1/1",
+              "60"
+            ],
+            [
+              "1/2",
+              "about 42.4"
+            ],
+            [
+              "1/4",
+              "30"
+            ],
+            [
+              "1/8",
+              "about 21.2"
+            ],
+            [
+              "1/16",
+              "15"
+            ]
+          ]
+        }
       },
       {
-        "heading": "Limits and common mistakes",
+        "heading": "Why real results drift from the numbers",
         "list": [
-          "A zoom-head flash has a different GN at each zoom position. Enter the GN for the zoom position you are actually using.",
-          "Published GN is measured under ideal conditions. Room reflectivity, subject size and diffusers can make real results differ a lot.",
-          "Bouncing off a ceiling or wall, or using a diffuser or softbox, reduces the light reaching your subject. You may need a wider aperture or a closer distance than the result suggests.",
-          "Lowering flash power lowers GN. If you entered the full-power GN, assume a shorter distance at fractional power (1/2, 1/4 and so on).",
-          "Shutter speed does not affect this calculation, but going above your flash sync speed can block part of the frame."
+          "Zoom-head flashes have a different GN at each zoom position. Enter the value for the position you actually use.",
+          "Published GN is measured under ideal conditions. Room reflectivity and subject size can change the result a lot.",
+          "Bouncing the flash or using a diffuser or softbox reduces the light reaching the subject, so you must open the aperture or move closer.",
+          "Shutter speed does not enter this calculation, but going past the flash sync speed can leave part of the frame blocked."
         ]
       }
     ],
@@ -3201,28 +3448,28 @@
     "faqTitle": "Frequently Asked Questions",
     "faq": [
       {
-        "question": "Why does this only support Nikon, a few Canon models, and select Sony bodies right now?",
-        "answer": "Nikon documents this field (ShutterCount) as a plain, unencrypted number inside its MakerNote block, which we've independently verified against real camera files. Canon publishes the storage location for a handful of EOS R bodies — the R5, R6, R6 Mark II, R7, R8, R10, R50, R100, and RP — so we support those too. Canon's original professional EOS-1D series (EOS-1D, EOS-1Ds, EOS-1D Mark II, EOS-1Ds Mark II, and EOS-1Ds Mark II N, CR2/JPEG) is documented the same way, so it's supported as well. For Sony we support the A7M5, A1 II, A7R VI, A6700, A7C II, A7C R, and FX2: the storage location is publicly documented and the value sits in a lightly obfuscated block that we decode. We verified this against real A7M5 ARW and JPEG files; the others use the same documented format and were added on that basis. Other Sony bodies and other manufacturers (Fujifilm, Olympus, Panasonic, Pentax) either don't store an equivalent value in the file at all, or store it in a way that varies by model and needs separate work per camera — we're expanding brand support gradually."
+        "question": "Why does it support only Nikon, some Canon and some Sony models for now?",
+        "answer": "Nikon stores the shutter count in the maker note without encryption, which public documentation confirms, and we verified it on real camera files. For Canon, the storage location is documented only for certain EOS R models (R5, R6, R6 Mark II, R7, R8, R10, R50, R100, RP) and for early professional bodies (EOS-1D, 1Ds, 1D Mark II, 1Ds Mark II, 1Ds Mark II N). For Sony, the location is documented for the A7 V, A1 II, A7R VI, A6700, A7C II, A7C R and FX2, and the value is lightly obscured, so the tool decodes it. Only the A7 V was checked with real ARW and JPEG files. Other Sony models and other brands (Fujifilm, Olympus, Panasonic, Pentax) either do not record the value at all or store it in a model-specific way that needs individual work."
       },
       {
-        "question": "Does this support Canon cameras?",
-        "answer": "Yes, for a handful of models. Currently supported: the EOS R5, EOS R6, EOS R6 Mark II, EOS R7, EOS R8, EOS R10, EOS R50, EOS R100, and EOS RP (CR3 files only), plus Canon's original professional EOS-1D, EOS-1Ds, EOS-1D Mark II, EOS-1Ds Mark II, and EOS-1Ds Mark II N (CR2/JPEG files). Unlike Nikon, Canon stores this value at a different byte location for nearly every camera model, and a publicly documented location currently exists only for those fourteen bodies. Every other Canon camera, old or new (including the EOS-1D Mark III), isn't mapped."
+        "question": "Does it work with Canon cameras?",
+        "answer": "Partly. It supports the EOS R5, R6, R6 Mark II, R7, R8, R10, R50, R100 and RP (CR3 files only), and the early professional EOS-1D, 1Ds, 1D Mark II, 1Ds Mark II and 1Ds Mark II N (CR2 and JPEG). Unlike Nikon, Canon stores the value in a different place on almost every model, and these fourteen are the only locations confirmed publicly. All other Canon models, old and new, are not mapped."
       },
       {
-        "question": "Does it support Sony cameras?",
-        "answer": "Right now the Sony A7M5 (α7 V), A1 II, A7R VI, A6700, A7C II, A7C R, and FX2, for both ARW and in-camera JPEG files. The count only goes up for mechanical-shutter shots, so use a photo taken with the mechanical shutter. For the A7M5, A1 II, and A7R VI, electronic-shutter (silent) photos carry no value, and the tool says so instead of forcing a number. Only the A7M5 has been verified against real files; the others were added because they share its documented format. Other Sony bodies aren't supported yet."
+        "question": "Does it work with Sony cameras?",
+        "answer": "It supports the A7 V (A7M5), A1 II, A7R VI, A6700, A7C II, A7C R and FX2, and it reads both ARW files and camera JPEGs. The count rises only with the mechanical shutter, so upload a photo taken that way. On the A7 V, A1 II and A7R VI, electronic-shutter (silent) photos do not record a value, so the tool shows a notice rather than forcing a number. Only the A7 V was verified with real files, and the others rely on public documentation of the same format. Other Sony models are not supported yet."
       },
       {
-        "question": "Does this work with JPEG files, or only RAW?",
-        "answer": "Both. In-camera JPEGs carry the same MakerNote data as NEF files, as long as they haven't been re-saved or edited by another program (which typically strips or rewrites this metadata)."
+        "question": "Does it work with JPEGs or only RAW files?",
+        "answer": "Both. A JPEG straight from the camera keeps the same maker-note data as the NEF, as long as it has not been resaved or edited in another program."
       },
       {
         "question": "Is my photo uploaded anywhere?",
-        "answer": "No. The file is read and parsed entirely in your browser using JavaScript — it's never sent to any server, matching how every other tool on ExifLens handles your files."
+        "answer": "No. The file is analyzed by JavaScript in your browser and is never sent to a server, as with every other tool on ExifLens."
       },
       {
         "question": "Does resetting or formatting the camera change the shutter count?",
-        "answer": "No. The shutter count isn't a setting; it's a running tally of actuations kept inside the camera, so a settings reset or formatting the memory card doesn't normally clear it or send it back to zero. This tool doesn't connect to the body. It reads the value written into the photo file, which is the count at the moment that photo was taken, and photos re-saved in an editor or received through messengers and social apps may have it stripped. When buying used, ask for an original shot the same day."
+        "answer": "No. The count is not a setting but a running tally of how many times the camera has operated, so resetting settings or formatting a card normally does not erase it or send it back to zero. This tool does not connect to the camera body. It reads the value stored in the photo file, which is the count at the moment that photo was taken. A picture that was resaved in an editor, or received through a messaging app or social media, may have had this information stripped. When buying used, ask for an original shot taken the same day."
       }
     ],
     "supportCanon": "Canon - EOS R5, EOS R6, EOS R6 Mark II, EOS R7, EOS R8, EOS R10, EOS R50, EOS R100, EOS RP, PowerShot G5 X Mark II (CR3 files only); EOS-1D, EOS-1Ds, EOS-1D Mark II, EOS-1Ds Mark II, EOS-1Ds Mark II N (CR2/JPEG files)",
@@ -3234,36 +3481,64 @@
     "exampleRightAlt": "Photo of a used DSLR camera body being inspected before purchase",
     "sections": [
       {
-        "heading": "How it reads the value",
+        "heading": "What is supported at a glance",
         "body": [
-          "Many cameras record the shutter count in a manufacturer-specific area inside the photo file, called the MakerNote. Ordinary EXIF viewers do not interpret that area, so the value stays hidden, but this tool reads the file's raw bytes and finds it directly.",
-          "For Nikon it reads the unencrypted shutter count field inside the MakerNote. For Canon it reads a publicly documented storage location in CR3 files from the EOS R5, R6, R6 Mark II, R7, R8, R10, R50, R100 and RP, and in CR2/JPEG files from the original EOS-1D, 1Ds, 1D Mark II, 1Ds Mark II, and 1Ds Mark II N. For supported Sony bodies (A7M5, A1 II, A7R VI, A6700, A7C II, A7C R, FX2) it decodes a lightly obfuscated block in ARW and in-camera JPEG files to read the mechanical shutter count. Everything runs in your browser and your photo is never sent anywhere."
+          "The tool reads the shutter count from the manufacturer-specific area inside the file (the maker note). Ordinary EXIF viewers do not decode that area, so the number never shows up there."
+        ],
+        "table": {
+          "headers": [
+            "Brand",
+            "File type",
+            "Supported models"
+          ],
+          "rows": [
+            [
+              "Nikon",
+              "NEF, camera JPEG",
+              "Nikon cameras (reads the unencrypted shutter count entry)"
+            ],
+            [
+              "Canon",
+              "CR3",
+              "EOS R5, R6, R6 Mark II, R7, R8, R10, R50, R100, RP"
+            ],
+            [
+              "Canon",
+              "CR2, JPEG",
+              "EOS-1D, 1Ds, 1D Mark II, 1Ds Mark II, 1Ds Mark II N"
+            ],
+            [
+              "Sony",
+              "ARW, camera JPEG",
+              "A7 V (A7M5), A1 II, A7R VI, A6700, A7C II, A7C R, FX2 (frames shot with the mechanical shutter)"
+            ]
+          ]
+        },
+        "note": "Canon and Sony models not listed above, along with Fujifilm, Olympus, Panasonic and Pentax, are not supported. For an unsupported file, the tool shows a notice instead of forcing a number."
+      },
+      {
+        "heading": "Checking a used camera before you buy",
+        "steps": [
+          "Ask the seller for an original file straight out of the camera, not one that has been edited or passed through social media.",
+          "Upload it here to see the model name and shutter count.",
+          "Compare the count with the shutter rating the manufacturer states for that model.",
+          "If there is no value or the model is unsupported, judge the camera by inspecting its condition and operation in person."
         ]
       },
       {
-        "heading": "How to use it and what is supported",
+        "heading": "Reading the number sensibly",
         "list": [
-          "Drop in a Nikon RAW (.NEF), an in-camera JPEG, a Canon CR3 or CR2 file, or a Sony ARW file from a supported body, and the camera model and shutter count appear.",
-          "Supported are Nikon NEF and in-camera JPEG, and CR3 or CR2 files from the Canon models above, plus ARW and in-camera JPEG from the Sony bodies listed above (mechanical-shutter photos).",
-          "Other Canon bodies, Sony bodies other than those listed, Fujifilm, Olympus, Panasonic and Pentax are not supported, because they either do not store the value in the file or store it differently per model, which needs separate work.",
-          "If you upload a file from an unsupported camera, the tool does not force a number; it tells you the camera is not supported."
+          "A shutter count is only a reference for the camera's condition. Ratings differ by model, and passing one does not mean the camera fails right away.",
+          "Photos that were edited or uploaded to social media often have their metadata removed, so there may be no value.",
+          "Some mirrorless cameras log sensor exposures rather than shutter actuations, so the number may not mean the same thing as a mechanical shutter count.",
+          "Some older or entry-level models never record this value, so no tool can read it."
         ]
       },
       {
-        "heading": "When to use it",
+        "heading": "How well each brand has been verified",
         "body": [
-          "It is useful before buying a used camera, to check the shutter count yourself from the original photo the seller sends. You can also use it to keep an eye on your own camera's usage over time."
-        ]
-      },
-      {
-        "heading": "Limits and common mistakes",
-        "list": [
-          "Photos that went through editing or social media may have had their metadata removed, so the value can be missing. Use the original file straight from the camera.",
-          "Shutter count is only a reference for judging a camera's condition. Rated shutter durability differs by model, and passing it does not mean the camera fails right away.",
-          "Some mirrorless bodies count sensor exposures rather than mechanical shutter actuations, so the number can mean something different.",
-          "Some older or entry-level models never record this value at all, so no tool can read it.",
-          "Support for Canon's mapped bodies (R5/R6 and others, including the older EOS-1D series) is based on published data and has not been verified against every individual unit and firmware version. If a count looks wrong, let us know.",
-          "On supported Sony bodies the count only goes up for photos taken with the mechanical shutter, and electronic-shutter (silent) photos carry no readable value. The A7M5 was verified against real files; the A1 II, A7R VI, A6700, A7C II, A7C R, and FX2 were added based on the same documented format, without real-file verification."
+          "Nikon has been verified directly with real camera files. Canon support is based on published material and has not been confirmed on every individual product and firmware version.",
+          "On Sony, the count only increases for shots taken with the mechanical shutter. Electronic (silent) shots may show no value or leave the count unchanged. The A7 V was verified with real files, while the A1 II, A7R VI, A6700, A7C II, A7C R and FX2 were added based on public documentation of the same format and have not been checked on the physical cameras. If a value looks wrong, please let us know."
         ]
       }
     ],
@@ -3310,55 +3585,109 @@
     "faqTitle": "Frequently Asked Questions",
     "faq": [
       {
-        "question": "Exactly when are golden hour and blue hour?",
-        "answer": "Golden hour runs while the sun's altitude is between about -0.83° and +6° above the horizon; blue hour runs between about -6° and -0.83°. Both the length and timing of each window vary by date and location."
+        "question": "When exactly are golden hour and blue hour?",
+        "answer": "Golden hour is when the sun's altitude is between about -0.83° and +6°, and blue hour is when it is between about -6° and -0.83°. Each happens once around sunrise and once around sunset."
       },
       {
-        "question": "Why do the times look wrong when I enter coordinates for another region?",
-        "answer": "This calculator is a lightweight design that doesn't use a time-zone database — it displays the computed times in this device's (browser's) own current time zone. That's accurate for your immediate surroundings when you use \"Use my location,\" but if you manually enter coordinates for a completely different time zone, the times shown reflect this device's time zone rather than the local time at that location."
+        "question": "Why do the times look off when I enter coordinates from another country?",
+        "answer": "The calculated times are shown in your device's current time zone. For coordinates abroad, add or subtract the time difference to get local time."
       },
       {
         "question": "Is my location sent to a server?",
-        "answer": "No. Your latitude and longitude are only used for the calculation in your browser — they're never sent or stored anywhere. The \"Use my location\" button simply uses your browser's standard location permission prompt."
+        "answer": "No. The latitude and longitude are used only inside your browser and are neither sent nor stored anywhere."
       },
       {
-        "question": "Do I have to grant location permission to use this?",
-        "answer": "No — you can enter latitude and longitude manually and use the calculator without granting location permission at all."
+        "question": "Can I use it without allowing location access?",
+        "answer": "Yes. Type the latitude and longitude yourself and it works with no location permission."
+      },
+      {
+        "question": "Is it still worth shooting after golden hour ends?",
+        "answer": "In the evening, blue hour follows golden hour. The sky turns a deep blue, which pairs well with city lights if you use a tripod."
       }
     ],
     "exampleLeftAlt": "Landscape photo taken during golden hour with warm, soft light",
     "exampleRightAlt": "Landscape photo taken during blue hour with cool, dim light",
     "sections": [
       {
-        "heading": "How the calculation works",
+        "heading": "The four windows of the day",
         "body": [
-          "The calculator works out the sun's altitude from your date and latitude/longitude and finds the time ranges where it falls in set bands. Sunrise and sunset are when the top of the sun touches the horizon (altitude about -0.83°). Golden hour runs from that moment up to about +6° altitude, and blue hour covers about -6° up to sunrise (or from just after sunset down to -6°).",
-          "Results are listed as morning blue hour, morning golden hour, evening golden hour and evening blue hour. Your location is used only in your browser and is never sent to a server."
-        ]
+          "These are the values for Incheon, South Korea (latitude 37.4563, longitude 126.7052) on October 2, 2026, in local time."
+        ],
+        "table": {
+          "headers": [
+            "Window",
+            "Time"
+          ],
+          "rows": [
+            [
+              "Morning blue hour",
+              "about 06:03–06:29"
+            ],
+            [
+              "Morning golden hour",
+              "about 06:29–07:03"
+            ],
+            [
+              "Evening golden hour",
+              "about 17:40–18:15"
+            ],
+            [
+              "Evening blue hour",
+              "about 18:15–18:41"
+            ]
+          ]
+        },
+        "note": "Sunrise and sunset are counted when the top edge of the sun touches the horizon (an altitude of about -0.83°). Golden hour runs from that moment up to an altitude of about +6°, and blue hour covers altitudes from about -6° up to sunrise, or from sunset down to -6°."
       },
       {
-        "heading": "Worked examples",
-        "list": [
-          "In Incheon, Korea (latitude 37.4563, longitude 126.7052) on October 2, 2026, morning blue hour is about 06:03 to 06:29 and morning golden hour about 06:29 to 07:03. Evening golden hour is about 17:40 to 18:15 and evening blue hour about 18:15 to 18:41.",
-          "In the same place, the evening golden hour on the summer solstice (June 21) runs about 19:18 to 19:57 (about 39 minutes), and on the winter solstice (December 21) about 16:37 to 17:18 (about 41 minutes). The clock times shift a lot with the season, but the length stays similar.",
-          "Near the equator in Singapore (October 2, 2026), golden hour is about 27 minutes and blue hour about 21 minutes, shorter than in Incheon, because the sun sets closer to vertically.",
-          "In Tromsø, in the Arctic (latitude 69.65°), the sun never sets on June 21 and never rises on December 21, so there is no golden or blue hour, and the calculator shows a note saying so."
-        ]
-      },
-      {
-        "heading": "When to use it",
+        "heading": "What changes with season and latitude",
         "body": [
-          "Once you know where and when you will shoot, it helps you set an exact arrival and setup time before sunrise. It also helps you compare which day and time of a trip is best for shooting."
+          "The clock times shift a lot through the year, but the length of golden hour stays fairly similar. Latitude, on the other hand, changes the length a great deal."
+        ],
+        "table": {
+          "headers": [
+            "Place and date",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Incheon, June 21 (summer solstice) evening golden hour",
+              "about 19:18–19:57 (about 39 minutes)"
+            ],
+            [
+              "Incheon, December 21 (winter solstice) evening golden hour",
+              "about 16:37–17:18 (about 41 minutes)"
+            ],
+            [
+              "Singapore, October 2",
+              "golden hour about 27 minutes, blue hour about 21 minutes"
+            ],
+            [
+              "Tromsø, Norway, June 21 / December 21",
+              "the sun never sets or never rises, so there are no windows"
+            ]
+          ]
+        },
+        "list": [
+          "Near the equator the sun drops almost vertically, so both windows are short."
         ]
       },
       {
-        "heading": "Limits and common mistakes",
+        "heading": "Planning your shoot",
+        "steps": [
+          "Enter the latitude and longitude of your location and date, or press \"Use my location\".",
+          "Arrive about 30 minutes before the start time to settle your composition and set up the tripod.",
+          "Use the low, warm light of golden hour, then be ready with a tripod and slower shutter speeds for the blue hour that follows.",
+          "If you are comparing several days, change the date and pick the best one in your schedule."
+        ]
+      },
+      {
+        "heading": "Reading the results",
         "list": [
-          "Times are shown in this device's current time zone. If you enter coordinates for another region, the times may not be that place's local time, so account for the time difference.",
-          "The calculation reflects only the sun's geometric position. Clouds, haze, atmospheric conditions and terrain such as mountains or buildings can change when the light actually appears.",
-          "Golden and blue hour do not have sharp edges; the light changes gradually. Arrive and set up a few minutes before the start time to be safe.",
-          "At high latitudes, midsummer midnight sun and midwinter polar night may mean the bands do not occur.",
-          "Latitude is positive in the north and negative in the south, and longitude is positive in the east and negative in the west. A wrong sign puts you in a completely different place."
+          "Times follow the time zone of the device you are using (your browser). If you enter coordinates for another region, the result may not be in that place's local time, so account for the time difference.",
+          "The calculation uses only the sun's geometric position. Clouds, haze, mountains and buildings can change when the light really arrives.",
+          "Golden hour and blue hour do not start and stop on a sharp line. The light changes gradually.",
+          "Latitude is positive to the north and negative to the south, and longitude is positive to the east and negative to the west. A wrong sign puts you in a completely different place."
         ]
       }
     ],
