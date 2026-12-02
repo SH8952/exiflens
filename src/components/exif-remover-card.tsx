@@ -3,8 +3,12 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Upload } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { parseExifFile, type ParsedExif } from "@/lib/exif";
+import { readFullMetadata } from "@/lib/exif-full";
+import { assessPrivacyRisk, type PrivacyRisk } from "@/lib/privacy-risk";
+import { PrivacyRiskBadge } from "@/components/privacy-risk-badge";
 import { removeMetadataFromFile, type ImageMetadataFormat } from "@/lib/metadata-remover";
 
 const ACCEPTED_TYPES = ["image/jpeg", "image/png", "image/webp"];
@@ -18,6 +22,8 @@ type FileEntry = {
   file: File;
   status: FileStatus;
   summary: ParsedExif | null;
+  /** 처리 전 개인정보 노출 위험 등급(2026-12-03). 읽지 못하면 null. */
+  risk: PrivacyRisk | null;
   resultBlob: Blob | null;
   resultUrl: string | null;
   /** 처리 후 파일 크기(바이트) — 결과 요약의 "용량 변화" 표시용(2026-10-19). */
@@ -42,6 +48,8 @@ export function ExifRemoverCard() {
   const [isZipping, setIsZipping] = React.useState(false);
 
   const fileInputRef = React.useRef<HTMLInputElement>(null);
+  // 끌어다 놓기(2026-12-03): 뷰어의 업로드 영역처럼 점선 영역에 사진을 놓아도 되고, 클릭해서 여러 장을 고를 수도 있다.
+  const [isDragging, setIsDragging] = React.useState(false);
 
   const handleFilesAdded = (fileList: FileList | null) => {
     if (!fileList || fileList.length === 0) return;
@@ -52,6 +60,7 @@ export function ExifRemoverCard() {
       file,
       status: ACCEPTED_TYPES.includes(file.type) ? "analyzing" : "unsupported",
       summary: null,
+      risk: null,
       resultBlob: null,
       resultUrl: null,
       resultSize: null,
@@ -64,9 +73,16 @@ export function ExifRemoverCard() {
     for (const entry of newEntries) {
       if (entry.status !== "analyzing") continue;
       parseExifFile(entry.file)
-        .then((summary) => {
+        .then(async (summary) => {
+          // 일련번호·소유자 이름은 전체 메타데이터에 있다. 읽지 못해도 GPS가 있으면 "높음"은 확정이다.
+          let risk: PrivacyRisk | null = null;
+          try {
+            risk = assessPrivacyRisk(summary.gps !== null, await readFullMetadata(entry.file));
+          } catch {
+            risk = summary.gps ? assessPrivacyRisk(true, null) : null;
+          }
           setEntries((prev) =>
-            prev.map((e) => (e.id === entry.id ? { ...e, summary, status: "ready" } : e)),
+            prev.map((e) => (e.id === entry.id ? { ...e, summary, risk, status: "ready" } : e)),
           );
         })
         .catch(() => {
@@ -85,6 +101,14 @@ export function ExifRemoverCard() {
       if (target?.resultUrl) URL.revokeObjectURL(target.resultUrl);
       return prev.filter((e) => e.id !== id);
     });
+  };
+
+  // 목록 일괄 초기화(2026-12-03): 확인창 없이 바로 비운다. 결과 파일의 임시 주소도 함께 해제한다.
+  const clearAll = () => {
+    for (const entry of entries) {
+      if (entry.resultUrl) URL.revokeObjectURL(entry.resultUrl);
+    }
+    setEntries([]);
   };
 
   const processAll = async () => {
@@ -162,16 +186,51 @@ export function ExifRemoverCard() {
       <p className="mb-4 text-xs text-muted-foreground">{t("privacyNote")}</p>
 
       <div className="flex flex-col gap-3 text-sm">
-        <label className="flex flex-col gap-1.5">
+        <div className="flex flex-col gap-1.5">
           <span className="text-muted-foreground">{t("uploadLabel")}</span>
-          <Input
-            ref={fileInputRef}
-            type="file"
-            accept={ACCEPT_ATTR}
-            multiple
-            onChange={(e) => handleFilesAdded(e.target.files)}
-          />
-        </label>
+          <div
+            role="button"
+            tabIndex={0}
+            onClick={() => fileInputRef.current?.click()}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                fileInputRef.current?.click();
+              }
+            }}
+            onDragOver={(e) => {
+              e.preventDefault();
+              setIsDragging(true);
+            }}
+            onDragLeave={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setIsDragging(false);
+            }}
+            onDrop={(e) => {
+              e.preventDefault();
+              setIsDragging(false);
+              handleFilesAdded(e.dataTransfer.files);
+            }}
+            className={cn(
+              "flex min-h-[110px] cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border bg-card/50 px-6 py-6 text-center transition-colors hover:border-primary/60",
+              isDragging && "border-primary bg-primary/5",
+            )}
+          >
+            <Upload className="size-6 text-muted-foreground" aria-hidden="true" />
+            <p className="text-sm text-muted-foreground">
+              {isDragging ? t("dropActive") : t("dropHint")}
+            </p>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept={ACCEPT_ATTR}
+              multiple
+              aria-label={t("uploadLabel")}
+              className="sr-only"
+              onClick={(e) => e.stopPropagation()}
+              onChange={(e) => handleFilesAdded(e.target.files)}
+            />
+          </div>
+        </div>
         <p className="text-xs text-muted-foreground">{t("formatNote")}</p>
 
         {entries.length > 0 ? (
@@ -179,6 +238,17 @@ export function ExifRemoverCard() {
             {entries.map((entry) => (
               <FileRow key={entry.id} entry={entry} onRemove={() => removeEntry(entry.id)} t={t} />
             ))}
+            <div className="flex justify-end">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={clearAll}
+                disabled={isProcessing || isZipping}
+              >
+                {t("clearAll")}
+              </Button>
+            </div>
           </div>
         ) : null}
 
@@ -254,6 +324,7 @@ function FileRow({
   onRemove: () => void;
   t: ReturnType<typeof useTranslations>;
 }) {
+  const tRisk = useTranslations("PrivacyRisk");
   return (
     <div className="flex flex-col gap-1 rounded-lg border border-border px-3 py-2 text-xs sm:flex-row sm:items-center sm:justify-between">
       <div className="min-w-0">
@@ -270,6 +341,12 @@ function FileRow({
             </>
           ) : null}
         </p>
+        {entry.risk ? (
+          <p className="flex flex-wrap items-center gap-1.5 text-muted-foreground">
+            {entry.status === "done" ? tRisk("labelBefore") : tRisk("label")}
+            <PrivacyRiskBadge level={entry.risk.level} />
+          </p>
+        ) : null}
         {entry.status === "done" && entry.resultSize !== null ? (
           <p className="text-muted-foreground">
             {t("resultSizeChange", {

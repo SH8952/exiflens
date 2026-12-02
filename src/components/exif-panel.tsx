@@ -4,6 +4,8 @@ import * as React from "react";
 import { useTranslations } from "next-intl";
 import { useExifStore } from "@/store/exif-store";
 import { GpsMapModal } from "@/components/gps-map-modal";
+import { PrivacyRiskBadge, PrivacyRiskReasonText } from "@/components/privacy-risk-badge";
+import { assessPrivacyRisk } from "@/lib/privacy-risk";
 import { Link } from "@/i18n/navigation";
 import { formatBytes } from "@/lib/image-ops";
 import { cn } from "@/lib/utils";
@@ -240,6 +242,7 @@ export function ExifPanel({
   showRemoverLink?: boolean;
 }) {
   const t = useTranslations("Home");
+  const tRisk = useTranslations("PrivacyRisk");
   const status = useExifStore((s) => s.status);
   const data = useExifStore((s) => s.data);
   const file = useExifStore((s) => s.file);
@@ -285,6 +288,14 @@ export function ExifPanel({
     };
   }, [hasData, file, full]);
   const fullForFile = file && full && full.file === file ? full : null;
+  // 개인정보 노출 위험 등급(2026-12-03): GPS가 있으면 바로 "높음". GPS가 없으면 전체 메타데이터를 다 읽은 뒤에야
+  // 일련번호·소유자 이름을 확인할 수 있으므로, 읽는 동안(또는 읽지 못했을 때)은 등급을 보여 주지 않는다("—").
+  const privacyRisk = React.useMemo(() => {
+    if (!hasData || !file) return null;
+    const groups = fullForFile?.status === "ready" ? fullForFile.groups : null;
+    if (gps) return assessPrivacyRisk(true, groups);
+    return groups ? assessPrivacyRisk(false, groups) : null;
+  }, [hasData, file, gps, fullForFile]);
   const categories = React.useMemo(
     () => (fullForFile?.status === "ready" ? categorizeMetadata(fullForFile.groups) : []),
     [fullForFile],
@@ -464,8 +475,19 @@ export function ExifPanel({
                 </Link>
               ) : null}
             </dd>
+            <dt className="text-muted-foreground">{tRisk("label")}</dt>
+            <dd className="flex items-center justify-end text-right">
+              {privacyRisk ? <PrivacyRiskBadge level={privacyRisk.level} /> : <span className="font-medium">—</span>}
+            </dd>
+            {/* 이유 문장은 두 칸 전체 너비로 — 좁은 휴대폰 화면에서도 두 줄 이내로 들어가게 한다. */}
+            {privacyRisk ? (
+              <dd className="col-span-2 -mt-1 text-right text-xs font-normal text-muted-foreground">
+                <PrivacyRiskReasonText risk={privacyRisk} />
+              </dd>
+            ) : null}
           </dl>
-          <p className="mt-4 text-xs text-muted-foreground">{t("exifEmpty")}</p>
+          {/* 업로드 안내문은 사진이 올라가기 전에만 보여 준다(2026-12-03) — 값이 채워진 뒤에는 "업로드하면 보입니다"가 맞지 않는다. */}
+          {hasData ? null : <p className="mt-4 text-xs text-muted-foreground">{t("exifEmpty")}</p>}
         </div>
 
         {categories.length > 0 ? (

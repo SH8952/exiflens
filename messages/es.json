@@ -31,7 +31,7 @@
     "uploaderErrorTooLarge": "Este archivo es demasiado grande (máx. 200MB).",
     "uploaderErrorParse": "No se pudo leer el EXIF de esta foto. Puede que no contenga metadatos.",
     "exifSectionTitle": "Resumen EXIF",
-    "exifEmpty": "Sube una foto para ver cámara, velocidad de obturación, apertura, ISO, distancia focal y la fecha y hora de captura.",
+    "exifEmpty": "Sube una foto para ver cámara, velocidad de obturación, apertura, ISO, distancia focal y la fecha y hora de captura.",
     "exifExportTxt": "Exportar TXT",
     "exifExportCsv": "Exportar CSV",
     "exifExportJson": "Exportar JSON",
@@ -2522,7 +2522,10 @@
           "title": "Datos GPS en Fotos: Qué Revelan y Cómo Proteger tu Privacidad"
         }
       ]
-    }
+    },
+    "dropHint": "Arrastra las fotos aquí o haz clic para elegirlas",
+    "dropActive": "Suéltalas aquí",
+    "clearAll": "Restablecer"
   },
   "CropFactorCalculator": {
     "shareText": "{sensor} · {focal}mm → factor de recorte {crop}, equivalente a 35mm: {equivalent}",
@@ -4423,5 +4426,18 @@
     "bodyBlog": "Todas las fotos de este artículo las tomó Photographer SH, con los datos de disparo (EXIF) bajo cada foto.",
     "aboutLink": "Sobre el autor y lista completa de equipo →",
     "blogLink": "Más artículos del blog →"
+  },
+  "PrivacyRisk": {
+    "label": "Riesgo de exposición de privacidad",
+    "labelBefore": "Riesgo de exposición antes de borrar",
+    "low": "Bajo",
+    "medium": "Medio",
+    "high": "Alto",
+    "includes": "Incluye: {items}",
+    "gps": "coordenadas GPS",
+    "serial": "número de serie del equipo",
+    "owner": "nombre del fotógrafo o propietario",
+    "none": "No se encontraron coordenadas GPS, número de serie ni nombre de propietario",
+    "separator": ", "
   }
 }

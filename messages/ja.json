@@ -2522,7 +2522,10 @@
           "title": "写真に含まれるGPSデータ：何が分かってしまうのか、プライバシーを守る方法"
         }
       ]
-    }
+    },
+    "dropHint": "写真をここにドラッグするか、クリックして選択してください",
+    "dropActive": "ここにドロップしてください",
+    "clearAll": "リセット"
   },
   "CropFactorCalculator": {
     "shareText": "{sensor} · {focal}mm → クロップファクター {crop}、35mm換算 {equivalent}",
@@ -4423,5 +4426,18 @@
     "bodyBlog": "この記事の写真はすべてPhotographer SHが自分で撮影したもので、写真の下に撮影情報（EXIF）を載せています。",
     "aboutLink": "自己紹介と機材の一覧を見る →",
     "blogLink": "ブログ記事をもっと見る →"
+  },
+  "PrivacyRisk": {
+    "label": "プライバシー露出リスク",
+    "labelBefore": "削除前の露出リスク",
+    "low": "低",
+    "medium": "中",
+    "high": "高",
+    "includes": "含まれる情報:{items}",
+    "gps": "位置情報(GPS座標)",
+    "serial": "機器のシリアル番号",
+    "owner": "撮影者・所有者の名前",
+    "none": "位置情報・シリアル番号・所有者名は確認されませんでした",
+    "separator": "、"
   }
 }

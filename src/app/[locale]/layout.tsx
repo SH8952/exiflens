@@ -17,7 +17,7 @@ import "../globals.css";
 
 // 2026-11-13 Vercel 사용량 최적화: 모든 페이지가 공통으로 쓰는 클라이언트 번역만 브라우저로 전달한다.
 // (헤더·푸터·동의 배너·공유·오류 화면·가이드/블로그 공통 문구). 페이지별 도구 번역은 각 폴더의 layout.tsx 에서 추가한다.
-const LAYOUT_NAMESPACES = ["Consent", "ErrorPage", "Footer", "Guides", "Header", "Home", "Share"];
+const LAYOUT_NAMESPACES = ["Consent", "ErrorPage", "Footer", "Guides", "Header", "Home", "PrivacyRisk", "Share"];
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));

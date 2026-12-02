@@ -2527,7 +2527,10 @@
           "title": "GPS Data in Photos: What It Reveals and How to Protect Your Privacy"
         }
       ]
-    }
+    },
+    "dropHint": "Drag photos here, or click to choose them",
+    "dropActive": "Drop them here",
+    "clearAll": "Reset"
   },
   "CropFactorCalculator": {
     "shareText": "{sensor} · {focal}mm → crop factor {crop}, 35mm equivalent {equivalent}",
@@ -4428,5 +4431,18 @@
     "bodyBlog": "Every photo in this post was taken by Photographer SH, with the shooting data (EXIF) listed under each photo.",
     "aboutLink": "About the author and full gear list →",
     "blogLink": "More blog posts →"
+  },
+  "PrivacyRisk": {
+    "label": "Privacy exposure risk",
+    "labelBefore": "Exposure risk before removal",
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High",
+    "includes": "Contains: {items}",
+    "gps": "GPS coordinates",
+    "serial": "device serial number",
+    "owner": "photographer or owner name",
+    "none": "No GPS coordinates, serial number, or owner name found",
+    "separator": ", "
   }
 }

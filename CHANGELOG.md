@@ -1,3 +1,37 @@
+## 2026-12-03 — EXIF 제거 도구 목록 "초기화" 버튼 추가
+- 사진 목록 오른쪽 아래(고급 옵션 위)에 "초기화" 버튼 추가: 올라온 사진 목록을 확인창 없이 한 번에 비우고 결과 파일의 임시 주소(blob URL)도 해제. 목록이 비어 있으면 표시되지 않고, 제거 처리·ZIP 만드는 중에는 비활성화.
+- 문구 clearAll을 ko/en/ja/es(ExifRemover)에 추가.
+- 파일: src/components/exif-remover-card.tsx, messages ko/en/ja/es
+- 백업: _backups/remover-reset_*
+- 미푸시 상태.
+
+## 2026-12-03 — EXIF 제거 도구 업로드 영역에 끌어다 놓기 추가
+- 기존 "파일 선택" 입력창을 홈 뷰어와 같은 점선 업로드 영역으로 교체: 사진을 끌어다 놓아도 되고(여러 장 동시 가능), 클릭해서 여러 장을 선택해도 됨. 기존 분석·위험도 배지·제거 처리 흐름과 20장 제한은 그대로.
+- 끌어 놓은 파일은 클릭 선택과 같은 경로(handleFilesAdded)로 처리되어 JPEG·PNG·WebP 외 형식은 기존처럼 "지원하지 않음"으로 표시. 안내 문구 dropHint·dropActive를 ko/en/ja/es에 추가.
+- 파일: src/components/exif-remover-card.tsx, messages ko/en/ja/es (ExifRemover)
+- 백업: _backups/remover-dropzone_*
+- 미푸시 상태.
+
+## 2026-12-03 — 개발자 전용 PC/모바일 전환 버튼을 상단 헤더로 이동
+- 푸터(방문자 수 옆)에 있던 버튼을 헤더의 라이트/다크 버튼 오른쪽으로 이동(넓은 화면·좁은 화면 두 자리). 버튼은 스마트폰 그림만, 모바일 미리보기 안의 "PC (Esc)" 버튼은 모니터 그림만 표시(설명은 마우스 올리면 나오는 툴팁). 모바일 (DEV) 글자 삭제.
+- `npm run dev`에서만 표시되고 운영 빌드에서는 아무것도 그려지지 않음(동작 변화 없음). 모바일 미리보기 안에서는 계속 숨김.
+- 파일: dev-viewport-toggle.tsx, site-header.tsx, site-footer.tsx
+- 후속: 점선 테두리 삭제, 라이트/다크 버튼과의 간격을 좁힘(넓은 화면 -ml-3, 좁은 화면 -ml-2).
+- 백업: _backups/dev-viewport-move_*, _backups/dev-viewport-style_*
+- 미푸시 상태.
+
+## 2026-12-03 — 개인정보 노출 위험 등급(낮음 녹색·중간 주황·높음 빨강) 추가
+- 홈 "추출된 EXIF" 요약 탭 맨 아래 행에 "개인정보 노출 위험" 배지 + 이유 한 줄, EXIF 제거 도구 파일 줄에 처리 전 위험 배지(처리 후에는 "제거 전 노출 위험")를 표시. 새 주소는 생기지 않음(색인 요청 불필요).
+- 기준: GPS 좌표 있음=높음, GPS 없고 기기 일련번호 또는 촬영자·소유자 이름(OwnerName·Artist·XPAuthor) 있음=중간, 그 외=낮음. "없다"고 단정하지 않고 "확인되지 않았습니다"로 표기. GPS가 없으면 전체 메타데이터를 읽은 뒤에 표시(읽는 동안·읽지 못하면 "—").
+- 색은 글자와 함께 표시(색만으로 구분하지 않음), 라이트·다크 모드 대응. 브라우저 안 계산만 사용(외부 요청 없음).
+- 파일: src/lib/privacy-risk.ts(신규), src/components/privacy-risk-badge.tsx(신규), exif-panel.tsx, exif-remover-card.tsx, messages ko/en/ja/es(PrivacyRisk 네임스페이스 추가).
+- 검증: tsc·eslint 통과, 규칙 단위 점검(GPS/일련번호/소유자/없음/공백) 통과. 화면 확인은 localhost 필요.
+- 후속 수정: 새 번역 묶음 PrivacyRisk가 클라이언트 전달 목록에 없어 키 이름이 그대로 보이던 문제 → 루트 layout의 LAYOUT_NAMESPACES와 tools/exif-remover/layout.tsx 전달 목록에 PrivacyRisk 추가.
+- 레이아웃 수정: 휴대폰 폭에서 이유 문장이 3줄로 늘어나던 문제 → 이유 문장을 두 칸 전체 너비의 별도 줄로 옮김.
+- 추가 수정: ① 사진이 올라가 값이 표시된 뒤에는 "사진을 업로드하면 …" 안내문을 숨김(업로드 전에만 표시, 4개 언어). ② es 안내문에서 접속사 "y"가 줄 끝에 혼자 남던 줄바꿈 → "y hora" 사이를 줄바꿈 금지 공백으로 연결.
+- 백업: _backups/privacy-risk_20261202_170844, _backups/privacy-risk-ns_*, _backups/privacy-risk-layout_*, _backups/exif-empty-orphan_*
+- 미푸시 상태.
+
 ## 2026-12-02 — 도구 페이지 스페인어(es) 현지화 재작성 2회차-이미지 도구(6개) — 4개 언어 전체 완료
 - 대상(es): 이미지 용량 줄이기, 크기 조절, 형식 변환, 자르기·회전, 워터마크, 모자이크. `messages/es.json`의 `sections`·`faq`만 교체(컴포넌트 변경 없음).
 - ko/en/ja와 같은 구조를 스페인어 표현으로 현지화. 반복되던 "서버 업로드" 질문은 압축·모자이크만 FAQ로 유지하고 나머지는 강조 박스 한 문장으로 이동.

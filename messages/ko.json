@@ -2524,7 +2524,10 @@
           "title": "사진 속 GPS 데이터: 무엇을 드러내며 어떻게 프라이버시를 지킬까"
         }
       ]
-    }
+    },
+    "dropHint": "사진을 여기로 끌어다 놓거나 클릭해서 선택하세요",
+    "dropActive": "여기에 놓으세요",
+    "clearAll": "초기화"
   },
   "CropFactorCalculator": {
     "shareText": "{sensor} · {focal}mm → 크롭 팩터 {crop}, 35mm 환산 {equivalent}",
@@ -4425,5 +4428,18 @@
     "bodyBlog": "이 글에 실린 사진은 모두 Photographer SH가 직접 촬영했고, 사진 아래에 촬영 정보(EXIF)를 함께 적었습니다.",
     "aboutLink": "소개와 장비 전체 보기 →",
     "blogLink": "블로그 글 더 보기 →"
+  },
+  "PrivacyRisk": {
+    "label": "개인정보 노출 위험",
+    "labelBefore": "제거 전 노출 위험",
+    "low": "낮음",
+    "medium": "중간",
+    "high": "높음",
+    "includes": "포함된 정보: {items}",
+    "gps": "위치(GPS) 좌표",
+    "serial": "기기 일련번호",
+    "owner": "촬영자·소유자 이름",
+    "none": "위치 좌표·기기 일련번호·소유자 이름이 확인되지 않았습니다",
+    "separator": ", "
   }
 }
