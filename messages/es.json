@@ -1321,52 +1321,118 @@
     "faqTitle": "Preguntas frecuentes",
     "faq": [
       {
-        "question": "¿Qué es la distancia hiperfocal?",
-        "answer": "Es la distancia de enfoque que ofrece la máxima profundidad de campo para una distancia focal y apertura dadas: todo desde la mitad de esa distancia hasta el infinito se ve razonablemente nítido."
+        "question": "¿Dónde enfoco para que salgan nítidas una flor cercana y una montaña lejana?",
+        "answer": "Empieza cerca de la distancia hiperfocal. Con 24 mm y f/11 en full frame son unos 1,77 m, y todo desde unos 0,89 m hasta el infinito queda aceptablemente nítido. Si la flor está más cerca, cierra más el diafragma o plantéate el apilado de enfoque."
       },
       {
-        "question": "¿Por qué el tamaño del sensor afecta el resultado?",
-        "answer": "Los sensores más pequeños necesitan un círculo de confusión menor para verse igual de nítidos al mismo tamaño de visualización, lo que cambia la profundidad de campo para la misma distancia focal y apertura."
+        "question": "¿Qué es lo más eficaz para desenfocar más el fondo?",
+        "answer": "Acercarte al sujeto y mantener el fondo lejos. Después abre el diafragma y, si el encuadre lo permite, usa una focal más larga. A 3 m, un 50 mm f/2.8 da unos 60 cm de profundidad, mientras que un 85 mm f/2.8 da solo unos 20 cm."
       },
       {
-        "question": "¿Es exacto para mi cámara?",
-        "answer": "Es una aproximación cercana y estándar en la industria. Para trabajos críticos, trata los resultados como punto de partida y no como una garantía exacta."
+        "question": "¿Desde dónde se mide la distancia al sujeto?",
+        "answer": "Desde el sensor (plano focal) dentro de la cámara, no desde la parte delantera del objetivo. A distancias cortas, unos pocos centímetros cambian mucho el resultado."
+      },
+      {
+        "question": "¿Debo introducir la focal equivalente en una cámara de sensor recortado?",
+        "answer": "No. Introduce la focal real marcada en el objetivo y elige el sensor APS-C o Micro Cuatro Tercios. Usar la equivalente aplicaría el factor de recorte dos veces y falsearía el resultado."
       }
     ],
     "exampleLeftAlt": "Foto enfocada en un sujeto cercano con poca profundidad de campo",
     "exampleRightAlt": "Foto enfocada en un sujeto lejano con gran profundidad de campo",
     "sections": [
       {
-        "heading": "Cómo funciona el cálculo",
+        "heading": "Cómo leer el resultado en escenas reales",
         "body": [
-          "La calculadora halla primero la distancia hiperfocal, H = f²/(N·c) + f, donde f es la distancia focal, N el número f y c el círculo de confusión que depende del tamaño del sensor. Para una distancia al sujeto s calcula después el límite cercano Dn = H·s/(H+(s−f)) y el límite lejano Df = H·s/(H−(s−f)); la diferencia es la profundidad de campo total.",
-          "Cuando la distancia al sujeto alcanza o supera la hiperfocal, el límite lejano se muestra como infinito. Introduce la distancia desde el sensor de la cámara (plano focal) hasta el sujeto."
-        ]
+          "Todas las cifras de abajo son para un sensor full frame (círculo de confusión de 0,03 mm). Si introduces los mismos valores en la calculadora, obtendrás exactamente estos resultados."
+        ],
+        "table": {
+          "headers": [
+            "Escena",
+            "Condiciones",
+            "Zona nítida",
+            "Anchura"
+          ],
+          "rows": [
+            [
+              "Retrato",
+              "85 mm f/1.8, a 3 m",
+              "aprox. 2,94–3,07 m",
+              "aprox. 13 cm"
+            ],
+            [
+              "Paisaje",
+              "24 mm f/11, a 1,77 m (hiperfocal)",
+              "aprox. 0,89 m hasta el infinito",
+              "hasta el infinito"
+            ],
+            [
+              "Calle",
+              "35 mm f/8, a 3 m",
+              "aprox. 1,90–7,09 m",
+              "aprox. 5,2 m"
+            ]
+          ]
+        },
+        "note": "En un retrato, enfocar a los ojos ya puede dejar la punta de la nariz o las orejas fuera de la zona nítida. La gran anchura de la escena de calle es la razón por la que funciona el enfoque por zonas: fijas la distancia una vez y sigues caminando."
       },
       {
-        "heading": "Ejemplos con números",
-        "list": [
-          "En formato completo (círculo de confusión 0,03 mm), un objetivo de 50 mm a f/1.8 enfocado a 2 m tiene una distancia hiperfocal de unos 46,3 m. La zona nítida va de unos 1,92 m a 2,09 m, una profundidad de campo total de solo unos 17 cm.",
-          "Un 85 mm a f/1.8 con un retrato a 3 m da aproximadamente de 2,94 m a 3,07 m (unos 13 cm). Por eso hay que colocar el enfoque con precisión en los ojos.",
-          "Un 24 mm a f/11 enfocado a 3 m tiene una hiperfocal de unos 1,77 m, así que el límite lejano es infinito y el cercano, de unos 1,12 m. Todo, de 1,12 m al infinito, queda nítido.",
-          "Con los mismos 50 mm, f/8 y 2 m, el formato completo da de unos 1,69 m a 2,46 m (unos 77 cm), mientras que Micro Cuatro Tercios (círculo de confusión 0,015 mm) da de unos 1,83 m a 2,21 m (unos 38 cm). El tamaño del sensor cambia el resultado."
-        ]
-      },
-      {
-        "heading": "Cuándo usarla",
+        "heading": "Cambia un solo valor cada vez",
         "body": [
-          "En paisaje, sirve para saber dónde enfocar para que una flor cercana y una montaña lejana salgan nítidas. En retrato, para valorar cuánto abrir el diafragma y lograr suficiente desenfoque de fondo. Antes de comprar un objetivo, también puedes comparar con números la profundidad de campo de f/1.4 y f/2.8 con el mismo ángulo de visión."
+          "Partimos de un 50 mm full frame a f/2.8 enfocado a 3 m, que da unos 2,73–3,33 m (alrededor de 60 cm de profundidad). Esto es lo que ocurre al cambiar un único valor."
+        ],
+        "table": {
+          "headers": [
+            "Cambio",
+            "Zona nítida",
+            "Anchura",
+            "Respecto a la base"
+          ],
+          "rows": [
+            [
+              "Base (50 mm, f/2.8, 3 m)",
+              "2,73–3,33 m",
+              "aprox. 60 cm",
+              "-"
+            ],
+            [
+              "Cerrar a f/5.6",
+              "2,51–3,74 m",
+              "aprox. 1,23 m",
+              "aprox. el doble"
+            ],
+            [
+              "Subir la distancia a 6 m",
+              "5,00–7,50 m",
+              "aprox. 2,49 m",
+              "aprox. 4 veces"
+            ],
+            [
+              "Pasar a 85 mm",
+              "2,90–3,11 m",
+              "aprox. 20 cm",
+              "aprox. un tercio"
+            ]
+          ]
+        },
+        "list": [
+          "En este caso la distancia al sujeto pesó más, después el diafragma y por último la focal. Si quieres un fondo más desenfocado, acercarte al sujeto ayuda tanto como abrir el diafragma."
         ]
       },
       {
-        "heading": "Límites y errores frecuentes",
-        "list": [
-          "El círculo de confusión es un valor de referencia según las condiciones de visualización. Si imprimes en grande o amplías mucho, la zona realmente nítida puede ser más estrecha que la calculada.",
-          "Cerrar demasiado el diafragma suaviza toda la imagen por difracción. Llegar a f/22 para ganar profundidad de campo no siempre compensa.",
-          "El cálculo supone que el enfoque cae exactamente donde apuntaste. Con poca profundidad de campo, pequeños errores de autoenfoque cambian mucho el resultado.",
-          "Elegir un tamaño de sensor que no coincide con tu cámara desplaza el resultado. En una cámara de sensor recortado, comprueba antes el tamaño del sensor.",
-          "Introduce la distancia focal real impresa en el objetivo, no una equivalente."
+        "heading": "La convención que hay detrás de los números",
+        "body": [
+          "La profundidad de campo depende de lo que aceptemos como nítido. Esa convención es el círculo de confusión. Los valores por defecto son 0,03 mm para full frame, 0,02 mm para APS-C y 0,015 mm para Micro Cuatro Tercios, aproximadamente la diagonal del sensor dividida entre 1500.",
+          "Estos valores suponen un tamaño de copia o de pantalla estándar. Si haces una copia grande o revisas el archivo al 100 %, la zona que realmente se ve nítida será más estrecha que la calculada. Para trabajos importantes, cierra un poco más de lo que sugieren los números."
         ]
+      },
+      {
+        "heading": "Cuando el resultado no coincide con la realidad",
+        "list": [
+          "Introduce la focal real grabada en el objetivo, no la equivalente. En una cámara de sensor recortado, elige el tamaño de sensor correspondiente.",
+          "Mide la distancia al sujeto desde el sensor (plano focal), no desde la parte delantera del objetivo. La mayoría de cuerpos tienen una marca Φ en la parte superior que indica dónde está ese plano.",
+          "Un pequeño error de enfoque arruina las tomas con poca profundidad. A f/1.8, amplía la imagen en la pantalla trasera para comprobar el enfoque crítico."
+        ],
+        "note": "Cerrar hasta f/16–f/22 añade suavidad por difracción, así que más profundidad de campo calculada no siempre significa una foto más nítida."
       }
     ],
     "related": {
@@ -1410,52 +1476,135 @@
     "faqTitle": "Preguntas frecuentes",
     "faq": [
       {
-        "question": "¿Qué significa ‘un paso’?",
-        "answer": "Un paso es una duplicación o reducción a la mitad de la luz que llega al sensor: un clic completo en la mayoría de los diales de apertura, velocidad de obturación o ISO."
+        "question": "¿Por qué el diafragma cambia aproximadamente 1,41 y no 2 por paso?",
+        "answer": "Porque la luz que entra depende del área de la apertura, que crece con el cuadrado del diámetro. Para duplicar el área hay que multiplicar el diámetro por la raíz cuadrada de 2 (aprox. 1,41), y el número f cambia por ese mismo factor."
       },
       {
-        "question": "¿Por qué la apertura usa un factor de 2 en el cálculo?",
-        "answer": "La luz pasa por la abertura del objetivo, así que varía según el área, no el diámetro. Por eso el valor f debe cambiar más que la velocidad de obturación o el ISO para representar el mismo cambio de un paso."
+        "question": "Quiero congelar el movimiento pero la foto sale muy oscura. ¿Qué hago?",
+        "answer": "Compensa la velocidad más rápida abriendo el diafragma o subiendo el ISO. Si aun así no basta, añadir luz es la solución real."
       },
       {
-        "question": "¿Puedo congelar el movimiento sin cambiar la exposición?",
-        "answer": "Sí. Elige ‘Cambiar’ como Velocidad de obturación y selecciona una velocidad más rápida, luego elige Apertura o ISO para compensar, y la calculadora te dará el valor exacto que mantiene el mismo brillo."
+        "question": "¿En qué se diferencia de la compensación de exposición?",
+        "answer": "La compensación de exposición cambia lo clara que queda la imagen final. Esta calculadora mantiene el brillo igual y solo cambia la combinación de diafragma, velocidad e ISO que lo produce."
       }
     ],
     "exampleLeftAlt": "Foto de movimiento congelado tomada con una velocidad de obturación rápida",
     "exampleRightAlt": "Foto con desenfoque de movimiento tomada con una velocidad de obturación lenta",
     "sections": [
       {
-        "heading": "Cómo funciona el cálculo",
+        "heading": "Cómo se ve un paso de luz en la práctica",
         "body": [
-          "La exposición es la suma del brillo que producen la apertura, la velocidad de obturación y el ISO. La calculadora convierte los tres a la misma unidad, el stop. Duplicar el tiempo de obturación o el ISO suma un stop, mientras que la apertura depende del área del orificio, por lo que es inversamente proporcional al cuadrado del número f. Por eso pasar de f/4 a f/2.8 suma un stop.",
-          "Eliges un ajuste que quieres cambiar y otro con el que compensar. El tercero se mantiene en su valor base, y la calculadora halla el valor de compensación que mantiene el mismo brillo total."
-        ]
+          "La tabla muestra exposiciones equivalentes al moverte en pasos completos. La base es 1/125 s, f/5.6, ISO 400."
+        ],
+        "table": {
+          "headers": [
+            "Respecto a la base",
+            "Velocidad de obturación",
+            "Diafragma",
+            "ISO"
+          ],
+          "rows": [
+            [
+              "-2 pasos (más oscuro)",
+              "1/500",
+              "f/11",
+              "100"
+            ],
+            [
+              "-1 paso",
+              "1/250",
+              "f/8",
+              "200"
+            ],
+            [
+              "Base",
+              "1/125",
+              "f/5.6",
+              "400"
+            ],
+            [
+              "+1 paso",
+              "1/60",
+              "f/4",
+              "800"
+            ],
+            [
+              "+2 pasos (más claro)",
+              "1/30",
+              "f/2.8",
+              "1600"
+            ]
+          ]
+        },
+        "note": "Cada paso de diafragma multiplica el número f por aproximadamente 1,41 (la raíz cuadrada de 2), porque el área de la apertura depende del cuadrado de su diámetro."
       },
       {
-        "heading": "Ejemplos con números",
-        "list": [
-          "Desde una base de f/4, 1/125 s e ISO 400, subir la velocidad a 1/500 s para congelar el movimiento (2 stops) exige f/2 para compensar con la apertura, con el ISO fijo.",
-          "Desde la misma base, abrir a f/2 (2 stops) y compensar con la velocidad da 1/500 s. Coincide con el ejemplo anterior.",
-          "Desde la misma base, bajar el ISO a 100 (2 stops) manteniendo la apertura significa ralentizar el obturador a unos 1/31 s (aprox. 1/30 s) para el mismo brillo.",
-          "Desde f/8, 1/60 s e ISO 200, abrir a f/2.8 suma unos 3 stops, así que compensar con la velocidad con el ISO fijo da unos 1/490 s (aprox. 1/500 s)."
-        ]
+        "heading": "Situaciones habituales y el cambio correspondiente",
+        "table": {
+          "headers": [
+            "Situación",
+            "Exposición de partida",
+            "Qué quieres",
+            "Cómo mantener el brillo"
+          ],
+          "rows": [
+            [
+              "Congelar a un niño corriendo",
+              "1/125, f/8, ISO 100",
+              "1/1000 (3 pasos más rápido)",
+              "Abrir a f/2.8 (3 pasos) o subir a ISO 800"
+            ],
+            [
+              "Fondo más desenfocado",
+              "1/250, f/2.8, ISO 100",
+              "f/1.4 (2 pasos más de luz)",
+              "Usar 1/1000 (2 pasos más rápido)"
+            ],
+            [
+              "Interior con menos ruido",
+              "1/60, f/4, ISO 1600",
+              "ISO 400 (2 pasos más oscuro)",
+              "Usar 1/15, o abrir a f/2"
+            ]
+          ]
+        }
       },
       {
-        "heading": "Cuándo usarla",
+        "heading": "Lo que te cuesta cada lado del triángulo",
         "body": [
-          "Es más útil cuando ya conoces una exposición correcta y quieres cambiar un ajuste por una razón creativa, como más desenfoque de fondo o congelar el movimiento, sin cambiar el brillo. También es una buena forma de entender la relación entre los tres ajustes mientras practicas el modo manual."
+          "Muchas combinaciones dan el mismo brillo, pero no la misma fotografía. Decidir qué ajuste sacrificar primero es el centro de la exposición."
+        ],
+        "list": [
+          "Una velocidad más lenta desenfoca el movimiento y hace más probable la trepidación.",
+          "Un diafragma más abierto desenfoca el fondo y reduce el plano de enfoque, mientras que cerrar demasiado ablanda la imagen por difracción.",
+          "Un ISO más alto ilumina la imagen a cambio de más ruido."
         ]
       },
       {
-        "heading": "Límites y errores frecuentes",
-        "list": [
-          "Supone que tu exposición base ya es correcta. Si la base está desviada, el resultado se desvía en la misma medida.",
-          "Muchas cámaras usan pasos de 1/3 de stop, así que elige el ajuste disponible más cercano al valor calculado. Una pequeña diferencia suele no ser un problema.",
-          "En exposiciones muy largas, el fallo de reciprocidad puede oscurecer la imagen más de lo calculado, y esta calculadora no lo tiene en cuenta.",
-          "Cambiar la apertura cambia también la profundidad de campo, subir el ISO añade ruido y cambiar la velocidad modifica cómo se ve el movimiento. El mismo brillo no significa la misma foto.",
-          "No puedes elegir el mismo ajuste para el que cambias y para el que compensa."
-        ]
+        "heading": "Cómo leer la escala de tercios de paso",
+        "body": [
+          "La mayoría de cámaras ajusta en tercios de paso. Tres clics equivalen exactamente a un paso."
+        ],
+        "table": {
+          "headers": [
+            "Ajuste",
+            "Un paso en tercios"
+          ],
+          "rows": [
+            [
+              "Diafragma",
+              "f/2.8 → f/3.2 → f/3.5 → f/4"
+            ],
+            [
+              "ISO",
+              "100 → 125 → 160 → 200"
+            ],
+            [
+              "Obturación",
+              "1/125 → 1/160 → 1/200 → 1/250"
+            ]
+          ]
+        }
       }
     ],
     "related": {
@@ -1510,51 +1659,89 @@
     "faqTitle": "Preguntas frecuentes",
     "faq": [
       {
-        "question": "¿Cómo elijo un buen intervalo?",
-        "answer": "Depende de la velocidad con la que se mueva tu sujeto: las nubes y los atardeceres suelen funcionar bien entre 3 y 10 segundos, mientras que las escenas muy lentas (obras, crecimiento de plantas) pueden necesitar intervalos de varios minutos. Empieza por la duración de vídeo que quieras y deja que esta calculadora trabaje hacia atrás."
+        "question": "¿Cómo elijo el intervalo?",
+        "answer": "Según la velocidad del sujeto y la rapidez que quieras en el clip. Empieza con el valor más corto de la tabla, haz una prueba breve y ajusta."
       },
       {
-        "question": "¿Por qué mi vídeo sale más corto de lo esperado?",
-        "answer": "La duración del vídeo depende tanto del total de disparos como de la velocidad de fotogramas elegida: el mismo número de disparos se reproduce más rápido (y más corto) a 60fps que a 24fps."
+        "question": "¿Por qué mi clip es más corto de lo esperado?",
+        "answer": "La duración del clip es el número de fotogramas dividido entre los fotogramas por segundo. 720 fotos duran 30 segundos a 24 fps, pero solo 12 segundos a 60 fps, así que revisa antes la tasa de fotogramas."
       },
       {
-        "question": "¿Qué es un ángulo de obturación de 180° y por qué importa?",
-        "answer": "Es el estándar tradicional de la industria cinematográfica donde la velocidad de obturación es exactamente la mitad del intervalo entre fotogramas, lo que produce un desenfoque de movimiento que resulta natural a la vista. El resultado del ángulo de obturación de esta calculadora te indica cuán cerca están tus ajustes de ese aspecto."
+        "question": "¿Es un problema un ángulo de obturación bajo?",
+        "answer": "Depende del aspecto que busques. Para un movimiento nítido y a saltos, está bien. Si quieres que las nubes o el agua fluyan, alarga la exposición para subir la proporción."
+      },
+      {
+        "question": "¿Cómo subo el ángulo de obturación con luz de día?",
+        "answer": "Con luz intensa una exposición larga sobreexpone el fotograma, así que necesitas un filtro ND que reduzca la luz. Con un intervalo de 5 segundos, una exposición de 2,5 segundos da unos 180° y un resultado fluido."
+      },
+      {
+        "question": "¿De dónde sale el tamaño de archivo por defecto?",
+        "answer": "El valor por defecto es de 25 MB por fotograma, una estimación para archivos RAW de una cámara de alta resolución típica. Si conoces el tamaño real de tus archivos, introdúcelo para obtener una cifra más exacta."
       }
     ],
     "exampleLeftAlt": "Fotograma de time-lapse nocturno de larga exposición con estelas de estrellas",
     "exampleRightAlt": "Nubes en rápido movimiento captadas en una secuencia de time-lapse",
     "sections": [
       {
-        "heading": "Cómo funciona el cálculo",
+        "heading": "Planifica al revés, desde el clip final",
         "body": [
-          "El número de fotos es el tiempo de grabación dividido entre el intervalo. Conociendo dos de los tres valores se fija el tercero, y cuando introduces intervalo y duración el número de fotos se redondea hacia abajo. La duración del vídeo es el número de fotos dividido entre los fotogramas por segundo (fps), y el almacenamiento es número de fotos × tamaño de archivo por foto, dividido entre 1.024 para obtener GB.",
-          "El ángulo de obturación es tu velocidad de obturación dividida entre el intervalo. Una proporción del 100 % cuenta como 360°. Por debajo del 30 % se señala como entrecortado, del 30 al 70 % como una cantidad natural y cinematográfica, y por encima del 70 % como suave con mucho desenfoque de movimiento."
+          "Partir del vídeo que quieres elimina la mayoría de los errores de planificación."
+        ],
+        "steps": [
+          "Calcula el número de fotogramas: duración del clip por fotogramas por segundo. Un clip de 10 segundos a 24 fps necesita 240 fotos, y uno de 15 segundos a 30 fps necesita 450.",
+          "Elige el intervalo. Cuanto más rápido se mueve el sujeto, más corto debe ser. 240 fotos con un intervalo de 5 segundos son 1200 segundos, es decir, 20 minutos de toma.",
+          "Comprueba almacenamiento y batería. Si cada archivo pesa 25 MB, 240 fotos son unos 5,9 GB, y necesitas una batería que dure toda la sesión."
         ]
       },
       {
-        "heading": "Ejemplos con números",
-        "list": [
-          "Con los valores predeterminados, un intervalo de 5 s durante 60 minutos da 720 fotos y, a 24 fps, el vídeo dura 30 s. A 25 MB por foto, el almacenamiento es de unos 17,58 GB.",
-          "Una puesta de sol de 3 horas con un intervalo de 8 s son 1.350 fotos. A 30 fps son 45 s de vídeo y unos 32,96 GB a 25 MB por foto.",
-          "Para hacer un vídeo de 10 s a 24 fps necesitas 240 fotogramas. Si disparas durante 30 minutos (1.800 s), ajusta el intervalo a 7,5 s.",
-          "Con un intervalo de 5 s y un obturador de 1/50 s, la proporción es solo del 0,4 %, lo que resulta entrecortado. Con un intervalo de 2 s y un obturador de 1 s, la proporción es del 50 % (180°), una cantidad cinematográfica."
-        ]
-      },
-      {
-        "heading": "Cuándo usarla",
+        "heading": "Intervalos de partida según el sujeto",
         "body": [
-          "Es más útil cuando decides primero la duración del vídeo y calculas hacia atrás las fotos, el intervalo y el almacenamiento necesarios. También ayuda a probar distintos intervalos en escenas que cambian a distinta velocidad, como nubes y puestas de sol."
-        ]
+          "Son puntos de partida habituales, no reglas. Ajústalos a la velocidad real de tu escena."
+        ],
+        "table": {
+          "headers": [
+            "Sujeto",
+            "Intervalo para empezar"
+          ],
+          "rows": [
+            [
+              "Nubes que se mueven rápido",
+              "2–5 segundos"
+            ],
+            [
+              "Amanecer o atardecer",
+              "5–10 segundos"
+            ],
+            [
+              "Gente y tráfico en la ciudad",
+              "1–2 segundos"
+            ],
+            [
+              "Cielo nocturno",
+              "Tiempo de exposición + 1–3 segundos (unos 21–23 s para una exposición de 20 s)"
+            ],
+            [
+              "Flores que se abren, obras",
+              "De unos minutos a unas horas"
+            ]
+          ]
+        }
       },
       {
-        "heading": "Límites y errores frecuentes",
+        "heading": "Usar el ángulo de obturación para juzgar la fluidez",
+        "body": [
+          "La calculadora divide la velocidad de obturación entre el intervalo y multiplica por 360° para dar el ángulo de obturación. Por debajo del 30 % el resultado suele verse entrecortado, entre el 30 y el 70 % tiene un aspecto cinematográfico, y por encima del 70 % se ve fluido.",
+          "Por ejemplo, una exposición de 1/50 s cada 5 segundos es aproximadamente un 0,4 %, o unos 1,4°, así que el movimiento parecerá un estroboscopio. Si alargas la exposición a 2,5 segundos con el mismo intervalo, la proporción pasa al 50 % (180°) y el movimiento fluye."
+        ],
+        "note": "Con luz de día, exposiciones así de largas suelen requerir un filtro ND."
+      },
+      {
+        "heading": "Lista de comprobación en el campo",
         "list": [
-          "El intervalo tiene que ser mayor que el tiempo de exposición. Si es menor que tu velocidad de obturación, la cámara no puede seguir el ritmo.",
-          "La cámara también necesita tiempo para guardar cada foto, así que no ajustes el intervalo exactamente igual a la velocidad de obturación. Deja un margen.",
-          "Una escena que pasa de día a noche cambia mucho de brillo y, por tanto, también cambia la velocidad de obturación. Ten en cuenta que el ángulo de obturación se basa en una sola velocidad.",
-          "El almacenamiento es una estimación a partir del tamaño de archivo que introduces. Puede diferir de la realidad según la cámara y el formato.",
-          "Comprueba también que la batería y la tarjeta de memoria bastan para todo el tiempo de grabación."
+          "Fija la exposición en manual para evitar parpadeos entre fotogramas. Las escenas en las que la luz cambia mucho, como un amanecer, requieren un planteamiento aparte.",
+          "El intervalo debe ser mayor que el tiempo de exposición más el tiempo de escritura de la cámara. Si la exposición se acerca al intervalo, pueden saltarse fotos.",
+          "Prevé en torno a un 20 % más de almacenamiento del que indica la calculadora.",
+          "Fija el trípode y no toques el encuadre mientras dure la secuencia."
         ]
       }
     ],
@@ -1597,51 +1784,88 @@
     "faqTitle": "Preguntas frecuentes",
     "faq": [
       {
-        "question": "¿Por qué la regla del 500 y la regla NPF dan resultados distintos?",
-        "answer": "La regla del 500 solo tiene en cuenta la distancia focal y el factor de recorte. La regla NPF también considera tu apertura y el tamaño de píxel de tu cámara, por lo que dos cámaras con la misma distancia focal pero distinta resolución obtienen resultados NPF diferentes."
+        "question": "¿Qué es más exacto, la regla del 500 o la regla NPF?",
+        "answer": "Ambas son aproximaciones, pero la NPF tiene en cuenta el diafragma y el tamaño de píxel, así que se ajusta mejor a las cámaras actuales. Usa la regla del 500 para una estimación rápida y la NPF cuando quieras ser preciso."
       },
       {
-        "question": "¿En qué regla debería confiar más?",
-        "answer": "En general se considera que la regla NPF es más precisa, especialmente en cámaras modernas de alta resolución, ya que los píxeles más pequeños hacen visibles las estelas con tiempos de exposición más cortos de lo que asume la simple regla del 500."
+        "question": "¿Por qué el mismo objetivo da resultados distintos en cámaras distintas?",
+        "answer": "La NPF depende del tamaño de píxel. Los píxeles más pequeños (mayor resolución) muestran incluso un rastro corto de la estrella. Un 14 mm f/2.8 sale en unos 20 segundos con 24,2 MP y en unos 16 con 45 MP."
       },
       {
-        "question": "No sé el número exacto de megapíxeles de mi cámara, ¿qué hago?",
-        "answer": "Elige el preset de resolución más cercano al número real de megapíxeles de tu cámara; los modelos de ejemplo indicados pueden ayudarte a identificarlo."
+        "question": "¿Qué pasa si expongo más que el tiempo calculado?",
+        "answer": "Las estrellas pasan de puntos a líneas cortas. Puede que no se note al reducir la imagen para redes sociales, pero se ve en una copia grande."
       }
     ],
     "exampleLeftAlt": "Vía Láctea fotografiada con estrellas nítidas usando una exposición corta",
     "exampleRightAlt": "Foto del cielo nocturno mostrando estelas de estrellas por una exposición demasiado larga",
     "sections": [
       {
-        "heading": "Cómo funciona el cálculo",
+        "heading": "Las dos reglas, una al lado de la otra",
         "body": [
-          "La regla del 500 da el tiempo de exposición en segundos como 500 ÷ (distancia focal × factor de recorte). La regla NPF usa (35 × número f + 30 × paso de píxel en μm) ÷ distancia focal, por lo que tiene en cuenta tu apertura y el tamaño real de los píxeles del sensor.",
-          "El paso de píxel es el ancho del sensor dividido entre el número de píxeles horizontales, y ese número sale de los megapíxeles y la relación de aspecto. Cuanto más se acerquen los ajustes de tamaño de sensor y resolución a tu cámara, más cercano a la realidad será el resultado."
-        ]
+          "Estos valores usan las mismas fórmulas que la calculadora, para un sensor full frame con relación 3:2. El tamaño de píxel es de unos 6,0 μm con 24,2 MP, 5,1 μm con 33 MP y 4,4 μm con 45 MP."
+        ],
+        "table": {
+          "headers": [
+            "Objetivo",
+            "Resolución",
+            "Regla del 500",
+            "Regla NPF"
+          ],
+          "rows": [
+            [
+              "14 mm f/2.8",
+              "24,2 MP",
+              "aprox. 36 s",
+              "aprox. 20 s"
+            ],
+            [
+              "20 mm f/1.8",
+              "24,2 MP",
+              "25 s",
+              "aprox. 12 s"
+            ],
+            [
+              "14 mm f/2.8",
+              "45 MP",
+              "aprox. 36 s",
+              "aprox. 16 s"
+            ],
+            [
+              "24 mm f/1.4",
+              "33 MP",
+              "aprox. 21 s",
+              "aprox. 8 s"
+            ],
+            [
+              "35 mm f/1.8",
+              "45 MP",
+              "aprox. 14 s",
+              "aprox. 6 s"
+            ]
+          ]
+        }
       },
       {
-        "heading": "Ejemplos con números",
-        "list": [
-          "Formato completo, 24 mm f/2.8, unos 45 MP (paso de píxel de unos 4,4 μm): la regla del 500 da unos 21 s y la NPF unos 9,6 s. Cuanta más resolución, mayor es la diferencia.",
-          "El mismo objetivo en un cuerpo de formato completo de unos 24,2 MP (unos 6,0 μm) alarga el resultado NPF a unos 12 s. Menos megapíxeles significan píxeles mayores, así que una exposición algo más larga sigue siendo segura.",
-          "Formato completo, 14 mm f/2.8, unos 61 MP (unos 3,8 μm): regla del 500 unos 36 s, NPF unos 15 s.",
-          "APS-C (recorte 1,5), 16 mm f/2.8, unos 33 MP (unos 3,3 μm): regla del 500 unos 21 s, NPF unos 12 s."
-        ]
-      },
-      {
-        "heading": "Cuándo usarla",
+        "heading": "¿Qué cifra debe fijar tu exposición?",
         "body": [
-          "Antes de salir a fotografiar la Vía Láctea o las estrellas, calcula la exposición máxima para cada combinación de objetivo y cámara, y así no tendrás que hacer cuentas a oscuras en el lugar. Ver ambas reglas juntas también muestra cuál es más conservadora."
+          "Considera el valor NPF como el límite superior para estrellas puntuales. La regla del 500 es una estimación sencilla de una época de menor resolución, y en cámaras de muchos megapíxeles tiende a pasarse.",
+          "Si el tiempo NPF deja las estrellas demasiado tenues, sube el ISO para compensar. Si las estelas forman parte de la imagen, puedes superar el límite a propósito."
         ]
       },
       {
-        "heading": "Límites y errores frecuentes",
+        "heading": "Por qué importa la zona del cielo",
+        "body": [
+          "Las estrellas parecen moverse a distinta velocidad según hacia dónde apuntes. Se mueven más rápido cerca del ecuador celeste (en el hemisferio norte, hacia el sur y los horizontes este y oeste) y casi no se mueven cerca de los polos celestes (hacia la Polar)."
+        ],
+        "note": "La cifra de la calculadora es un límite prudente basado en la parte del cielo que se mueve más rápido. Si apuntas hacia la Polar, a menudo puedes exponer más que ese número y conservar estrellas puntuales."
+      },
+      {
+        "heading": "Errores fáciles de cometer",
         "list": [
-          "Ambas reglas estiman si las estrellas se ven como puntos a un tamaño de visualización normal. Si imprimes en grande o miras al 100 %, dispara más corto.",
-          "Las estimaciones suponen un cielo cercano al ecuador celeste. Las estrellas cerca del polo celeste, como las próximas a la Polar, se mueven más despacio y admiten exposiciones más largas, mientras que las cercanas al ecuador celeste dejan estela más rápido.",
-          "En una cámara de sensor recortado, introduce la distancia focal real; el factor de recorte se aplica mediante el tamaño de sensor que elijas. Introducir una distancia focal equivalente lo cuenta dos veces.",
-          "Una exposición más corta recoge menos luz. Cómo compensarlo con una apertura más abierta y un ISO más alto es otra decisión distinta.",
-          "Si no conoces tus megapíxeles exactos, elige el ajuste más cercano. Una pequeña diferencia apenas cambia el resultado."
+          "Introduce la focal real del objetivo, no una equivalente, y elige el tamaño de sensor que corresponda a tu cámara.",
+          "Elige el preajuste de megapíxeles más cercano. Con el mismo tamaño de sensor, más megapíxeles significa un límite más corto.",
+          "Enfoca una estrella brillante con la ampliación del live view y bloquea el enfoque en manual.",
+          "Pasarte un poco del límite no arruina la foto. Cuánto importa depende de lo grande que la veas o la imprimas."
         ]
       }
     ],
@@ -1696,52 +1920,122 @@
     "faqTitle": "Preguntas Frecuentes",
     "faq": [
       {
-        "question": "¿Cuántas tomas y con qué tamaño de paso debo hacer el horquillado?",
-        "answer": "Tres tomas a ±1 paso suelen ser suficientes para una escena normal. Para escenas de alto contraste, como contraluces o atardeceres, amplía el paso (±2 pasos) o añade más tomas (7 o 9) para cubrir un rango de brillo más amplio."
+        "question": "¿Cuántas fotos debo hacer?",
+        "answer": "Tres bastan si el contraste es moderado, y los contraluces o interiores con ventanas son más seguros con cinco a siete. Más fotos no siempre mejoran la fusión, y añaden tiempo de procesado y riesgo de fantasmas."
       },
       {
-        "question": "¿Debo variar la apertura, la velocidad de obturación o el ISO?",
-        "answer": "Para escenas estáticas con trípode (como paisajes), variar la velocidad de obturación es lo más común, ya que la profundidad de campo se mantiene igual en todas las tomas. Para fotos a pulso o escenas con movimiento, puede convenir variar el ISO en su lugar."
+        "question": "Mi cámara tiene bracketing automático. ¿Para qué usar esta calculadora?",
+        "answer": "Cada cámara limita el número de fotos y el rango del bracketing automático. Si necesitas un rango más amplio o quieres confirmar los ajustes a mano, calcular los valores de antemano deja claro el trabajo en el campo."
       },
       {
-        "question": "¿Por qué se muestra un tiempo total de disparo estimado?",
-        "answer": "El horquillado con exposiciones largas (por ejemplo, paisajes nocturnos) alarga el tiempo de cada toma, así que la secuencia completa puede tardar mucho más de lo esperado. Esto ayuda a planificar cuánto tiempo debe permanecer el trípode en posición, o cuánto puede cambiar la luz de la escena durante la secuencia."
+        "question": "¿Debo disparar en RAW o en JPEG?",
+        "answer": "El RAW guarda más información tonal, lo que da mejores fusiones y a menudo permite usar un rango de exposición menor. Si el almacenamiento lo permite, el RAW es la mejor opción."
+      },
+      {
+        "question": "¿Qué significa el rango total de brillo?",
+        "answer": "Muestra a qué distancia de tu base están la toma más clara y la más oscura. Cinco fotos a ±1 paso abarcan ±2 pasos, que son 4 pasos en total."
       }
     ],
     "exampleLeftAlt": "Una cámara montada en un trípode al aire libre, preparada para horquillado de exposición",
     "exampleRightAlt": "Una foto fusionada en HDR combinando varias tomas con distinta exposición",
     "sections": [
       {
-        "heading": "Cómo se construye la lista de bracketing",
+        "heading": "Cómo elegir el número de fotos y el paso",
         "body": [
-          "La calculadora coloca tu exposición base en el centro (0 EV) y añade fotogramas por encima y por debajo, separados por el paso que elijas. El número de fotogramas se limita a los impares 3, 5, 7 y 9 para que siempre exista un fotograma base, y los pasos son 1/3, 1/2, 1 o 2 stops.",
-          "Solo cambia uno de los tres parámetros (apertura, velocidad de obturación o ISO); los otros dos se mantienen en sus valores base. La velocidad de obturación y el ISO se duplican con cada stop, mientras que el número f cambia unas 1,41 veces (√2) por stop, pero en sentido contrario. Un fotograma más claro (+EV) usa una apertura más abierta, es decir, un número f menor."
-        ]
+          "La elección correcta depende de cuánto contraste tenga la escena. Estos son buenos puntos de partida."
+        ],
+        "table": {
+          "headers": [
+            "Escena",
+            "Fotos",
+            "Paso"
+          ],
+          "rows": [
+            [
+              "Poca diferencia entre cielo y suelo",
+              "3",
+              "±1 paso"
+            ],
+            [
+              "Atardecer o paisaje a contraluz",
+              "5",
+              "±1–2 pasos"
+            ],
+            [
+              "Interior con ventanas luminosas, contraste muy alto",
+              "7 o más",
+              "±2 pasos"
+            ],
+            [
+              "Mezcla más suave",
+              "Más fotos",
+              "1/3–1/2 paso"
+            ]
+          ]
+        }
       },
       {
-        "heading": "Ejemplos con números",
-        "list": [
-          "Exposición base de 1/125 s, f/8 e ISO 100 con bracketing de velocidad de obturación, 5 fotogramas a ±1 stop: los fotogramas son de unos 1/500 s, 1/250 s, 1/125 s, 1/62 s y 1/31 s. El rango total de brillo es de 4 stops y, con 1,5 s de margen por disparo, el tiempo total estimado es de unos 7,6 s.",
-          "En una escena nocturna con una base de 4 s, el mismo bracketing de 5 fotogramas da 1 s, 2 s, 4 s, 8 s y 16 s. Solo las exposiciones suman 31 s y, con el margen, el trípode debe permanecer inmóvil unos 38,5 s.",
-          "Si haces el bracketing de la apertura desde f/8, el fotograma de +1 stop es de unos f/5,7 y el de -1 stop, de unos f/11."
-        ]
-      },
-      {
-        "heading": "Cómo leer la guía de rango dinámico",
+        "heading": "Por qué hacer el bracketing solo con la velocidad",
         "body": [
-          "Un rango total de brillo inferior a 4 stops se clasifica como \"estándar\": la mayoría de las escenas caben en una sola exposición, así que el bracketing es opcional. De 4 a menos de 8 stops es \"alto contraste\", el rango en el que la fusión HDR ayuda, por ejemplo con un cielo brillante sobre un primer plano en sombra. Con 8 stops o más es \"muy amplio\", para escenas como siluetas a contraluz o una ventana luminosa en una habitación oscura, donde conviene considerar más fotogramas.",
-          "Estas categorías son reglas generales. Lo que realmente cabe en una sola toma depende del sensor de tu cámara y de si disparas en RAW."
+          "El bracketing normalmente se hace cambiando solo la velocidad de obturación. Cambiar el diafragma altera la profundidad de campo de una foto a otra y complica la fusión, y cambiar el ISO da un ruido distinto a cada toma.",
+          "Aun así, la calculadora permite hacerlo con el diafragma o el ISO para los casos en que no se puede ralentizar más el obturador, como un sujeto en movimiento, o en que tu cámara solo ofrece otro método de bracketing."
         ]
       },
       {
-        "heading": "Límites y errores frecuentes",
+        "heading": "Comprobar los números",
+        "body": [
+          "Es un bracketing de 7 fotos a ±2 pasos desde 1/125 s, f/8, ISO 100. El recorrido total es de 12 pasos."
+        ],
+        "table": {
+          "headers": [
+            "Respecto a la base",
+            "Velocidad de obturación"
+          ],
+          "rows": [
+            [
+              "-6 pasos",
+              "aprox. 1/8000 s"
+            ],
+            [
+              "-4 pasos",
+              "aprox. 1/2000 s"
+            ],
+            [
+              "-2 pasos",
+              "aprox. 1/500 s"
+            ],
+            [
+              "Base",
+              "1/125 s"
+            ],
+            [
+              "+2 pasos",
+              "aprox. 1/30 s"
+            ],
+            [
+              "+4 pasos",
+              "aprox. 1/8 s"
+            ],
+            [
+              "+6 pasos",
+              "aprox. 1/2 s"
+            ]
+          ]
+        },
         "list": [
-          "En escenas estáticas, como un paisaje, el bracketing de velocidad de obturación es la opción más segura. Cambiar la apertura cambia la profundidad de campo entre fotogramas, y cambiar el ISO cambia el ruido.",
-          "Incluso con trípode, las hojas movidas por el viento o las personas en movimiento pueden dejar fantasmas al fusionar las tomas. Cuantos más fotogramas, mayor es el riesgo.",
-          "El bracketing automático de exposición (AEB) de tu cámara admite un número de fotogramas y pasos que depende del modelo. Considera los resultados como una referencia y comprueba el rango real de ajustes.",
-          "En exposiciones largas, el fotograma más largo puede superar la velocidad de obturación máxima de tu cámara. En ese caso considera el modo bulb o un paso menor.",
-          "El margen predeterminado de 1,5 s por disparo es una estimación habitual. Si tu cámara vacía el búfer despacio, aumenta tú mismo el valor."
+          "Nueve fotos con pasos de 1/3 desde la misma base abarcan unos 2,7 pasos entre la toma más oscura y la más clara, lo que da una gradación tonal suave.",
+          "De noche, con una base de 4 segundos, cinco fotos a ±1 paso son 1, 2, 4, 8 y 16 segundos. Solo de exposición son 31 segundos, y unos 38,5 con una pequeña pausa entre disparos, durante los cuales el trípode no debe moverse."
         ]
+      },
+      {
+        "heading": "Orden de disparo y precauciones",
+        "steps": [
+          "Monta la cámara en un trípode, encuadra la escena y prepara un disparador remoto o el temporizador de 2 segundos.",
+          "Toma como base la lectura con medición promediada de toda la escena.",
+          "Dispara con el bracketing automático de exposición usando los valores de esta calculadora, y sigue cambiando la velocidad a mano si el rango de la cámara se queda corto.",
+          "Después, comprueba que no se haya movido nada, como personas o nubes."
+        ],
+        "note": "Las personas, las nubes y la hierba movida por el viento cambian de posición entre fotos y pueden dejar fantasmas en la imagen fusionada."
       }
     ],
     "related": {
@@ -1802,52 +2096,110 @@
     "faqTitle": "Preguntas Frecuentes",
     "faq": [
       {
-        "question": "¿De verdad necesito 300 DPI?",
-        "answer": "No siempre. 300 DPI es un estándar habitual para impresiones vistas de cerca (álbumes, fotos enmarcadas), pero los carteles o pancartas grandes vistos a distancia pueden verse igual de nítidos con unos 150 DPI. Cuanto mayor sea la distancia de visualización, menor DPI necesitas."
+        "question": "¿DPI y PPI son lo mismo?",
+        "answer": "Estrictamente, los DPI son la densidad de puntos que deposita una impresora y los PPI la densidad de píxeles de una imagen o pantalla. En la impresión de fotos se usan a menudo como sinónimos, y esta calculadora trabaja a partir del número de píxeles de la imagen."
       },
       {
-        "question": "Si mi resolución es demasiado baja, ¿siempre debo volver a fotografiar?",
-        "answer": "No. Si la diferencia es pequeña (un factor de ampliación de 1.3x o menos en la sección avanzada), un redimensionado normal suele bastar, y un upscaler con IA es una buena opción más allá de eso. Volver a fotografiar o elegir un tamaño de impresión menor solo vale la pena recomendarlo cuando el factor supera aproximadamente 2x."
+        "question": "¿Necesito siempre 300 DPI?",
+        "answer": "Es el objetivo habitual para copias que se ven de cerca. Las copias grandes vistas desde más lejos suelen verse bien a 150–200 DPI."
       },
       {
-        "question": "¿Cuál es la diferencia entre los tamaños de impresión fotográfica y tamaños de papel como A4?",
-        "answer": "Los tamaños de impresión fotográfica (4×6, 8×10, etc.) son los tamaños en pulgadas comunes en los laboratorios fotográficos, mientras que tamaños como A4/A3 son estándares ISO usados para impresión de oficina y general. Esta calculadora ofrece ambos como opciones predefinidas, además de una opción 'Personalizado' para cualquier otro tamaño."
+        "question": "¿Cómo calculo para una foto recortada?",
+        "answer": "Introduce las dimensiones en píxeles después del recorte. Si recortas a la mitad una foto de 6000×4000 y queda en 3000×2000, se imprime hasta unos 25,4×16,9 cm a 300 DPI."
+      },
+      {
+        "question": "¿Puedo imprimir fotos hechas con el móvil?",
+        "answer": "Sí. Una foto de 12 MP llega a unos 34×25 cm a 300 DPI. Las fotos hechas con zoom digital pueden tener, eso sí, una resolución real menor."
+      },
+      {
+        "question": "¿Qué debo comprobar antes de enviar archivos a un laboratorio de impresión?",
+        "answer": "Confirma el tamaño y la resolución que pide el laboratorio y usa esta calculadora para ver si tus píxeles bastan. No reduzcas el archivo más de lo necesario: enviarlo con resolución suficiente es lo más seguro."
       }
     ],
     "exampleLeftAlt": "Una foto impresa siendo examinada de cerca para revisar su nitidez",
     "exampleRightAlt": "Una impresora de gran formato produciendo una impresión fotográfica",
     "sections": [
       {
-        "heading": "Cómo funciona el cálculo",
+        "heading": "Cómo elegir los DPI",
         "body": [
-          "El tamaño máximo de impresión en pulgadas es el número de píxeles de tu foto dividido entre los DPI. El ancho y el alto se calculan por separado y se muestra también un valor en cm usando 2,54 cm por pulgada. Si ya tienes un tamaño de impresión objetivo, ancho y alto en pulgadas × DPI da los píxeles necesarios, y el producto de ambos son los megapíxeles requeridos.",
-          "El factor de ampliación de la sección avanzada es la raíz cuadrada de los megapíxeles requeridos divididos entre los megapíxeles actuales. Con 1 o menos no hace falta ampliar, hasta 1,3 es leve, hasta 2 es moderado y por encima de 2 es una carencia importante."
-        ]
+          "Los DPI dependen de la distancia de visión y del uso. Estas son pautas de uso común."
+        ],
+        "table": {
+          "headers": [
+            "DPI",
+            "Uso habitual"
+          ],
+          "rows": [
+            [
+              "300",
+              "Fotolibros, marcos pequeños y copias que se ven de cerca"
+            ],
+            [
+              "200–240",
+              "Copias enmarcadas medianas que se ven desde más lejos de un brazo"
+            ],
+            [
+              "Unos 150",
+              "Pósteres y lonas grandes que se ven desde lejos"
+            ]
+          ]
+        }
       },
       {
-        "heading": "Ejemplos con números",
-        "list": [
-          "Una foto de 6000×4000 px (unos 24 MP) se puede imprimir hasta unas 20,0×13,3 pulgadas (unos 50,8×33,9 cm) a 300 DPI, o unas 40,0×26,7 pulgadas a 150 DPI.",
-          "Una impresión de 8×10 pulgadas a 300 DPI necesita 2.400×3.000 px (7,2 MP), y un A4 (8,27×11,69 pulgadas) necesita unos 2.480×3.508 px (8,7 MP). Una foto de 24 MP tiene margen de sobra.",
-          "16×20 pulgadas necesita 4.800×6.000 px (28,8 MP), un factor de ampliación de unos 1,10 para una foto de 24 MP, y un A2 necesita unos 4.961×7.016 px (34,8 MP), unos 1,20. Ambos son leves, así que basta un reescalado normal.",
-          "20×30 pulgadas necesita 6.000×9.000 px (54 MP), unos 1,5, y un A1 necesita unos 7.016×9.933 px (69,7 MP), unos 1,7. En este rango un escalador con IA puede ayudar."
-        ]
-      },
-      {
-        "heading": "Cuándo usarla",
+        "heading": "Píxeles necesarios para tamaños de copia habituales",
         "body": [
-          "Úsala antes de encargar una impresión enmarcada, un álbum o un póster, para comprobar que la resolución de tu foto es suficiente. También es útil cuando te preguntas hasta qué tamaño puedes imprimir, o al elegir una cámara y estimar los megapíxeles que necesita un tamaño de impresión."
+          "Cifras calculadas a 300 DPI."
+        ],
+        "table": {
+          "headers": [
+            "Tamaño de copia",
+            "Píxeles necesarios",
+            "Megapíxeles"
+          ],
+          "rows": [
+            [
+              "10×15 cm",
+              "aprox. 1181×1772",
+              "aprox. 2,1 MP"
+            ],
+            [
+              "13×18 cm",
+              "aprox. 1535×2126",
+              "aprox. 3,3 MP"
+            ],
+            [
+              "20×25 cm",
+              "aprox. 2362×2953",
+              "aprox. 7,0 MP"
+            ],
+            [
+              "A4 (21×29,7 cm)",
+              "aprox. 2480×3508",
+              "aprox. 8,7 MP"
+            ],
+            [
+              "A3 (29,7×42 cm)",
+              "aprox. 3508×4961",
+              "aprox. 17,4 MP"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "¿Hasta qué tamaño se puede imprimir una foto del móvil o de la cámara?",
+        "body": [
+          "Una foto de 4000×3000 píxeles (12 MP) se imprime a unos 33,9×25,4 cm a 300 DPI y a unos 67,7×50,8 cm a 150 DPI. Una foto de móvil de 4032×3024 píxeles llega a unos 34,1×25,6 cm a 300 DPI.",
+          "Por tanto, 12 MP ya bastan para copias normales de hasta A4 o A3. El problema viene con ampliaciones fuertes o con fotos muy recortadas. Recalcula con el tamaño en píxeles después del recorte."
         ]
       },
       {
-        "heading": "Límites y errores frecuentes",
-        "list": [
-          "300 DPI es la referencia para impresiones que se miran de cerca. Los pósteres y lonas grandes vistos de lejos suelen verse nítidos a 150-200 DPI.",
-          "Si recortaste la foto, introduce el tamaño en píxeles tras el recorte. Introducir el tamaño original de la cámara indicará que puedes imprimir más grande de lo real.",
-          "En tamaños de impresión con otra relación de aspecto (por ejemplo, una foto 3:2 impresa en 4:5), los bordes se recortan, así que la composición real puede diferir del resultado calculado.",
-          "Quedarse corto de píxeles no siempre implica volver a disparar. Con 1,3× o menos, un reescalado normal suele bastar.",
-          "La calidad real de impresión también depende del equipo y el papel de la imprenta."
-        ]
+        "heading": "Cuando el resultado dice que te falta resolución",
+        "steps": [
+          "Comprueba el factor de ampliación. Hasta 1,3 veces, el reescalado normal suele bastar.",
+          "Hacia las 2 veces, un reescalador con IA puede ayudar, pero revisa siempre el resultado.",
+          "Si quien mira se sitúa lejos, recalcula a 150–200 DPI, que a menudo es la solución más realista."
+        ],
+        "note": "Cambiar el valor de DPI en las propiedades del archivo no añade píxeles. Lo que cuenta es el número real de píxeles."
       }
     ],
     "related": {
@@ -1901,52 +2253,105 @@
     "faqTitle": "Preguntas Frecuentes",
     "faq": [
       {
-        "question": "¿Debo calcular en base a RAW o JPEG?",
-        "answer": "Usa RAW si planeas editar mucho después, o JPEG si necesitas resultados listos para usar de inmediato. Si tu cámara guarda ambos formatos a la vez, suma los dos tamaños de archivo e ingresa ese total con la opción 'Personalizado'."
+        "question": "¿Por qué la calculadora trata 1 GB como 1000 MB?",
+        "answer": "Porque los fabricantes de tarjetas etiquetan la capacidad así, y la calculadora usa la misma base. Los sistemas operativos pueden informar en unidades de 1024, y por eso una tarjeta formateada puede verse algo más pequeña."
       },
       {
-        "question": "¿Cuántas copias de respaldo debo mantener?",
-        "answer": "Una regla común es tener al menos 2–3 copias totales incluyendo el original (por ejemplo: original de la cámara + disco externo + nube). Ingresar 1 en el campo avanzado 'Copias de Respaldo Adicionales' calcula el almacenamiento para 2 copias totales incluyendo el original."
+        "question": "¿Qué significa el ajuste de «copias de seguridad adicionales»?",
+        "answer": "Es el número de copias además de los originales. Un valor de 1 significa los originales más una copia, así que necesitas el doble de espacio."
       },
       {
-        "question": "¿Por qué el tiempo real de subida puede diferir de la estimación?",
-        "answer": "Esta calculadora asume que la velocidad de subida ingresada se mantiene constante todo el tiempo, lo cual es una estimación teórica. En la práctica, las subidas suelen tardar más debido a la congestión de red, las condiciones del Wi-Fi o la velocidad de procesamiento del propio servicio en la nube."
+        "question": "¿Qué diferencia hay entre Mbps y MB/s en la velocidad de subida?",
+        "answer": "Mbps son megabits por segundo y MB/s son megabytes por segundo. Un byte tiene 8 bits, así que 100 Mbps son unos 12,5 MB/s. La calculadora usa Mbps."
       }
     ],
     "exampleLeftAlt": "Varias tarjetas de memoria de cámara colocadas juntas",
     "exampleRightAlt": "Fotos siendo respaldadas en un disco duro externo",
     "sections": [
       {
-        "heading": "Cómo funciona el cálculo",
+        "heading": "Tres escenarios calculados",
         "body": [
-          "La cuenta es sencilla. El almacenamiento original en GB es el tamaño de archivo por foto (MB) × número de fotos ÷ 1.000, y el total es el original × (1 + copias de seguridad adicionales). Las tarjetas necesarias son el total dividido entre la capacidad de la tarjeta, redondeado hacia arriba. Usar 1 GB = 1.000 MB coincide con cómo etiquetan la capacidad los fabricantes.",
-          "Los tamaños predeterminados suponen una cámara de formato completo o APS-C de 24 a 45 MP: unos 8 MB para JPEG, 30 MB para RAW comprimido y 65 MB para RAW sin comprimir. Los tamaños reales dependen del sensor y de la escena, así que usa \"Personalizado\" si conoces el tamaño real."
-        ]
-      },
-      {
-        "heading": "Ejemplos con números",
+          "Estos ejemplos usan el tamaño por defecto de un RAW comprimido, de unos 30 MB."
+        ],
+        "table": {
+          "headers": [
+            "Situación",
+            "Fotos",
+            "Originales",
+            "Con una copia de seguridad"
+          ],
+          "rows": [
+            [
+              "Reportaje de boda",
+              "1200",
+              "36 GB",
+              "72 GB"
+            ],
+            [
+              "Viaje de una semana (250 al día)",
+              "1750",
+              "52,5 GB",
+              "105 GB"
+            ],
+            [
+              "Cinco días de salida fotográfica (300 al día)",
+              "1500",
+              "45 GB",
+              "90 GB"
+            ]
+          ]
+        },
         "list": [
-          "Disparar 300 fotos al día durante 5 días son 1.500 fotos. En RAW comprimido (30 MB), el original ocupa 45 GB; con una copia de seguridad adicional necesitas 90 GB, que cubre una tarjeta de 128 GB.",
-          "Las mismas 1.500 fotos en JPEG (8 MB) suman 12 GB, o 24 GB con copia. Solo cambiar el formato reduce el espacio a aproximadamente una cuarta parte.",
-          "En RAW sin comprimir (65 MB) el original ocupa 97,5 GB y 195 GB con copia, lo que requiere dos tarjetas de 128 GB.",
-          "Subir 90 GB (con copia incluida) a 100 Mbps tarda en teoría unas 2 horas (7.200 s). Con 195 GB son unas 4 horas y 20 minutos."
+          "Los 36 GB de la boda caben en una tarjeta de 64 GB, aunque es más seguro repartirlos en dos tarjetas.",
+          "Los 105 GB del viaje con copia necesitan dos tarjetas de 64 GB.",
+          "Subir esos 105 GB con una conexión de 50 Mbps tarda en teoría unas 4 horas y 40 minutos, o unas 2 horas y 20 minutos a 100 Mbps."
         ]
       },
       {
-        "heading": "Cuándo usarla",
+        "heading": "Una idea del tamaño de archivo por formato",
         "body": [
-          "Úsala antes de un viaje para decidir cuántas tarjetas llevar, para elegir el tamaño de un SSD externo o para estimar el espacio antes de una sesión que genera cientos de fotos de una vez, como un timelapse. El modo de fotos diarias encaja en viajes y proyectos donde disparas una cantidad parecida cada día."
+          "Los valores por defecto son representativos de cámaras de unos 24–45 megapíxeles. Los archivos crecen con la resolución y con las escenas ruidosas, así que, si puedes, introduce el tamaño medio de tus últimas fotos."
+        ],
+        "table": {
+          "headers": [
+            "Formato",
+            "Tamaño por defecto",
+            "Para 1500 fotos"
+          ],
+          "rows": [
+            [
+              "JPEG",
+              "aprox. 8 MB",
+              "12 GB"
+            ],
+            [
+              "RAW comprimido",
+              "aprox. 30 MB",
+              "45 GB"
+            ],
+            [
+              "RAW sin comprimir",
+              "aprox. 65 MB",
+              "97,5 GB"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Cuántas tarjetas llevar",
+        "list": [
+          "Suma un 20–30 % al total calculado. Las tarjetas formateadas muestran menos capacidad que la anunciada, y algunos días harás más fotos de las previstas.",
+          "Repartir las fotos en varias tarjetas limita el daño si una falla.",
+          "En un viaje, copiar cada noche las fotos del día a un SSD portátil o a un portátil es la copia de seguridad más segura."
         ]
       },
       {
-        "heading": "Límites y errores frecuentes",
+        "heading": "Lo que el cálculo no incluye",
         "list": [
-          "Si tu cámara guarda RAW y JPEG a la vez, suma ambos tamaños e introduce el total en \"Personalizado\". Calcular solo un formato puede dejarte corto.",
-          "El espacio utilizable es algo menor que la capacidad etiquetada, y llenar una tarjeta hasta el borde es arriesgado. Como indica la página, prevé entre un 10 y un 20 % más que la cifra calculada.",
-          "Las copias de seguridad son copias adicionales al original. Introducir 1 calcula para 2 copias en total, incluido el original.",
-          "El tiempo de subida es un valor teórico que supone que la velocidad indicada se mantiene. En la práctica puede tardar más según la red.",
-          "El vídeo no está incluido. Si también grabas vídeo, suma su espacio por separado."
-        ]
+          "El vídeo no está incluido. Ocupa mucho más por minuto y necesita su propia estimación.",
+          "Las exportaciones editadas en JPEG o TIFF, los archivos sidecar y los datos del catálogo necesitan espacio además de los originales."
+        ],
+        "note": "El tiempo de subida es una cifra teórica. Las conexiones reales suelen ser más lentas."
       }
     ],
     "related": {
@@ -2009,51 +2414,95 @@
     "faqTitle": "Preguntas Frecuentes",
     "faq": [
       {
-        "question": "¿De verdad mis fotos nunca se suben a ningún lado?",
-        "answer": "Correcto. Todo se ejecuta como JavaScript dentro de tu propio navegador — lee y reconstruye el archivo localmente sin ninguna solicitud de red. Puedes verificarlo tú mismo en la pestaña de Red de las herramientas de desarrollador de tu navegador."
+        "question": "¿Se suben mis fotos a un servidor?",
+        "answer": "No. Todo se ejecuta en tu navegador y tus fotos no se envían a ningún sitio."
       },
       {
-        "question": "¿Eliminar los metadatos reduce la calidad de la foto?",
-        "answer": "No. Esta herramienta no vuelve a comprimir la imagen en absoluto — solo recorta los rangos de bytes donde se almacenan los metadatos, dejando los datos de píxeles originales completamente intactos."
+        "question": "¿Eliminar los metadatos reduce la calidad de la imagen?",
+        "answer": "No. Los datos de píxeles no se vuelven a comprimir. Solo se quitan las secciones de metadatos a nivel de bytes."
       },
       {
-        "question": "Quiero eliminar solo los datos de GPS pero mantener la información de la cámara.",
-        "answer": "Activa la casilla 'Eliminar solo la ubicación GPS' en Opciones Avanzadas — para archivos JPEG, esto elimina solo las coordenadas GPS mientras deja intactos el modelo de cámara, el objetivo y la configuración de disparo."
+        "question": "¿Las redes sociales no quitan los datos de ubicación automáticamente?",
+        "answer": "El tratamiento varía según el servicio y puede cambiar, así que compruébalo antes de fiarte. Eliminar los datos tú mismo antes de subir es seguro sea cual sea la política de cada servicio."
+      },
+      {
+        "question": "¿Qué hago con el original?",
+        "answer": "Guárdalo aparte. Una vez eliminados los metadatos, no se pueden restaurar."
       }
     ],
     "exampleLeftAlt": "Un panel de metadatos de una foto mostrando la configuración de la cámara y la ubicación GPS",
     "exampleRightAlt": "Un archivo de foto limpio con todos los metadatos eliminados",
     "sections": [
       {
-        "heading": "Qué se elimina y cómo",
+        "heading": "Una rutina rápida antes de subir",
+        "steps": [
+          "Añade tus fotos y revisa la lista para ver cuáles contienen datos de la cámara o GPS.",
+          "Decide si basta con ocultar la ubicación o si quieres eliminar también los datos de la cámara y los ajustes.",
+          "Elige las opciones, ejecuta la herramienta y confirma el estado de terminado y los elementos eliminados.",
+          "Descarga los resultados y sube esos archivos, conservando los originales en un lugar seguro."
+        ]
+      },
+      {
+        "heading": "Qué se elimina según el formato",
         "body": [
-          "La herramienta no recomprime tu imagen. Recorta, a nivel de bytes, solo las partes del archivo que contienen metadatos y copia los datos de píxeles sin cambios, así que la calidad no varía en absoluto.",
-          "En JPEG elimina el segmento APP1 (EXIF y XMP), el segmento APP13 (IPTC) y los comentarios de texto (COM), y mantiene la cabecera JFIF y el perfil de color ICC para que los colores no cambien. En PNG elimina los fragmentos de texto (tEXt, zTXt, iTXt), el fragmento EXIF y el de hora de modificación (tIME). En WebP elimina los fragmentos EXIF y XMP."
-        ]
+          "La herramienta no vuelve a comprimir la imagen. Solo corta las regiones de metadatos, así que la calidad no cambia."
+        ],
+        "table": {
+          "headers": [
+            "Formato",
+            "Se elimina",
+            "Se conserva"
+          ],
+          "rows": [
+            [
+              "JPEG",
+              "EXIF y XMP (APP1), IPTC (APP13), comentarios de texto",
+              "Perfil de color ICC, cabecera JFIF"
+            ],
+            [
+              "PNG",
+              "Bloques de texto (tEXt, zTXt, iTXt), bloque EXIF, hora de modificación (tIME)",
+              "Datos de píxeles"
+            ],
+            [
+              "WebP",
+              "Bloques EXIF y XMP",
+              "Datos de píxeles"
+            ]
+          ]
+        }
       },
       {
-        "heading": "Cómo usarla y opciones",
+        "heading": "¿Eliminar todo o solo el GPS?",
+        "table": {
+          "headers": [
+            "Qué quieres",
+            "Opción sugerida"
+          ],
+          "rows": [
+            [
+              "Compartir en redes sociales o con desconocidos",
+              "Eliminar todo"
+            ],
+            [
+              "Mostrar cámara y ajustes pero ocultar la ubicación",
+              "Eliminar solo el GPS (solo JPEG)"
+            ],
+            [
+              "Conservar los datos de copyright (IPTC)",
+              "Desactivar la opción IPTC"
+            ]
+          ]
+        },
+        "note": "Algunos editores copian también los datos GPS a XMP, así que, para estar seguro de que la ubicación ha desaparecido, usa la eliminación completa."
+      },
+      {
+        "heading": "Qué puede seguir revelando información",
         "list": [
-          "Los formatos admitidos son JPEG, PNG y WebP. Puedes añadir varios archivos a la vez, procesarlos y descargarlos uno por uno o en un ZIP.",
-          "\"Eliminar solo la ubicación GPS\" borra únicamente las coordenadas GPS en JPEG y conserva el modelo de cámara, el objetivo y los ajustes de disparo. Algunas herramientas de edición copian también el GPS en XMP, así que para garantizar la eliminación de la ubicación desactiva esta opción y usa la eliminación completa.",
-          "\"Eliminar IPTC\" está activada por defecto. Desactívala si quieres que la información de derechos de autor siga unida a la foto.",
-          "Antes de procesar, la herramienta muestra si cada foto tiene información de cámara o GPS, para que veas qué se eliminará."
-        ]
-      },
-      {
-        "heading": "Cuándo usarla",
-        "body": [
-          "Úsala antes de publicar en redes sociales, en un blog o en un sitio de compraventa, para evitar que se filtre la ubicación de fotos tomadas cerca de tu casa. También es útil antes de enviar fotos a una web de stock o a un cliente, si quieres limpiar la información de equipo y ajustes."
-        ]
-      },
-      {
-        "heading": "Límites y errores frecuentes",
-        "list": [
-          "HEIC y TIFF no son compatibles. Convierte primero a JPEG las fotos HEIC del iPhone.",
-          "La herramienta no elimina lo que se ve en la imagen, como caras, carteles o matrículas. Solo elimina metadatos.",
-          "Algunas redes sociales eliminan los metadatos al subir, pero varía según el servicio, así que es más seguro eliminarlos tú antes.",
-          "Tu original queda intacto y descargas un archivo nuevo. Comprueba el resultado antes de borrar el original.",
-          "Todo ocurre en tu navegador y tus fotos nunca se envían a un servidor."
+          "Todo lo que se ve en la propia imagen, como carteles, nombres de calles, edificios y caras, permanece aunque elimines los metadatos.",
+          "Un nombre de archivo que contiene una fecha o un lugar sigue visible.",
+          "Las copias que ya hayas subido a otro sitio quedan fuera del alcance de esta herramienta.",
+          "Los formatos compatibles son JPEG, PNG y WebP. Convierte antes los demás formatos."
         ]
       }
     ],
@@ -2111,50 +2560,113 @@
     "faq": [
       {
         "question": "¿Cómo se calcula el factor de recorte?",
-        "answer": "Es la relación entre la diagonal del sensor y la diagonal de un sensor de fotograma completo (36×24mm, unos 43.3mm). Esto coincide de cerca con los factores de recorte que los fabricantes indican oficialmente (por ejemplo, 1.5x para APS-C, 2.0x para Micro Cuatro Tercios)."
+        "answer": "Es la diagonal de un sensor full frame (unos 43,3 mm) dividida entre la diagonal de tu sensor."
       },
       {
-        "question": "¿Qué muestra la opción avanzada de 'diagnóstico preciso de profundidad de campo'?",
-        "answer": "Calcula la distancia hiperfocal real, los límites cercano/lejano y la profundidad de campo total según el sensor, la distancia focal, la apertura y la distancia al sujeto que ingresaste. El valor del círculo de confusión utilizado es una aproximación estándar basada en la diagonal del sensor, por lo que los resultados reales pueden variar según el tamaño de impresión y la distancia de visualización."
+        "question": "¿La equivalencia hace que el objetivo sea más teleobjetivo?",
+        "answer": "El objetivo en sí no cambia. El sensor más pequeño registra solo el centro de la imagen, así que el mismo objetivo cubre un campo más estrecho y, por ángulo, se comporta más como un teleobjetivo."
       },
       {
-        "question": "¿Por qué la 'apertura equivalente' es diferente al comparar con otro sensor?",
-        "answer": "La profundidad de campo y el desenfoque de fondo dependen del diámetro físico real de la apertura del objetivo, no solo del número f. Cuando el campo de visión coincide entre distintos tamaños de sensor, el número f que produce la misma profundidad de campo aparente escala con la relación entre los factores de recorte de ambos sensores."
+        "question": "¿El diafragma equivalente afecta a la exposición?",
+        "answer": "No. El diafragma equivalente es una referencia para comparar el desenfoque de fondo. La exposición se sigue calculando con el número f real del objetivo."
+      },
+      {
+        "question": "¿Cuándo debo introducir el tamaño de sensor a mano?",
+        "answer": "Cuando tu sensor no está en los preajustes o conoces sus dimensiones exactas. Introduce el ancho y el alto en milímetros y se calcula el factor de recorte."
+      },
+      {
+        "question": "¿Cómo se ve un objetivo de 35 mm de full frame en un cuerpo APS-C?",
+        "answer": "La focal equivalente se alarga y el campo de visión se estrecha. Con esta calculadora son aprox. 54 mm en APS-C de Nikon y Sony y aprox. 56 mm en APS-C de Canon."
       }
     ],
     "exampleLeftAlt": "El mismo objetivo encuadrado en una cámara de fotograma completo",
     "exampleRightAlt": "El mismo objetivo encuadrado en una cámara de sensor recortado, mostrando un campo de visión más estrecho",
     "sections": [
       {
-        "heading": "Cómo funciona el cálculo",
+        "heading": "Focales equivalentes para sensores habituales",
         "body": [
-          "El factor de recorte es la diagonal de un sensor de formato completo (36×24 mm), de unos 43,3 mm, dividida entre la diagonal de tu sensor. La distancia focal equivalente es la distancia focal real por el factor de recorte, y el ángulo de visión es 2 × atan(dimensión del sensor ÷ (2 × distancia focal)), calculado por separado para el ancho y el alto.",
-          "En las opciones avanzadas, el sensor de comparación indica qué distancia focal da el mismo ángulo de visión: tu focal equivalente dividida entre el factor de recorte del sensor de comparación. La apertura equivalente multiplica tu número f por (tu factor de recorte ÷ el factor de recorte de comparación) para mostrar el número f que da una profundidad de campo similar con el mismo encuadre."
-        ]
+          "La calculadora usa un factor de recorte de 1,00 para full frame, de aprox. 1,61 para APS-C de Canon, de aprox. 1,53 para APS-C de Nikon, Sony y Fujifilm, de aprox. 2,00 para Micro Cuatro Tercios, de aprox. 2,73 para 1 pulgada y de aprox. 0,79 para formato medio."
+        ],
+        "table": {
+          "headers": [
+            "Sensor",
+            "Objetivo",
+            "Focal equivalente"
+          ],
+          "rows": [
+            [
+              "APS-C de Canon",
+              "35 mm",
+              "aprox. 56 mm"
+            ],
+            [
+              "APS-C de Nikon / Sony",
+              "50 mm",
+              "aprox. 77 mm (ángulo horizontal de aprox. 26,4°)"
+            ],
+            [
+              "Micro Cuatro Tercios",
+              "25 mm",
+              "aprox. 50 mm"
+            ],
+            [
+              "1 pulgada",
+              "9 mm",
+              "aprox. 25 mm"
+            ],
+            [
+              "Formato medio",
+              "80 mm",
+              "aprox. 63 mm"
+            ]
+          ]
+        }
       },
       {
-        "heading": "Ejemplos con números",
-        "list": [
-          "Los factores de recorte de los ajustes de sensor son: formato completo 1,00, APS-C de Canon aprox. 1,61, APS-C de Nikon/Sony/Fuji aprox. 1,53, Micro Cuatro Tercios aprox. 2,00, 1 pulgada aprox. 2,73 y medio formato aprox. 0,79. Coinciden con los 1,5×, 1,6× y 2× que suelen citar los fabricantes.",
-          "Un objetivo de 50 mm en una cámara APS-C de Nikon o Sony tiene una focal equivalente de unos 77 mm, con un ángulo de visión de unos 26,4° de ancho y 17,7° de alto. Los mismos 50 mm en formato completo dan unos 39,6° de ancho.",
-          "Un objetivo de 25 mm en Micro Cuatro Tercios equivale a unos 50 mm. Para lograr ese ángulo en APS-C (Nikon/Sony) necesitarías un objetivo de unos 33 mm.",
-          "Comparar un 25 mm f/1.8 de Micro Cuatro Tercios con el formato completo da una apertura equivalente de unos f/3,6, es decir, un desenfoque de fondo similar a f/3,6 en formato completo con el mismo encuadre."
-        ]
-      },
-      {
-        "heading": "Cuándo usarla",
+        "heading": "Igualar el encuadre entre sistemas",
         "body": [
-          "Úsala al cambiar a una cámara con otro tamaño de sensor o al comprar un objetivo, para saber qué distancia focal da tu ángulo de visión actual en otro sistema. También sirve para comprobar las focales equivalentes que aparecen en las descripciones de fotos de distintos sensores."
-        ]
+          "Si quieres el campo de visión de un 50 mm en full frame, esta es la focal que necesita cada sistema."
+        ],
+        "table": {
+          "headers": [
+            "Sistema",
+            "Focal necesaria"
+          ],
+          "rows": [
+            [
+              "Full frame",
+              "50 mm"
+            ],
+            [
+              "APS-C de Canon",
+              "aprox. 31 mm"
+            ],
+            [
+              "APS-C de Nikon / Sony / Fujifilm",
+              "aprox. 33 mm"
+            ],
+            [
+              "Micro Cuatro Tercios",
+              "25 mm"
+            ]
+          ]
+        }
       },
       {
-        "heading": "Límites y errores frecuentes",
+        "heading": "Campo de visión y profundidad de campo son cuestiones distintas",
+        "body": [
+          "La equivalencia es un número para comparar ángulos de visión. Los sensores más pequeños dan menos desenfoque de fondo con el mismo número f, así que la profundidad de campo se compara con un diafragma equivalente.",
+          "Por ejemplo, un 25 mm f/1.8 de Micro Cuatro Tercios da un ángulo de visión y un desenfoque de fondo similares a los de un 50 mm f/3.6 en full frame."
+        ],
+        "note": "La exposición (velocidad e ISO) no se convierte. Sigue dependiendo del f/1.8 real."
+      },
+      {
+        "heading": "Malentendidos frecuentes",
         "list": [
-          "El factor de recorte solo afecta al ángulo de visión. No cambia la distancia focal real del objetivo ni la exposición (número f, velocidad de obturación, ISO), así que tus ajustes de exposición siguen igual.",
-          "La apertura equivalente sirve para comparar profundidad de campo y desenfoque de fondo, no para la exposición. El mismo f/1.8 en un sensor más pequeño da más profundidad de campo.",
-          "No confundas la distancia focal impresa en el objetivo con la focal equivalente. Las calculadoras de profundidad de campo y de astrofotografía necesitan la focal real.",
-          "El APS-C de Canon y el de otras marcas difieren un poco en tamaño, por lo que sus factores de recorte son 1,61 y 1,53.",
-          "Los resultados son aproximaciones de fórmulas estándar y pueden diferir algo de la distorsión real del objetivo o de las especificaciones publicadas por el fabricante."
+          "La focal grabada en un objetivo no cambia. El valor equivalente solo dice «en full frame, este ángulo necesitaría aproximadamente esta focal».",
+          "Un objetivo de full frame en un cuerpo APS-C usa solo la parte central del círculo de imagen, así que el campo de visión se estrecha.",
+          "Los factores de recorte son aproximaciones, porque los fabricantes no usan valores idénticos. Introduce el tamaño exacto de tu sensor para un resultado más preciso.",
+          "La perspectiva depende de dónde te colocas, no del objetivo."
         ]
       }
     ],
@@ -2202,51 +2714,80 @@
     "faqTitle": "Preguntas frecuentes",
     "faq": [
       {
-        "question": "¿En qué se diferencia de la calculadora de profundidad de campo de valor único?",
-        "answer": "Usa exactamente las mismas fórmulas, pero muestra la distancia hiperfocal de cada diafragma estándar, y los límites cercano/lejano de cada distancia preestablecida, en forma de tabla en vez de un resultado a la vez."
+        "question": "¿Por qué todo queda nítido hasta el infinito al enfocar a la distancia hiperfocal?",
+        "answer": "Enfocar ahí lleva el límite lejano hasta el infinito, mientras que el límite cercano cae a la mitad de esa distancia. Es el punto que cubre el infinito y llega lo más cerca posible."
       },
       {
-        "question": "¿Por qué la tabla hiperfocal no necesita una distancia al sujeto?",
-        "answer": "La distancia hiperfocal depende solo de la distancia focal, el diafragma y el tamaño del sensor (mediante el círculo de confusión), no de a qué distancia esté tu sujeto."
+        "question": "¿Por qué la distancia hiperfocal es mayor con un sensor más pequeño?",
+        "answer": "Un sensor más pequeño tiene un círculo de confusión menor, así que el criterio de lo que se considera nítido es más estricto con la misma focal y diafragma."
       },
       {
-        "question": "¿Puedo usar un tamaño de sensor personalizado?",
-        "answer": "Sí — elige \"Personalizado\" en Tamaño del sensor e introduce tu propio valor de círculo de confusión en milímetros."
+        "question": "¿Qué significa «infinito» en la tabla?",
+        "answer": "Que la distancia al sujeto es igual o mayor que la distancia hiperfocal, por lo que el límite lejano se calcula como infinito."
       }
     ],
     "exampleLeftAlt": "Foto de paisaje enfocada a la distancia hiperfocal, nítida desde el primer plano hasta el infinito",
     "exampleRightAlt": "Foto de paisaje enfocada demasiado cerca, dejando el fondo lejano desenfocado",
     "sections": [
       {
-        "heading": "Cómo leer la tabla hiperfocal",
+        "heading": "Usar las dos tablas en secuencia",
         "body": [
-          "La distancia hiperfocal es la distancia de enfoque que mantiene nítido todo hasta el infinito y, a la vez, acerca lo más posible el inicio de la zona nítida. Si enfocas ahí, la zona desde la mitad de esa distancia hasta el infinito queda dentro de una nitidez aceptable. Cada fila de la tabla indica esta distancia en metros para una apertura.",
-          "La fórmula es H = f² / (N × c) + f, donde f es la distancia focal, N el número f y c el círculo de confusión en milímetros. Una distancia focal más larga o una apertura más abierta alejan la distancia hiperfocal, y cerrar el diafragma la acerca."
-        ]
+          "Para paisajes, las tablas funcionan bien en este orden."
+        ],
+        "steps": [
+          "Busca en la tabla hiperfocal la distancia hiperfocal del diafragma que piensas usar.",
+          "En la tabla de profundidad de campo, comprueba el límite cercano cuando enfocas a esa distancia.",
+          "Mira si tu sujeto más cercano queda dentro de ese límite. Si no, cierra más el diafragma."
+        ],
+        "note": "Ejemplo: en full frame a 35 mm y f/11, la distancia hiperfocal es de unos 3,75 m. Enfoca ahí y todo desde unos 1,88 m hasta el infinito queda aceptablemente nítido."
       },
       {
-        "heading": "Ejemplos con números",
-        "list": [
-          "Fotograma completo, 24mm a f/8: la distancia hiperfocal es de unos 2,42 m. Si enfocas a 2,42 m, todo desde aproximadamente 1,2 m hasta el infinito sale con nitidez aceptable.",
-          "El tamaño del sensor importa con 35mm a f/8: unos 5,14 m en fotograma completo, pero unos 7,69 m en APS-C (con un círculo de confusión de 0,02 mm). Un sensor más pequeño admite un círculo de confusión menor, lo que aleja la distancia hiperfocal.",
-          "Fotograma completo, 50mm a f/2.8: unos 29,81 m. Si cierras el mismo objetivo a f/8, baja a unos 10,47 m."
-        ]
-      },
-      {
-        "heading": "Cómo leer la tabla de profundidad de campo",
+        "heading": "Cómo cambia la distancia hiperfocal con el diafragma",
         "body": [
-          "La tabla de profundidad de campo usa la apertura que elegiste arriba y muestra el límite cercano, el límite lejano y la profundidad total en nueve distancias, de 0,5 m a 100 m. Cuando la distancia al sujeto es igual o mayor que la hiperfocal, el límite lejano aparece como \"Infinito\".",
-          "Por ejemplo, con un 50mm en fotograma completo y un sujeto a 5 m, a f/8 queda nítido de unos 3,39 m a 9,49 m (unos 6,10 m en total), pero a f/2.8 solo de unos 4,29 m a 6,00 m (unos 1,71 m en total). Con un solo cambio de apertura a la misma distancia, la zona nítida cambia mucho."
+          "Valores para un objetivo de 24 mm en full frame. Cada paso que cierras acerca la distancia a alrededor del 70 % (1/√2) del valor anterior."
+        ],
+        "table": {
+          "headers": [
+            "Diafragma",
+            "Distancia hiperfocal"
+          ],
+          "rows": [
+            [
+              "f/4",
+              "aprox. 4,82 m"
+            ],
+            [
+              "f/5.6",
+              "aprox. 3,45 m"
+            ],
+            [
+              "f/8",
+              "aprox. 2,42 m"
+            ],
+            [
+              "f/11",
+              "aprox. 1,77 m"
+            ],
+            [
+              "f/16",
+              "aprox. 1,22 m"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "¿Tabla o calculadora de un solo valor?",
+        "body": [
+          "Usa estas tablas para comparar muchas condiciones antes de disparar. Usa la calculadora de profundidad de campo de un solo valor cuando quieras los límites cercano y lejano exactos del montaje que tienes delante. Ambas usan la misma fórmula."
         ]
       },
       {
-        "heading": "Límites y errores frecuentes",
+        "heading": "Antes de fiarte de la tabla",
         "list": [
-          "Los valores del círculo de confusión son aproximaciones habituales para cada tamaño de sensor. Si vas a imprimir en grande o a revisar la imagen al 100 %, elige \"Personalizado\" e introduce un valor menor para ser más conservador.",
-          "Al enfocar en la distancia hiperfocal, el límite cercano queda aproximadamente a la mitad de esa distancia. Si un primer plano muy cercano es importante, comprueba ese punto antes de disparar.",
-          "Cerrar demasiado el diafragma permite que la difracción suavice toda la imagen. La apertura más pequeña de la tabla no siempre es la mejor opción.",
-          "Son valores teóricos de referencia. El comportamiento del objetivo y la precisión real del enfoque varían, así que revisa ampliando las fotos importantes después de disparar."
-        ]
+          "El círculo de confusión es una aproximación para cada sensor. En una copia grande o con mucha ampliación, la zona realmente nítida será más estrecha que la de la tabla.",
+          "Introduce la focal real marcada en el objetivo y el tamaño de sensor correcto."
+        ],
+        "note": "Enfocar justo a la distancia hiperfocal funciona mejor cuando puedes juzgar bien las distancias. En la práctica, apuntar algo más allá de la distancia buscada es el hábito más seguro."
       }
     ],
     "related": {
