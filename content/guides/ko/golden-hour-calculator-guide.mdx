@@ -21,6 +21,8 @@ imageCreditUrl: "https://unsplash.com/@martinfranco?utm_source=ExifLens&utm_medi
 
 하루에는 이런 구간이 네 번 있습니다. 아침 블루아워, 아침 골든아워, (한낮), 저녁 골든아워, 저녁 블루아워 순서입니다. 이름과 달리 "한 시간"이 정확히 60분인 경우는 드물고, +6° 경계도 엄밀한 선이 아니라 사진가들 사이의 약속이므로 경계는 참고용으로 보시면 됩니다.
 
+골든아워에는 공식 정의가 없다는 점은 timeanddate의 [골든아워 설명](https://www.timeanddate.com/astronomy/golden-hour.html)에도 나와 있습니다. 블루아워 쪽 경계인 태양 고도 -6°는 시민박명(civil twilight)의 기준과 같고([timeanddate](https://www.timeanddate.com/astronomy/civil-twilight.html), [미국 기상청의 박명 구분](https://www.weather.gov/lmk/twilight-types)), 해가 진 뒤에도 한동안 하늘이 푸르게 남는 이유가 여기에 있습니다.
+
 ## 계산은 어떻게 이루어지나
 
 이 값을 정확히 구하려면 태양의 위치를 초 단위로 짚어내는 천문 공식이 필요합니다. 저희 계산기는 이를 위해 검증된 오픈소스 라이브러리 `suncalc`(BSD 라이선스, 장 뫼스의 천문 알고리즘 기반)를 사용합니다. 선택한 날짜와 좌표로부터 태양이 각 고도 경계를 지나는 정확한 순간을 구해 네 구간의 시작과 끝으로 보여 드립니다.

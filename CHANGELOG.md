@@ -1,3 +1,13 @@
+## 2026-12-02 — 한국어 가이드 12편 출처 보강: 실제 열리는 공식·표준·전문 자료만 글마다 다른 형식으로 삽입
+- 대상(필수 후보 13편 중 12편): color-space-srgb-vs-adobe-rgb, understanding-exif-iso-shutter-aperture, gps-data-in-photos-privacy, exif-remover-stock-photo-submission, image-stabilization-explained, diffraction-and-optimal-aperture, advanced-dof-diffraction-calculator-guide, golden-hour-calculator-guide, astro-calculator-npf-rule, print-resolution-calculator-poster, flash-guide-number-calculator-guide, understanding-dynamic-range.
+- 출처: ICC sRGB 등록부, Canon(EOS R1 설명서·인쇄 가이드·플래시 기초·손떨림 보정 FAQ), 미국 의회도서관 Exif 포맷 설명, Adobe Stock 기여자 도움말, DXOMARK(CIPA 해설), Cambridge in Colour 회절 해설, timeanddate·미국 기상청(박명), PetaPixel·Photography Life(NPF·다이나믹 레인지). 사용한 링크 20여 개를 모두 실제로 열어(HTTP 200) 내용을 확인한 것만 사용. 일부 Cambridge in Colour 페이지(동적범위·색공간·픽셀)는 열리지 않아 쓰지 않음.
+- 형식: 글마다 다르게(참고 인용 박스, 본문 문장 속 링크, 괄호 안내, 해설 문단 등).
+- 본문 정확도 수정 2건: 손떨림 보정 글의 CIPA 측정 설명을 "로봇 팔·테스터"에서 "진동 장치 위 촬영"으로 바로잡음(Canon 해설 기준), 스톡 글 메타 설명의 "공식 가이드라인이 전혀 언급하지 않음"(확인 불가 단정)을 완화.
+- 보류: exif-remover-social-media-privacy(플랫폼별 메타데이터 처리의 공식 출처를 찾지 못해 미삽입). 선택 후보 8편도 이번에는 미작업.
+- 검증: MDX 컴파일 12/12 통과. 전체 빌드는 이 환경(리눅스 VM, Mac용 node_modules)에서 불가 — 로컬에서 확인.
+- 백업: _backups/guide-sources-ko_20261202_135040
+- 미푸시 상태.
+
 ## 2026-12-02 — 셔터카운트 체커: 소니 A7M5(ILCE-7M5) 지원 추가 (ARW·카메라 JPEG, 기계식 셔터 한정)
 - 변경: `src/lib/shutter-count-checker.ts`에 소니 MakerNote 태그 0x9050(256바이트, 치환 암호) 복호 후 오프셋 0x000a의 3바이트 값을 기계식 셔터 횟수로 읽는 경로 추가. A7M5 외 소니 기종은 "미지원" 안내(`sonyModelUnsupported`).
 - 전자셔터(무음) 촬영분은 블록 앞 5바이트가 0이 아니고 값이 없어 숫자를 억지로 보여 주지 않고 안내(`sonyElectronicShutter`). `.arw` 업로드 허용, 결과 카드는 `reasonCode`로 4개 언어 안내 문구 표시, 지원 목록에 소니 항목 추가.
