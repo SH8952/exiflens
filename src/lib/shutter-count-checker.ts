@@ -187,11 +187,51 @@
  * every other fact this module relies on.
  */
 
+/**
+ * --- Sony (ILCE-7M5 "A7 V" verified; ILCE-1M2/7RM6/6700/7CM2/7CR/ILME-FX2 added on the same documented layout, NOT verified on real files; ARW + in-camera JPEG) ---
+ * Sony stores the shutter count in MakerNote tag 0x9050, a 256-byte block that
+ * is "enciphered" with a byte-substitution cipher — NOT real encryption: each
+ * plain byte b (2..0xF7) is stored as (b*b*b) mod 249, bytes 0, 1 and 0xF8..0xFF
+ * are stored unchanged, and the mapping is a bijection, so inverting it is a
+ * 256-entry lookup table (built below). exiftool.org's public Sony tag
+ * documentation is the source of the layout facts (the "Tag9050d" table, used
+ * by ILCE-1M2/6700/7CM2/7CR/7M5/7RM6): after deciphering, the unsigned 32-bit
+ * little-endian value at byte offset 0x0A, masked with 0x00FFFFFF, is the
+ * number of MECHANICAL shutter actuations. Electronic ("silent") shutter
+ * frames don't increase it, and for those frames the block has a different
+ * layout (its first five raw bytes are not all zero) that carries no count.
+ *
+ * Verified 2026-12-02 against real files from one ILCE-7M5 body: four ARW +
+ * four in-camera JPEG files (two consecutive mechanical-shutter frames, two
+ * electronic-shutter frames).
+ *   - mechanical frames: raw bytes 0..4 are zero; decoded counts 181 and 182 in
+ *     BOTH the ARW and the JPEG of each frame (difference exactly 1, ARW == JPEG);
+ *   - electronic frames: raw bytes 0..4 are not all zero, in two different
+ *     layouts; the same decode would produce meaningless numbers (0 and 65664),
+ *     so they're rejected instead of being shown.
+ * Container differences confirmed from the same files: the JPEG's MakerNote
+ * starts with the 12-byte "SONY DSC \0\0\0" header followed by the IFD, the
+ * ARW's MakerNote is the bare IFD; in both, IFD value offsets are relative to
+ * the start of the outer TIFF structure (`tiffStart`).
+ * Other Sony bodies (including the other Tag9050d models and every older body,
+ * which use different offsets, some firmware-dependent) have NOT been verified
+ * against real files and therefore return `{ supported: false }`.
+ */
+
 export type ShutterCountBrand = "nikon" | "canon" | "sony" | "fujifilm" | "olympus" | "panasonic" | "pentax" | "unknown";
 
+/** Machine-readable reason codes the UI can translate (the plain `reason` text is Korean-only). */
+export type ShutterCountReasonCode = "sonyElectronicShutter" | "sonyModelUnsupported";
+
 export type ShutterCountResult =
-  | { supported: true; brand: "nikon" | "canon"; shutterCount: number; cameraModel: string | null }
-  | { supported: false; brand: ShutterCountBrand; cameraModel: string | null; reason: string };
+  | { supported: true; brand: "nikon" | "canon" | "sony"; shutterCount: number; cameraModel: string | null }
+  | {
+      supported: false;
+      brand: ShutterCountBrand;
+      cameraModel: string | null;
+      reason: string;
+      reasonCode?: ShutterCountReasonCode;
+    };
 
 export class ShutterCountParseError extends Error {}
 
@@ -297,8 +337,11 @@ function unsupported(
   brand: ShutterCountBrand,
   cameraModel: string | null,
   reason: string,
+  reasonCode?: ShutterCountReasonCode,
 ): UnsupportedResult {
-  return { supported: false, brand, cameraModel, reason };
+  return reasonCode
+    ? { supported: false, brand, cameraModel, reason, reasonCode }
+    : { supported: false, brand, cameraModel, reason };
 }
 
 // ---------------------------------------------------------------------------
@@ -549,13 +592,103 @@ function parseCanonClassicShutterCount(
   return unsupported("canon", cameraModel, "이 캐논 모델은 아직 지원되지 않습니다.");
 }
 
+// ---------------------------------------------------------------------------
+// Sony (ILCE-7M5) — see the module doc comment's Sony section.
+// ---------------------------------------------------------------------------
+
+const SONY_MAKERNOTE_TAG_9050 = 0x9050;
+const SONY_TAG9050D_SHUTTER_COUNT_OFFSET = 0x000a;
+/** Sony models handled here: ILCE-7M5 verified on real files; the rest added on the same documented layout, unverified on real files. */
+const SONY_SUPPORTED_MODEL_PATTERN = /^(ILCE-(1M2|6700|7CM2|7CR|7M5|7RM6)|ILME-FX2)$/;
+/**
+ * Models whose Tag9050d block is only valid for mechanical-shutter frames (the
+ * public docs condition it on the first five raw bytes being zero). The other
+ * supported models are documented as always using this layout, so the check
+ * is not applied to them.
+ */
+const SONY_ZERO_HEADER_MODEL_PATTERN = /^ILCE-(1M2|7M5|7RM6)$/;
+
+/** Inverse of Sony's `(b*b*b) % 249` byte cipher: index = stored byte, value = plain byte. */
+const SONY_DECIPHER_TABLE: Uint8Array = (() => {
+  const table = new Uint8Array(256);
+  for (let b = 0; b < 256; b++) table[b] = b; // bytes 0, 1 and 0xF8..0xFF are not translated
+  for (let b = 2; b <= 0xf7; b++) table[(b * b * b) % 249] = b;
+  return table;
+})();
+
+function parseSonyShutterCount(
+  view: DataView,
+  tiffStart: number,
+  littleEndian: boolean,
+  makerNoteOffset: number,
+  cameraModel: string | null,
+): ShutterCountResult {
+  if (!SONY_SUPPORTED_MODEL_PATTERN.test((cameraModel ?? "").trim())) {
+    return unsupported(
+      "sony",
+      cameraModel,
+      "소니는 현재 A7M5, A1 II, A7R VI, A6700, A7C II, A7C R, FX2만 지원합니다.",
+      "sonyModelUnsupported",
+    );
+  }
+
+  // JPEG MakerNotes start with a 12-byte "SONY DSC \0\0\0" header; ARW's is the bare IFD.
+  if (makerNoteOffset + 14 > view.byteLength) {
+    return unsupported("sony", cameraModel, "MakerNote 데이터가 손상되었거나 잘려 있습니다.");
+  }
+  const signature = new TextDecoder("latin1").decode(
+    new Uint8Array(view.buffer, view.byteOffset + makerNoteOffset, 8),
+  );
+  const ifdOffset = signature === "SONY DSC" ? makerNoteOffset + 12 : makerNoteOffset;
+  if (ifdOffset + 2 > view.byteLength) {
+    return unsupported("sony", cameraModel, "MakerNote 데이터가 손상되었거나 잘려 있습니다.");
+  }
+
+  const entries = readIfdEntries(view, ifdOffset, littleEndian);
+  const block = findEntry(entries, SONY_MAKERNOTE_TAG_9050);
+  if (!block) {
+    return unsupported("sony", cameraModel, "이 파일에서 셔터카운트 값을 찾을 수 없습니다.");
+  }
+  const { offset, length } = readBlobLocation(view, block, tiffStart, littleEndian);
+  if (length < SONY_TAG9050D_SHUTTER_COUNT_OFFSET + 4 || offset < 0 || offset + length > view.byteLength) {
+    return unsupported("sony", cameraModel, "이 파일에서 셔터카운트 값을 찾을 수 없습니다.");
+  }
+
+  const bytes = new Uint8Array(view.buffer, view.byteOffset + offset, length);
+  // The mechanical-shutter layout always starts with five zero bytes. Anything
+  // else (electronic-shutter frames) has no count in this block — don't decode it.
+  const requireZeroHeader = SONY_ZERO_HEADER_MODEL_PATTERN.test((cameraModel ?? "").trim());
+  for (let i = 0; requireZeroHeader && i < 5; i++) {
+    if (bytes[i] !== 0) {
+      return unsupported(
+        "sony",
+        cameraModel,
+        "이 사진에는 셔터카운트가 기록되어 있지 않습니다. 전자셔터(무음) 촬영 사진에는 값이 없으니, 기계식 셔터로 촬영한 사진으로 다시 시도해 주세요.",
+        "sonyElectronicShutter",
+      );
+    }
+  }
+
+  const o = SONY_TAG9050D_SHUTTER_COUNT_OFFSET;
+  // Little-endian uint32, masked with 0x00FFFFFF = the low three deciphered bytes.
+  const count =
+    SONY_DECIPHER_TABLE[bytes[o]] |
+    (SONY_DECIPHER_TABLE[bytes[o + 1]] << 8) |
+    (SONY_DECIPHER_TABLE[bytes[o + 2]] << 16);
+  if (count === 0) {
+    return unsupported("sony", cameraModel, "이 파일에서 셔터카운트 값을 찾을 수 없습니다.");
+  }
+  return { supported: true, brand: "sony", shutterCount: count, cameraModel };
+}
+
 /**
  * Reads the shutter/actuation count from a supported camera file, entirely
  * client-side (the file's bytes never leave the browser). Supported today:
  * Nikon (NEF / in-camera JPEG); Canon EOS R5, R6, R6 Mark II, R7, R8, R10,
  * R50, R100, EOS RP, and PowerShot G5 X Mark II (CR3 only); and Canon's
  * original EOS-1D, EOS-1Ds, EOS-1D Mark II, EOS-1Ds Mark II, and EOS-1Ds
- * Mark II N (CR2/JPEG). Every other brand or model returns
+ * Mark II N (CR2/JPEG); and Sony ILCE-7M5 (ARW / in-camera JPEG, mechanical
+ * shutter frames only). Every other brand or model returns
  * `{ supported: false }` with an honest explanation — see the module doc
  * comment for why, and
  * `content/guides/<locale>/shutter-count-checker-guide.mdx` for the full
@@ -607,7 +740,7 @@ export async function checkShutterCount(file: File): Promise<ShutterCountResult>
   const cameraModel = modelEntry ? readAsciiValue(view, modelEntry, tiffStart, outerLE) : null;
   const brand = brandFromMake(make);
 
-  if (brand !== "nikon" && brand !== "canon") {
+  if (brand !== "nikon" && brand !== "canon" && brand !== "sony") {
     return unsupported(
       brand,
       cameraModel,
@@ -639,6 +772,10 @@ export async function checkShutterCount(file: File): Promise<ShutterCountResult>
     }
     const canonMakerNoteIfd = readIfdEntries(view, makerNoteOffset, outerLE);
     return parseCanonClassicShutterCount(view, tiffStart, outerLE, canonMakerNoteIfd, cameraModel);
+  }
+
+  if (brand === "sony") {
+    return parseSonyShutterCount(view, tiffStart, outerLE, makerNoteOffset, cameraModel);
   }
 
   if (makerNoteOffset + 10 > view.byteLength) {
@@ -673,5 +810,5 @@ export async function checkShutterCount(file: File): Promise<ShutterCountResult>
 }
 
 /** File extensions/MIME types this checker's UI accepts. */
-export const SHUTTER_COUNT_ACCEPTED_EXTENSIONS = [".nef", ".jpg", ".jpeg", ".cr3", ".cr2"];
-export const SHUTTER_COUNT_FILE_ACCEPT = "image/jpeg,.nef,.cr3,.cr2";
+export const SHUTTER_COUNT_ACCEPTED_EXTENSIONS = [".nef", ".jpg", ".jpeg", ".cr3", ".cr2", ".arw"];
+export const SHUTTER_COUNT_FILE_ACCEPT = "image/jpeg,.nef,.cr3,.cr2,.arw";

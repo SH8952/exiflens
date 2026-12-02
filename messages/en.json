@@ -2636,30 +2636,35 @@
   "ShutterCountChecker": {
     "cardTitle": "Shutter Count Checker",
     "privacyNote": "Your file is read entirely in your browser — it's never uploaded to any server.",
-    "uploadLabel": "Upload a NEF or JPEG file",
-    "uploadHint": "Drop a Nikon RAW (.NEF) file, a Canon RAW (.CR3 or classic .CR2) file, or an in-camera JPEG here, or click to choose one from your computer.",
+    "uploadLabel": "Upload a NEF, ARW, or JPEG file",
+    "uploadHint": "Drop a Nikon RAW (.NEF) file, a Canon RAW (.CR3 or classic .CR2) file, a Sony RAW (.ARW) file, or an in-camera JPEG here, or click to choose one from your computer.",
     "genericError": "Couldn't read this file. Try a different photo straight from the camera (not a screenshot or edited copy).",
+    "unsupportedFileType": "This file type isn't supported. Please upload a NEF, CR3, CR2, ARW, or JPEG file.",
     "fileLabel": "File",
     "cameraLabel": "Camera",
     "shutterCountLabel": "Shutter Count",
     "resetButton": "Check another file",
     "supportTableTitle": "Supported cameras",
     "supportNikon": "Nikon - NEF / in-camera JPEG (most DSLR and mirrorless bodies)",
-    "supportOthers": "Sony, Fujifilm, Olympus, Panasonic, Pentax - currently unsupported",
+    "supportOthers": "Other Sony bodies, Fujifilm, Olympus, Panasonic, Pentax - currently unsupported",
     "pageTitle": "Shutter Count Checker",
-    "pageDescription": "Find out how many shutter actuations your camera has recorded, directly from a NEF, CR3, or JPEG file — entirely in your browser. Currently supports Nikon, select Canon EOS R bodies, and Canon's original EOS-1D series.",
+    "pageDescription": "Find out how many shutter actuations your camera has recorded, directly from a NEF, CR3, ARW, or JPEG file — entirely in your browser. Currently supports Nikon, select Canon EOS R bodies, Canon's original EOS-1D series, and select Sony bodies.",
     "aboutTitle": "About shutter count",
-    "aboutBody": "Every camera's shutter (or, on many mirrorless bodies, the sensor's exposure count) is rated for a certain number of actuations before it's likely to need servicing. Manufacturers embed this running total in the file's metadata on many models, hidden inside a manufacturer-specific block that ordinary EXIF viewers don't parse. This tool reads that value directly out of the file's raw bytes: for Nikon cameras, from a documented, unencrypted field in the MakerNote; for Canon EOS R5, R6, R6 Mark II, R7, R8, R10, R50, R100, RP, and PowerShot G5 X Mark II (CR3 files), and for Canon's original EOS-1D, EOS-1Ds, EOS-1D Mark II, EOS-1Ds Mark II, and EOS-1Ds Mark II N (CR2/JPEG files), from a publicly documented location inside the file. This lets you check a used camera's shutter count yourself before buying it, or keep an eye on your own body's wear over time. It never sends your photo anywhere; everything happens in your browser.",
-    "disclaimer": "Shutter count support depends on the camera manufacturer and model. Some older or lower-end bodies never record this value at all, regardless of which tool you use. Canon's supported bodies (EOS R5/R6 and others, including the older EOS-1D series) rely on published camera data rather than verification against every individual unit and firmware version — if a count looks wrong, please let us know.",
+    "aboutBody": "Every camera's shutter (or, on many mirrorless bodies, the sensor's exposure count) is rated for a certain number of actuations before it's likely to need servicing. Manufacturers embed this running total in the file's metadata on many models, hidden inside a manufacturer-specific block that ordinary EXIF viewers don't parse. This tool reads that value directly out of the file's raw bytes: for Nikon cameras, from a documented, unencrypted field in the MakerNote; for Canon EOS R5, R6, R6 Mark II, R7, R8, R10, R50, R100, RP, and PowerShot G5 X Mark II (CR3 files), and for Canon's original EOS-1D, EOS-1Ds, EOS-1D Mark II, EOS-1Ds Mark II, and EOS-1Ds Mark II N (CR2/JPEG files), from a publicly documented location inside the file; and for the Sony A7M5, A1 II, A7R VI, A6700, A7C II, A7C R, and FX2 (ARW/JPEG files), by decoding a lightly obfuscated block that holds the count. This lets you check a used camera's shutter count yourself before buying it, or keep an eye on your own body's wear over time. It never sends your photo anywhere; everything happens in your browser.",
+    "disclaimer": "Shutter count support depends on the camera manufacturer and model. Some older or lower-end bodies never record this value at all, regardless of which tool you use. Canon's supported bodies (EOS R5/R6 and others, including the older EOS-1D series) rely on published camera data rather than verification against every individual unit and firmware version. The supported Sony bodies work for mechanical-shutter photos only. The A7M5 was verified against real files; the A1 II, A7R VI, A6700, A7C II, A7C R, and FX2 share the same documented format and were added on that basis, without real-file verification, and not every individual unit and firmware version has been checked — if a count looks wrong, please let us know.",
     "faqTitle": "Frequently Asked Questions",
     "faq": [
       {
-        "question": "Why does this only support Nikon and a few Canon models right now?",
-        "answer": "Nikon documents this field (ShutterCount) as a plain, unencrypted number inside its MakerNote block, which we've independently verified against real camera files. Canon publishes the storage location for a handful of EOS R bodies — the R5, R6, R6 Mark II, R7, R8, R10, R50, R100, and RP — so we support those too. Canon's original professional EOS-1D series (EOS-1D, EOS-1Ds, EOS-1D Mark II, EOS-1Ds Mark II, and EOS-1Ds Mark II N, CR2/JPEG) is documented the same way, so it's supported as well. Other manufacturers (Sony, Fujifilm, Olympus, Panasonic, Pentax) either don't store an equivalent value in the file at all, or store it in a way that varies by model and needs separate work per camera — we're expanding brand support gradually."
+        "question": "Why does this only support Nikon, a few Canon models, and select Sony bodies right now?",
+        "answer": "Nikon documents this field (ShutterCount) as a plain, unencrypted number inside its MakerNote block, which we've independently verified against real camera files. Canon publishes the storage location for a handful of EOS R bodies — the R5, R6, R6 Mark II, R7, R8, R10, R50, R100, and RP — so we support those too. Canon's original professional EOS-1D series (EOS-1D, EOS-1Ds, EOS-1D Mark II, EOS-1Ds Mark II, and EOS-1Ds Mark II N, CR2/JPEG) is documented the same way, so it's supported as well. For Sony we support the A7M5, A1 II, A7R VI, A6700, A7C II, A7C R, and FX2: the storage location is publicly documented and the value sits in a lightly obfuscated block that we decode. We verified this against real A7M5 ARW and JPEG files; the others use the same documented format and were added on that basis. Other Sony bodies and other manufacturers (Fujifilm, Olympus, Panasonic, Pentax) either don't store an equivalent value in the file at all, or store it in a way that varies by model and needs separate work per camera — we're expanding brand support gradually."
       },
       {
         "question": "Does this support Canon cameras?",
         "answer": "Yes, for a handful of models. Currently supported: the EOS R5, EOS R6, EOS R6 Mark II, EOS R7, EOS R8, EOS R10, EOS R50, EOS R100, and EOS RP (CR3 files only), plus Canon's original professional EOS-1D, EOS-1Ds, EOS-1D Mark II, EOS-1Ds Mark II, and EOS-1Ds Mark II N (CR2/JPEG files). Unlike Nikon, Canon stores this value at a different byte location for nearly every camera model, and a publicly documented location currently exists only for those fourteen bodies. Every other Canon camera, old or new (including the EOS-1D Mark III), isn't mapped."
+      },
+      {
+        "question": "Does it support Sony cameras?",
+        "answer": "Right now the Sony A7M5 (α7 V), A1 II, A7R VI, A6700, A7C II, A7C R, and FX2, for both ARW and in-camera JPEG files. The count only goes up for mechanical-shutter shots, so use a photo taken with the mechanical shutter. For the A7M5, A1 II, and A7R VI, electronic-shutter (silent) photos carry no value, and the tool says so instead of forcing a number. Only the A7M5 has been verified against real files; the others were added because they share its documented format. Other Sony bodies aren't supported yet."
       },
       {
         "question": "Does this work with JPEG files, or only RAW?",
@@ -2668,10 +2673,17 @@
       {
         "question": "Is my photo uploaded anywhere?",
         "answer": "No. The file is read and parsed entirely in your browser using JavaScript — it's never sent to any server, matching how every other tool on ExifLens handles your files."
+      },
+      {
+        "question": "Does resetting or formatting the camera change the shutter count?",
+        "answer": "No. The shutter count isn't a setting; it's a running tally of actuations kept inside the camera, so a settings reset or formatting the memory card doesn't normally clear it or send it back to zero. This tool doesn't connect to the body. It reads the value written into the photo file, which is the count at the moment that photo was taken, and photos re-saved in an editor or received through messengers and social apps may have it stripped. When buying used, ask for an original shot the same day."
       }
     ],
     "supportCanon": "Canon - EOS R5, EOS R6, EOS R6 Mark II, EOS R7, EOS R8, EOS R10, EOS R50, EOS R100, EOS RP, PowerShot G5 X Mark II (CR3 files only); EOS-1D, EOS-1Ds, EOS-1D Mark II, EOS-1Ds Mark II, EOS-1Ds Mark II N (CR2/JPEG files)",
     "supportCanonNote": "Every other Canon body, old or new (including the EOS-1D Mark III), isn't supported.",
+    "supportSony": "Sony - A7M5, A1 II, A7R VI, A6700, A7C II, A7C R, FX2 ARW / in-camera JPEG (mechanical-shutter photos only; only the A7M5 verified on a real body)",
+    "reasonSonyElectronicShutter": "This photo has no shutter count recorded. The A7M5, A1 II, and A7R VI don't record the value for electronic-shutter (silent) shots, so please try a photo taken with the mechanical shutter.",
+    "reasonSonyModelUnsupported": "For Sony, only the A7M5, A1 II, A7R VI, A6700, A7C II, A7C R, and FX2 are supported right now. Other Sony bodies aren't supported yet.",
     "exampleLeftAlt": "Close-up photo of a camera's shutter mechanism",
     "exampleRightAlt": "Photo of a used DSLR camera body being inspected before purchase",
     "sections": [
@@ -2679,15 +2691,15 @@
         "heading": "How it reads the value",
         "body": [
           "Many cameras record the shutter count in a manufacturer-specific area inside the photo file, called the MakerNote. Ordinary EXIF viewers do not interpret that area, so the value stays hidden, but this tool reads the file's raw bytes and finds it directly.",
-          "For Nikon it reads the unencrypted shutter count field inside the MakerNote. For Canon it reads a publicly documented storage location in CR3 files from the EOS R5, R6, R6 Mark II, R7, R8, R10, R50, R100 and RP, and in CR2/JPEG files from the original EOS-1D, 1Ds, 1D Mark II, 1Ds Mark II, and 1Ds Mark II N. Everything runs in your browser and your photo is never sent anywhere."
+          "For Nikon it reads the unencrypted shutter count field inside the MakerNote. For Canon it reads a publicly documented storage location in CR3 files from the EOS R5, R6, R6 Mark II, R7, R8, R10, R50, R100 and RP, and in CR2/JPEG files from the original EOS-1D, 1Ds, 1D Mark II, 1Ds Mark II, and 1Ds Mark II N. For supported Sony bodies (A7M5, A1 II, A7R VI, A6700, A7C II, A7C R, FX2) it decodes a lightly obfuscated block in ARW and in-camera JPEG files to read the mechanical shutter count. Everything runs in your browser and your photo is never sent anywhere."
         ]
       },
       {
         "heading": "How to use it and what is supported",
         "list": [
-          "Drop in a Nikon RAW (.NEF), an in-camera JPEG, or a Canon CR3 or CR2 file, and the camera model and shutter count appear.",
-          "Supported are Nikon NEF and in-camera JPEG, and CR3 or CR2 files from the Canon models above.",
-          "Other Canon bodies, Sony, Fujifilm, Olympus, Panasonic and Pentax are not supported, because they either do not store the value in the file or store it differently per model, which needs separate work.",
+          "Drop in a Nikon RAW (.NEF), an in-camera JPEG, a Canon CR3 or CR2 file, or a Sony ARW file from a supported body, and the camera model and shutter count appear.",
+          "Supported are Nikon NEF and in-camera JPEG, and CR3 or CR2 files from the Canon models above, plus ARW and in-camera JPEG from the Sony bodies listed above (mechanical-shutter photos).",
+          "Other Canon bodies, Sony bodies other than those listed, Fujifilm, Olympus, Panasonic and Pentax are not supported, because they either do not store the value in the file or store it differently per model, which needs separate work.",
           "If you upload a file from an unsupported camera, the tool does not force a number; it tells you the camera is not supported."
         ]
       },
@@ -2704,7 +2716,8 @@
           "Shutter count is only a reference for judging a camera's condition. Rated shutter durability differs by model, and passing it does not mean the camera fails right away.",
           "Some mirrorless bodies count sensor exposures rather than mechanical shutter actuations, so the number can mean something different.",
           "Some older or entry-level models never record this value at all, so no tool can read it.",
-          "Support for Canon's mapped bodies (R5/R6 and others, including the older EOS-1D series) is based on published data and has not been verified against every individual unit and firmware version. If a count looks wrong, let us know."
+          "Support for Canon's mapped bodies (R5/R6 and others, including the older EOS-1D series) is based on published data and has not been verified against every individual unit and firmware version. If a count looks wrong, let us know.",
+          "On supported Sony bodies the count only goes up for photos taken with the mechanical shutter, and electronic-shutter (silent) photos carry no readable value. The A7M5 was verified against real files; the A1 II, A7R VI, A6700, A7C II, A7C R, and FX2 were added based on the same documented format, without real-file verification."
         ]
       }
     ],

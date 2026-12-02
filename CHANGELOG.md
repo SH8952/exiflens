@@ -1,3 +1,15 @@
+## 2026-12-02 — 셔터카운트 체커: 소니 A7M5(ILCE-7M5) 지원 추가 (ARW·카메라 JPEG, 기계식 셔터 한정)
+- 변경: `src/lib/shutter-count-checker.ts`에 소니 MakerNote 태그 0x9050(256바이트, 치환 암호) 복호 후 오프셋 0x000a의 3바이트 값을 기계식 셔터 횟수로 읽는 경로 추가. A7M5 외 소니 기종은 "미지원" 안내(`sonyModelUnsupported`).
+- 전자셔터(무음) 촬영분은 블록 앞 5바이트가 0이 아니고 값이 없어 숫자를 억지로 보여 주지 않고 안내(`sonyElectronicShutter`). `.arw` 업로드 허용, 결과 카드는 `reasonCode`로 4개 언어 안내 문구 표시, 지원 목록에 소니 항목 추가.
+- 문구: messages ko/en/ja/es(`supportSony`, `reasonSony*`, 소니 FAQ 1건 추가, 소개·면책·섹션 갱신)와 셔터카운트 가이드 4개 언어 갱신. 독자 구현(공개된 바이트 배치 정보만 사용).
+- 검증: 실제 A7M5 바디의 ARW 4장·JPEG 4장 — 기계식 181·182가 ARW/JPEG에서 일치, 전자셔터 4장은 값 없음으로 정상 안내. 기존 Downloads 사진 32장 회귀 비교에서 니콘·캐논 결과 변화 없음. tsc 오류 0, eslint 오류 0, 4개 언어 메시지 키 일치. 전체 빌드는 이 환경(리눅스 VM)에서 Mac용 모듈 때문에 못 돌려 생략 — 로컬 `npm run dev`에서 확인 필요.
+- 백업: _backups/sony-a7m5_20261202_141900
+- 추가 수정: 업로드 영역 드래그 앤 드롭 지원(EXIF 뷰어와 같은 방식, 드래그 중 테두리 강조), 지원하지 않는 확장자를 놓으면 4개 언어 안내(`unsupportedFileType`) 표시. 백업: _backups/shutter-dragdrop_20261202_053118
+- FAQ 추가: "초기화·포맷하면 셔터카운트가 바뀌나요?"(도구 페이지 FAQ + 셔터카운트 가이드 FAQ, 4개 언어). 백업: _backups/shutter-faq-reset_20261202_053502
+- 소니 지원 기종 확대(같은 푸시): A1 II(ILCE-1M2), A7R VI(ILCE-7RM6), A6700, A7C II(ILCE-7CM2), A7C R(ILCE-7CR), FX2(ILME-FX2)를 추가. 근거: exiftool 공개 문서의 Tag9050d(오프셋 0x000a) 동일 형식이며 A7M5로 검증된 방식 — **실물 파일 미검증**. 전자셔터 판별(앞 5바이트 0 검사)은 문서에 조건이 있는 A1 II·A7R VI·A7M5에만 적용, A6700·A7C II·A7C R·FX2는 문서상 조건이 없어 적용하지 않음. 4개 언어 메시지·가이드에 "A7M5만 실물 검증" 명시. tsc·eslint 오류 0, A7M5 실물 재측정 이상 없음. 백업: _backups/sony-more-models_20261202_053717
+- 도구 페이지 상단 설명에서 소니 기종 나열 제거(하단 "지원 카메라" 목록과 중복) → "소니 일부 기종"으로 간소화(ko/en/ja/es). 백업: _backups/shutter-desc_*
+- 미푸시 상태(푸시 스크립트로 반영 예정).
+
 ## 2026-12-01 — 스페인어 가이드 재작성 3차(마지막): 9편을 스페인어권 독자 기준으로 새로 작성(번역 아님) — 스페인어 39편 완료 (푸시 완료)
 - 대상: print-resolution-calculator-poster, print-resolution-calculator-album, storage-calculator-raw-vs-jpeg, storage-calculator-trip-planning, street-photography-exposure-settings, studio-lighting-basics, timelapse-calculator-interval-shooting, timelapse-calculator-storage-planning, white-balance-explained. 모두 updatedAt 2026-12-01, 제목·설명 새로 작성(단어 수 947~1,126).
 - 방침: 1·2차와 동일. 포스터는 50×70·70×100 cm, A2·A1 기준으로 환산(파이썬으로 픽셀 수 검증), 앨범은 30×30 cm·재단 여백 3 mm로 새로 계산, 화이트밸런스는 전구 라벨(cálida 2700K·neutra 4000K·fría 6500K) 추가.

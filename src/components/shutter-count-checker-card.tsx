@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import {
   checkShutterCount,
   ShutterCountParseError,
+  SHUTTER_COUNT_ACCEPTED_EXTENSIONS,
   SHUTTER_COUNT_FILE_ACCEPT,
   type ShutterCountResult,
 } from "@/lib/shutter-count-checker";
@@ -20,10 +21,19 @@ export function ShutterCountCheckerCard() {
   const [fileName, setFileName] = React.useState<string | null>(null);
   const [result, setResult] = React.useState<ShutterCountResult | null>(null);
   const [errorMessage, setErrorMessage] = React.useState<string | null>(null);
+  const [isDragging, setIsDragging] = React.useState(false);
   const inputRef = React.useRef<HTMLInputElement>(null);
 
   const handleFile = async (file: File | null | undefined) => {
     if (!file) return;
+    const lowerName = file.name.toLowerCase();
+    if (!SHUTTER_COUNT_ACCEPTED_EXTENSIONS.some((ext) => lowerName.endsWith(ext))) {
+      setFileName(file.name);
+      setResult(null);
+      setErrorMessage(t("unsupportedFileType"));
+      setStatus("error");
+      return;
+    }
     setFileName(file.name);
     setStatus("analyzing");
     setResult(null);
@@ -48,6 +58,19 @@ export function ShutterCountCheckerCard() {
     if (inputRef.current) inputRef.current.value = "";
   };
 
+  const onDrop = (event: React.DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    setIsDragging(false);
+    void handleFile(event.dataTransfer.files?.[0]);
+  };
+
+  const onDragOver = (event: React.DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    setIsDragging(true);
+  };
+
+  const onDragLeave = () => setIsDragging(false);
+
   return (
     <div data-clarity-mask="True" className="rounded-xl border border-border bg-card p-5">
       <h2 className="mb-1 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
@@ -60,10 +83,13 @@ export function ShutterCountCheckerCard() {
           role="button"
           tabIndex={0}
           onClick={() => inputRef.current?.click()}
+          onDrop={onDrop}
+          onDragOver={onDragOver}
+          onDragLeave={onDragLeave}
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === " ") inputRef.current?.click();
           }}
-          className="flex min-h-[140px] cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border bg-card/50 px-6 py-8 text-center transition-colors hover:border-primary/50"
+          className={`flex min-h-[140px] cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed px-6 py-8 text-center transition-colors hover:border-primary/50 ${isDragging ? "border-primary bg-primary/5" : "border-border bg-card/50"}`}
         >
           <input
             ref={inputRef}
@@ -115,7 +141,12 @@ export function ShutterCountCheckerCard() {
                 </span>
               </div>
             ) : (
-              <p className="text-sm text-muted-foreground">{result.reason}</p>
+              <p className="text-sm text-muted-foreground">{result.reasonCode === "sonyElectronicShutter"
+                  ? t("reasonSonyElectronicShutter")
+                  : result.reasonCode === "sonyModelUnsupported"
+                    ? t("reasonSonyModelUnsupported")
+                    : result.reason}
+              </p>
             )}
             <div className="flex justify-end">
               <Button variant="ghost" size="sm" onClick={reset}>
@@ -132,6 +163,7 @@ export function ShutterCountCheckerCard() {
         <ul className="flex flex-col gap-1">
           <li>{t("supportNikon")}</li>
           <li>{t("supportCanon")}</li>
+          <li>{t("supportSony")}</li>
           <li>{t("supportOthers")}</li>
         </ul>
         <p className="mt-2 text-muted-foreground/80">{t("supportCanonNote")}</p>

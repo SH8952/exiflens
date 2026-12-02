@@ -12,7 +12,7 @@ imageCreditUrl: "https://unsplash.com/@ynwasso?utm_source=ExifLens&utm_medium=re
 
 Al comprar una cámara de segunda mano, la palabra del vendedor de que está "casi sin usar" solo llega hasta cierto punto. El conteo de disparos del obturador —el número total de veces que el obturador se ha activado a lo largo de la vida de la cámara— es lo más parecido a un cuentakilómetros que existe en fotografía. La mayoría de los mecanismos de obturador tienen una vida útil estimada (a menudo entre 100.000 y 400.000 disparos, según la gama del cuerpo) a partir de la cual el desgaste hace más probable una reparación, así que un cuerpo con un conteo bajo respecto a su vida nominal es una compra bastante más segura que otro que ya está muy avanzado en su vida esperada.
 
-Nuestro [comprobador de disparos del obturador](/tools/shutter-count-checker) lee este valor directamente de un archivo NEF o JPEG, por completo en tu navegador: sin subir nada, sin cuenta, y nada sale de tu dispositivo.
+Nuestro [comprobador de disparos del obturador](/tools/shutter-count-checker) lee este valor directamente de un archivo NEF, ARW o JPEG, por completo en tu navegador: sin subir nada, sin cuenta, y nada sale de tu dispositivo.
 
 ## Dónde está realmente este número
 
@@ -24,7 +24,7 @@ Nikon documenta su campo `ShutterCount` como un número de 32 bits sin cifrar de
 
 Con Canon la historia es muy distinta: no existe una fórmula única. Canon guarda el valor en una posición distinta dentro de un bloque binario propio de cada modelo para prácticamente cada familia de cámaras, y cada posición debe descubrirse y publicarse individualmente antes de que cualquier herramienta, la nuestra incluida, pueda leerla. Al escribir esto, esa posición solo está documentada públicamente para las EOS R5, EOS R6, EOS R6 Mark II, EOS R7, EOS R8, EOS R10, EOS R50, EOS R100, EOS RP y PowerShot G5 X Mark II, de modo que esos diez cuerpos Canon (solo archivos CR3) son los que admite hoy la herramienta. Además, la serie profesional original de Canon —EOS-1D, EOS-1Ds, EOS-1D Mark II, EOS-1Ds Mark II y EOS-1Ds Mark II N (2001-2004, archivos CR2/JPEG)— también está documentada, así que la admitimos igualmente. La EOS-1D Mark III de la misma época también tiene una posición publicada, pero la propia documentación de Canon advierte que "puede ser válida solo para algunas unidades de la 1D Mark III, incluso con el mismo firmware", una fiabilidad insuficiente para confiar en ella, así que queda excluida a propósito. Cualquier otra Canon, incluidos los modelos EOS R más recientes, aparece como no compatible: no porque sea imposible, sino porque nadie ha publicado todavía dónde está el valor en esos modelos (o porque los datos publicados no son lo bastante fiables). Si usas uno de los cuerpos Canon compatibles, ten en cuenta que ese soporte se basa en datos publicados y no se ha probado con cada unidad ni con cada versión de firmware.
 
-Sony, Fujifilm, Olympus, Panasonic y Pentax van más atrasadas por razones distintas en cada caso: algunas guardan un valor equivalente de forma que cambia con la generación del modelo y el firmware, y otras sencillamente nunca lo escriben en el archivo. Seguimos ampliando la cobertura y no consideramos esta lista definitiva.
+De Sony son compatibles la A7M5, A1 II, A7R VI, A6700, A7C II, A7C R y FX2, con archivos ARW y JPEG de cámara tomados con obturador mecánico (solo la A7M5 se verificó en un cuerpo real; las demás se añadieron por compartir su formato documentado). Las fotos con obturador electrónico (silencioso) no guardan ni hacen avanzar el valor. Los demás cuerpos Sony, Fujifilm, Olympus, Panasonic y Pentax van más atrasadas por razones distintas en cada caso: algunas guardan un valor equivalente de forma que cambia con la generación del modelo y el firmware, y otras sencillamente nunca lo escriben en el archivo. Seguimos ampliando la cobertura y no consideramos esta lista definitiva.
 
 ## Cómo usarlo antes de comprar
 
@@ -60,7 +60,7 @@ Si haces timelapses largos, recuerda que gastan disparos rápidamente: un clip d
 
 ## Lista rápida
 
-- Pide un NEF, CR3 o JPEG original hecho hoy, nunca una captura de pantalla.
+- Pide un NEF, CR3, ARW o JPEG original hecho hoy, nunca una captura de pantalla.
 - Pásalo por el [comprobador de disparos del obturador](/tools/shutter-count-checker).
 - Busca el rango nominal del fabricante para ese modelo exacto.
 - Divide el conteo entre la cifra nominal y piensa en tus fotos anuales.
@@ -75,3 +75,7 @@ No necesariamente. Las cifras nominales son objetivos conservadores y muchos obt
 ### La herramienta dice que mi cámara no es compatible. ¿Es un problema?
 
 No. Significa que todavía no hay información publicada para leer el valor en los archivos de ese modelo, o que el valor no se escribe. No dice nada sobre el estado de la cámara.
+
+### ¿Cambia el conteo de disparos si reinicio o formateo la cámara?
+
+No. El conteo de disparos no es un ajuste, sino un total acumulado dentro de la cámara, así que restablecer los ajustes o formatear la tarjeta normalmente no lo borra ni lo devuelve a cero. Esta herramienta no se conecta al cuerpo: lee el valor escrito en el archivo de la foto, que es el conteo en el momento en que se tomó, y las fotos guardadas de nuevo en un editor o recibidas por mensajería y redes sociales pueden haberlo perdido. Si compras de segunda mano, pide un original hecho el mismo día.
