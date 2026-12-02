@@ -1,3 +1,11 @@
+## 2026-12-02 — 가이드 내부 링크에 언어 접두사 추가: 308 리다이렉트 제거, 언어 간 링크 혼선 해소
+- 원인: 가이드 MDX의 내부 링크가 `/tools/...`, `/guides/...`, `/blog/...`처럼 접두사 없이 작성되어, 접속 시 항상 `/ko/...`로 308 리다이렉트됨(en·ja·es 가이드에서도 한국어 페이지로 연결).
+- 변경: 가이드 4개 언어 + 블로그 MDX 231개 파일의 접두사 없는 내부 링크 약 890개를 각 글의 언어 접두사(/ko, /en, /ja, /es)로 수정. 홈 `/`→`/{언어}`, `/frame`→`/{언어}/frame`.
+- 스페인어 가이드의 블로그 링크는 스페인어 블로그가 없어 영어 글로 연결되므로 `/en/blog/...`로 직접 연결(기존 permanentRedirect 단계 제거, 본문에 "(en inglés)" 안내 유지).
+- 검증: 전체 MDX 342개 컴파일 통과, 내부 링크 1,308개 모두 접두사 있음·대상 파일(도구 폴더/가이드/블로그 MDX) 존재 확인(오류 0).
+- 백업: _backups/guide-link-locale_20261202_140016
+- 미푸시 상태.
+
 ## 2026-12-02 — 한국어 가이드 12편 출처 보강: 실제 열리는 공식·표준·전문 자료만 글마다 다른 형식으로 삽입
 - 대상(필수 후보 13편 중 12편): color-space-srgb-vs-adobe-rgb, understanding-exif-iso-shutter-aperture, gps-data-in-photos-privacy, exif-remover-stock-photo-submission, image-stabilization-explained, diffraction-and-optimal-aperture, advanced-dof-diffraction-calculator-guide, golden-hour-calculator-guide, astro-calculator-npf-rule, print-resolution-calculator-poster, flash-guide-number-calculator-guide, understanding-dynamic-range.
 - 출처: ICC sRGB 등록부, Canon(EOS R1 설명서·인쇄 가이드·플래시 기초·손떨림 보정 FAQ), 미국 의회도서관 Exif 포맷 설명, Adobe Stock 기여자 도움말, DXOMARK(CIPA 해설), Cambridge in Colour 회절 해설, timeanddate·미국 기상청(박명), PetaPixel·Photography Life(NPF·다이나믹 레인지). 사용한 링크 20여 개를 모두 실제로 열어(HTTP 200) 내용을 확인한 것만 사용. 일부 Cambridge in Colour 페이지(동적범위·색공간·픽셀)는 열리지 않아 쓰지 않음.
