@@ -2832,53 +2832,124 @@
     "faqTitle": "Preguntas frecuentes",
     "faq": [
       {
-        "question": "¿Sigue teniendo sentido la regla Sunny 16 con fotómetros modernos?",
-        "answer": "Es útil sobre todo como comprobación rápida, para cámaras de película con exposición manual sin fotómetro funcional, o como punto de partida rápido antes de ajustar con más precisión."
+        "question": "¿Sigue siendo útil hoy la regla Sunny 16?",
+        "answer": "Los exposímetros de las cámaras son ya muy precisos, pero la regla sigue ayudando cuando disparas con película, en manual total o cuando dudas de lo que dice la exposición automática. Conocer el punto de partida facilita saber si el exposímetro se equivoca."
       },
       {
-        "question": "¿Por qué las variantes nubladas usan diafragmas distintos?",
-        "answer": "Cada paso de diafragma corresponde aproximadamente a una condición de luz que deja pasar la mitad de luz que la anterior, así que la regla abre el diafragma un paso por cada condición para mantener una velocidad de obturación razonable."
+        "question": "¿Por qué cambia el diafragma en los días nublados?",
+        "answer": "Con más nubes la luz es más débil, así que para mantener la misma velocidad hay que abrir el diafragma. Cada escalón por debajo del f/16 soleado pide aproximadamente un paso más de luz."
       },
       {
-        "question": "¿Y si quiero una velocidad de obturación concreta en vez de un diafragma concreto?",
-        "answer": "Elige el diafragma que te dé una velocidad de obturación cercana a la que quieres — como la aritmética de base es la misma por pasos, también puedes partir de una velocidad de obturación objetivo con nuestra calculadora del triángulo de exposición."
+        "question": "¿Puedo fijar primero la velocidad y calcular el diafragma?",
+        "answer": "Esta calculadora toma la iluminación, el ISO y el diafragma y te da la velocidad. Si tienes una velocidad objetivo, cambia el diafragma hasta que el resultado se acerque a ella."
       }
     ],
     "exampleLeftAlt": "Foto tomada al aire libre bajo luz solar directa y brillante",
     "exampleRightAlt": "Foto tomada al aire libre bajo un cielo nublado",
     "sections": [
       {
-        "heading": "Cómo funciona el cálculo",
+        "heading": "Elige la luz mirando tu sombra",
         "body": [
-          "Para cada condición de luz, la calculadora parte de una apertura base (soleado f/16, ligeramente nublado f/11, nublado f/8, muy nublado f/5.6, sombra abierta o atardecer f/4) con una velocidad de obturación de unos 1/100 s a ISO 100. Después recalcula la velocidad, stop a stop, para la apertura y el ISO que elijas.",
-          "Abrir la apertura un stop reduce a la mitad el tiempo de obturación, y subir el ISO un stop también. La calculadora aplica ambos en orden para llegar al valor final."
-        ]
+          "El borde de tu sombra te dice más que el aspecto del cielo. La base de esta calculadora es el diafragma que corresponde a una velocidad de unos 1/100 s con ISO 100."
+        ],
+        "table": {
+          "headers": [
+            "Iluminación",
+            "Cómo es la sombra",
+            "Diafragma base"
+          ],
+          "rows": [
+            [
+              "Soleado",
+              "Sombra oscura con bordes nítidos",
+              "f/16"
+            ],
+            [
+              "Ligeramente nublado",
+              "Sombra de bordes suaves",
+              "f/11"
+            ],
+            [
+              "Nublado",
+              "Sombra tenue, apenas visible",
+              "f/8"
+            ],
+            [
+              "Muy nublado",
+              "Casi sin sombra",
+              "f/5.6"
+            ],
+            [
+              "Sombra abierta o atardecer",
+              "Sin sombra, zona en sombra o crepúsculo",
+              "f/4"
+            ]
+          ]
+        }
       },
       {
-        "heading": "Ejemplos con números",
-        "list": [
-          "Con sol (f/16), ISO 100 y f/16, la velocidad es de unos 1/100 s. Es la clásica regla Sunny 16.",
-          "Con sol, ISO 400 y f/8, son unos 1/1600 s. Abrir dos stops y subir el ISO dos stops hace el obturador cuatro stops más rápido.",
-          "Con sol e ISO 100, abrir a f/5.6 da unos 1/800 s. Muestra lo rápido que debe ser el obturador cuando abres para desenfocar más el fondo.",
-          "Un día nublado (f/8) con ISO 400 y f/2.8 da unos 1/3200 s.",
-          "En sombra abierta (f/4) con ISO 100 y f/4, son unos 1/100 s, y con ISO 800 y f/2, unos 1/3200 s."
-        ]
-      },
-      {
-        "heading": "Cuándo usarla",
+        "heading": "Pasar al diafragma y al ISO que prefieras",
         "body": [
-          "Úsala como referencia rápida con cámaras de película sin fotómetro, al disparar en exposición manual o cuando la exposición automática de tu cámara parece fallar. También es buena práctica memorizar valores de partida aproximados para cada condición de luz antes de salir."
-        ]
+          "Cada paso que abres el diafragma o subes el ISO reduce a la mitad el tiempo de obturación. Estas son combinaciones que puedes comprobar en la calculadora."
+        ],
+        "table": {
+          "headers": [
+            "Luz",
+            "ISO",
+            "Diafragma",
+            "Qué cambió",
+            "Velocidad de obturación"
+          ],
+          "rows": [
+            [
+              "Soleado",
+              "100",
+              "f/16",
+              "Base",
+              "aprox. 1/100 s"
+            ],
+            [
+              "Soleado",
+              "400",
+              "f/8",
+              "2 pasos de diafragma + 2 de ISO",
+              "aprox. 1/1600 s"
+            ],
+            [
+              "Soleado",
+              "100",
+              "f/5.6",
+              "3 pasos de diafragma",
+              "aprox. 1/800 s"
+            ],
+            [
+              "Nublado",
+              "400",
+              "f/2.8",
+              "3 pasos de diafragma + 2 de ISO",
+              "aprox. 1/3200 s"
+            ],
+            [
+              "Sombra abierta o atardecer",
+              "800",
+              "f/2",
+              "2 pasos de diafragma + 3 de ISO",
+              "aprox. 1/3200 s"
+            ]
+          ]
+        }
       },
       {
-        "heading": "Límites y errores frecuentes",
+        "heading": "Escenas en las que no encaja",
+        "body": [
+          "Los valores son una estimación para la luz normal de día en exteriores."
+        ],
         "list": [
-          "Los valores son estimaciones para la luz diurna habitual en exteriores. Pueden no cumplirse con el sol bajo de la mañana o la tarde, reflejos fuertes de nieve o arena, o escenas a contraluz.",
-          "Si tu sujeto es especialmente oscuro o claro, comprueba con el fotómetro de la cámara o una toma de prueba y aplica compensación de exposición si hace falta.",
-          "Elegir mal la condición de luz desplaza el resultado uno o dos stops. Ayuda fijarte en lo nítidos que son los bordes de las sombras.",
-          "Si la velocidad sale demasiado lenta, puede aparecer movimiento de cámara. Sube el ISO o abre la apertura.",
-          "La velocidad mostrada se redondea a un paso estándar cercano. En una cámara real, elige el valor disponible más próximo."
-        ]
+          "El sol bajo de primera o última hora, las superficies muy reflectantes como la nieve o la arena y las escenas a contraluz pueden descuadrarla.",
+          "Si tu sujeto es muy oscuro o muy claro, compruébalo con el exposímetro de la cámara o una toma de prueba y añade compensación de exposición.",
+          "Si la velocidad sale demasiado lenta, sube el ISO o abre el diafragma para evitar la trepidación."
+        ],
+        "note": "La velocidad mostrada está redondeada hacia los pasos estándar. En una cámara real, elige el valor disponible más cercano."
       }
     ],
     "related": {
@@ -2927,51 +2998,94 @@
     "faqTitle": "Preguntas frecuentes",
     "faq": [
       {
-        "question": "¿Qué significa \"diafragma limitado por difracción\"?",
-        "answer": "Es el diafragma más cerrado (número f más alto) a partir del cual la difracción pasa a ser el principal factor que suaviza el detalle fino de una foto, para un tamaño de sensor dado. Cerrar aún más el diafragma sigue aumentando la profundidad de campo, pero a costa de un suavizado cada vez más visible."
+        "question": "¿Qué significa «diafragma límite de difracción»?",
+        "answer": "Es el número f en el que el desenfoque causado por la dispersión de la luz al pasar por el diafragma (el disco de Airy) crece hasta el tamaño que tu sensor considera nítido. Si cierras más, empieza a notarse la suavidad por difracción."
       },
       {
-        "question": "¿Por qué el diafragma limitado por difracción es distinto en cada tamaño de sensor?",
-        "answer": "Depende del círculo de confusión, que se basa en el tamaño del sensor (con los mismos valores que usa nuestra calculadora de DoF) — un sensor más pequeño tiene un círculo de confusión menor, así que la difracción se vuelve visible con un diafragma más abierto (un número f más bajo) que en un sensor más grande."
+        "question": "¿Por qué el límite es distinto para cada tamaño de sensor?",
+        "answer": "Un sensor más pequeño tiene un círculo de confusión menor, así que el desenfoque del mismo número f cruza el límite antes. Full frame lo alcanza hacia f/22,4 y Micro Cuatro Tercios hacia f/11,2."
       },
       {
-        "question": "¿Debo evitar por completo los diafragmas limitados por difracción?",
-        "answer": "No necesariamente — la profundidad de campo suele ser más importante para la imagen final que el ligero suavizado cerca del límite de difracción. Importa más cuando necesitas el máximo detalle resuelto, como impresiones grandes o recortes intensos."
+        "question": "¿Debo evitar siempre los diafragmas por encima del límite?",
+        "answer": "No. En paisajes donde importa la nitidez de delante a atrás, superarlo puede ser lo correcto. Solo acepta algo de suavidad y comprueba con una toma de prueba cuando puedas."
+      },
+      {
+        "question": "¿Cómo gano profundidad sin llegar a la difracción?",
+        "answer": "Elige un diafragma dentro del límite, enfoca cerca de la distancia hiperfocal o haz varias tomas a distintas distancias de enfoque y combínalas con apilado de enfoque."
+      },
+      {
+        "question": "¿El diafragma más nítido de mi objetivo es el mismo que el límite de difracción?",
+        "answer": "No. Un objetivo suele ser más nítido dos o tres pasos por debajo de la apertura máxima, según su diseño. El límite de difracción es un umbral distinto, fijado por el tamaño del sensor."
       }
     ],
     "exampleLeftAlt": "Foto tomada con una apertura amplia, nítida y con poca profundidad de campo",
     "exampleRightAlt": "Foto tomada con una apertura muy cerrada, suavizada por la difracción en toda la imagen",
     "sections": [
       {
-        "heading": "Cómo funciona el cálculo",
+        "heading": "Diafragma límite de difracción según el sensor",
         "body": [
-          "El diámetro del disco de Airy es de aproximadamente 2,44 × longitud de onda × número f, con una longitud de onda de referencia de 550 nm, la mitad de la luz visible. El número f en el que ese diámetro iguala el círculo de confusión que fija el tamaño de tu sensor es la apertura límite por difracción: círculo de confusión ÷ (2,44 × longitud de onda).",
-          "La profundidad de campo usa las mismas fórmulas hiperfocales que la calculadora de profundidad de campo, así que el límite de difracción y la profundidad de campo aparecen juntos para la misma apertura. Puedes sopesar la nitidez que pierdes por difracción frente a la profundidad de campo que ganas al cerrar."
+          "El diafragma límite de difracción es el número f en el que el diámetro del disco de Airy iguala el círculo de confusión del sensor. Los sensores más pequeños lo alcanzan antes."
+        ],
+        "table": {
+          "headers": [
+            "Sensor",
+            "Círculo de confusión",
+            "Diafragma límite de difracción"
+          ],
+          "rows": [
+            [
+              "Formato medio",
+              "0,036 mm",
+              "aprox. f/26,8"
+            ],
+            [
+              "Full frame",
+              "0,03 mm",
+              "aprox. f/22,4"
+            ],
+            [
+              "APS-C",
+              "0,02 mm",
+              "aprox. f/14,9"
+            ],
+            [
+              "Micro Cuatro Tercios",
+              "0,015 mm",
+              "aprox. f/11,2"
+            ],
+            [
+              "1 pulgada",
+              "0,011 mm",
+              "aprox. f/8,2"
+            ]
+          ]
+        },
+        "note": "A f/16 el disco de Airy mide unos 0,0215 mm. Es menor que el círculo de confusión de full frame de 0,03 mm, así que estás dentro del límite, pero lo supera en torno a un 7 % en APS-C y a un 43 % en Micro Cuatro Tercios."
+      },
+      {
+        "heading": "Una rutina para elegir el diafragma",
+        "steps": [
+          "Decide cuál es tu sujeto más cercano y a qué distancia enfocarás, y comprueba la profundidad de campo que necesitas.",
+          "Si no basta, cierra el diafragma hasta que el límite cercano alcance la distancia que quieres.",
+          "Compara ese diafragma con el límite de difracción de tu sensor.",
+          "Si lo superas, decide si importa más la profundidad de campo o la nitidez, y plantéate el apilado de enfoque si hace falta."
         ]
       },
       {
-        "heading": "Ejemplos con números",
-        "list": [
-          "Las aperturas límite por difracción según el sensor son de unos f/22,4 en formato completo, f/26,8 en medio formato, f/14,9 en APS-C, f/11,2 en Micro Cuatro Tercios y f/8,2 en 1 pulgada. Cuanto más pequeño es el sensor, antes se nota la difracción.",
-          "A f/16 el disco de Airy mide unos 0,0215 mm (21,5 μm). Es menor que el círculo de confusión de formato completo de 0,03 mm, así que está dentro del límite, pero en APS-C (0,02 mm) lo supera en un 7 % aprox. y en Micro Cuatro Tercios (0,015 mm) en un 43 % aprox.",
-          "En formato completo con un 24 mm enfocado a 3 m, el límite cercano es de unos 1,35 m a f/8, unos 0,87 m a f/16 y unos 0,69 m a f/22. Pasado f/8, cada stop adicional aporta cada vez menos profundidad de campo.",
-          "En APS-C con un 35 mm enfocado a 2 m, la zona nítida a f/8 va de unos 1,59 a 2,69 m, y se amplía a unos 1,33 a 4,07 m a f/16. Pero f/16 supera el límite de difracción de este sensor, de unos f/14,9."
-        ]
-      },
-      {
-        "heading": "Cuándo usarla",
+        "heading": "¿Cuánta profundidad ganas al cerrar?",
         "body": [
-          "Es más útil en paisaje y arquitectura al decidir hasta dónde puedes cerrar el diafragma para ganar profundidad de campo. Si piensas imprimir en grande o recortar mucho, puedes comprobar de antemano cuánto te costará una apertura más allá del límite de difracción."
+          "Con un 24 mm full frame enfocado a 3 m, el límite cercano es de unos 1,35 m a f/8, unos 0,87 m a f/16 y unos 0,69 m a f/22. Más allá de f/8, cada paso adicional te da menos.",
+          "En APS-C a 35 mm enfocado a 2 m, la zona nítida a f/8 es de unos 1,59–2,69 m, y a f/16 se amplía a unos 1,33–4,07 m. Pero f/16 está por encima del límite de difracción de este sensor, de unos f/14,9."
         ]
       },
       {
-        "heading": "Límites y errores frecuentes",
+        "heading": "Precauciones al leer los resultados",
         "list": [
-          "Superar el límite de difracción no inutiliza una foto. La pérdida de nitidez crece poco a poco y, cuando la profundidad de campo importa más, una apertura más allá del límite puede ser la mejor opción.",
-          "El cálculo es una aproximación con una longitud de onda fija y un círculo de confusión estándar, así que la resolución real del objetivo y los megapíxeles del sensor cambiarán el resultado.",
-          "La apertura más nítida de un objetivo suele estar dos o tres stops por debajo de la máxima, y es un factor distinto del límite de difracción.",
-          "Los resultados suponen una visualización a tamaño de pantalla. Al 100 % de zoom, la difracción puede notarse con una apertura anterior.",
-          "Un círculo de confusión personalizado debe estar entre 0,001 y 0,1 mm. Úsalo solo cuando conozcas el valor adecuado para tu sensor."
+          "Superar el límite de difracción no inutiliza una foto. La pérdida de nitidez crece poco a poco, y en escenas donde la profundidad importa más, un diafragma más cerrado puede ser la mejor opción.",
+          "El cálculo usa una longitud de onda fija (550 nm) y círculos de confusión estándar, así que la resolución del objetivo y del sensor cambiarán los resultados reales.",
+          "El diafragma más nítido de un objetivo suele estar dos o tres pasos por debajo de la apertura máxima, y es independiente del límite de difracción.",
+          "Los resultados suponen una visualización normal en pantalla. Al 100 % de ampliación puedes ver la difracción con un diafragma anterior.",
+          "Un círculo de confusión personalizado debe estar entre 0,001 y 0,1 mm."
         ]
       }
     ],
@@ -3016,50 +3130,125 @@
     "faq": [
       {
         "question": "¿En qué se diferencia de la calculadora de factor de recorte?",
-        "answer": "Usan la misma fórmula subyacente, pero esta página está pensada para el ángulo de campo de visión en sí (útil cuando necesitas saber exactamente qué tan ancha será una toma), mientras que la calculadora de factor de recorte está pensada para comparar distancias focales y diafragmas equivalentes entre tamaños de sensor."
+        "answer": "La matemática del ángulo de visión es la misma. Esta página es para cuando solo quieres los ángulos, sin convertir a focal equivalente."
       },
       {
-        "question": "¿Por qué hay tres valores de FOV: horizontal, vertical y diagonal?",
-        "answer": "El FOV horizontal y vertical describen el ancho y el alto del encuadre, usando respectivamente el ancho y el alto del sensor. El FOV diagonal (usando la medida diagonal del sensor) es el número único que más se suele citar para el ángulo de visión general de un objetivo, ya que no depende de si sostienes la cámara en horizontal o en vertical."
+        "question": "¿Por qué hay tres ángulos: horizontal, vertical y diagonal?",
+        "answer": "El sensor es un rectángulo, así que ve un ángulo distinto en cada dirección. Usa el horizontal y el vertical para encuadrar, y el diagonal para comparar objetivos."
       },
       {
-        "question": "¿Puedo usar esto para un modelo de cámara concreto en vez de un tamaño de sensor genérico?",
-        "answer": "Sí — elige \"Personalizado\" en Tamaño del sensor e introduce el ancho y el alto exactos del sensor de tu cámara en milímetros, que normalmente encontrarás en las especificaciones del fabricante."
+        "question": "¿Puedo calcular para mi cámara exacta?",
+        "answer": "Sí. Elige «Personalizado» en el tamaño de sensor e introduce el ancho y el alto del sensor en milímetros, tal como los publica el fabricante."
       }
     ],
     "exampleLeftAlt": "Foto tomada con un objetivo gran angular que muestra un campo de visión amplio",
     "exampleRightAlt": "Foto tomada con un teleobjetivo que muestra un campo de visión estrecho y acercado",
     "sections": [
       {
-        "heading": "Cómo funciona el cálculo",
+        "heading": "Ángulo de visión por focal en full frame",
         "body": [
-          "El ángulo de visión es 2 × atan(dimensión del sensor ÷ (2 × distancia focal)). La misma fórmula se aplica al ancho, al alto y a la diagonal del sensor para obtener el ángulo horizontal, el vertical y el diagonal.",
-          "El ángulo de visión depende tanto de la distancia focal como del tamaño del sensor: las focales más largas lo estrechan y los sensores más grandes lo amplían. La tabla bajo la calculadora muestra el ángulo de visión de las focales habituales, de 14 mm a 300 mm, para el sensor que elijas."
-        ]
+          "Son focales habituales en un sensor full frame (36×24 mm)."
+        ],
+        "table": {
+          "headers": [
+            "Focal",
+            "Horizontal",
+            "Vertical",
+            "Diagonal"
+          ],
+          "rows": [
+            [
+              "14 mm",
+              "aprox. 104,3°",
+              "aprox. 81,2°",
+              "aprox. 114,2°"
+            ],
+            [
+              "24 mm",
+              "aprox. 73,7°",
+              "aprox. 53,1°",
+              "aprox. 84,1°"
+            ],
+            [
+              "35 mm",
+              "aprox. 54,4°",
+              "aprox. 37,8°",
+              "aprox. 63,4°"
+            ],
+            [
+              "50 mm",
+              "aprox. 39,6°",
+              "aprox. 27,0°",
+              "aprox. 46,8°"
+            ],
+            [
+              "85 mm",
+              "aprox. 23,9°",
+              "aprox. 16,1°",
+              "aprox. 28,6°"
+            ],
+            [
+              "200 mm",
+              "aprox. 10,3°",
+              "aprox. 6,9°",
+              "aprox. 12,3°"
+            ]
+          ]
+        }
       },
       {
-        "heading": "Ejemplos con números",
-        "list": [
-          "En formato completo, 24 mm da unos 73,7° en horizontal, 53,1° en vertical y 84,1° en diagonal. 50 mm da unos 39,6° en horizontal, 27,0° en vertical y 46,8° en diagonal.",
-          "En formato completo, 85 mm son unos 28,6° en diagonal, 200 mm unos 12,3° y 14 mm unos 114,2°. La diagonal es la cifra que más se cita en las descripciones de objetivos.",
-          "En APS-C (23,5×15,6 mm), 50 mm da unos 26,4° en horizontal, 17,7° en vertical y 31,5° en diagonal, un encuadre más estrecho que con el mismo objetivo en formato completo.",
-          "Un objetivo de 25 mm en Micro Cuatro Tercios (17,3×13 mm) da unos 46,8° en diagonal, igual que un 50 mm en formato completo."
-        ]
-      },
-      {
-        "heading": "Cuándo usarla",
+        "heading": "El mismo 50 mm en sensores distintos",
         "body": [
-          "Es útil en arquitectura e interiores, vídeo y documentación de obras, en cualquier caso en que necesites saber cuán ancha queda una escena, expresada como ángulo. Si necesitas el ángulo en sí y no el factor de recorte ni la focal equivalente, puedes leerlo directamente."
+          "Con la misma focal, un sensor más pequeño registra solo el centro de la escena."
+        ],
+        "table": {
+          "headers": [
+            "Sensor",
+            "Horizontal",
+            "Vertical",
+            "Diagonal"
+          ],
+          "rows": [
+            [
+              "Full frame",
+              "aprox. 39,6°",
+              "aprox. 27,0°",
+              "aprox. 46,8°"
+            ],
+            [
+              "APS-C (23,5×15,6 mm)",
+              "aprox. 26,4°",
+              "aprox. 17,7°",
+              "aprox. 31,5°"
+            ],
+            [
+              "Micro Cuatro Tercios (17,3×13 mm)",
+              "aprox. 19,6°",
+              "aprox. 14,8°",
+              "aprox. 24,4°"
+            ]
+          ]
+        },
+        "note": "Un objetivo de 25 mm de Micro Cuatro Tercios tiene un ángulo diagonal de aprox. 46,8°, igual que un 50 mm en full frame."
+      },
+      {
+        "heading": "Calcular el objetivo que necesitas a partir de la escena",
+        "body": [
+          "Cuando sabes el ángulo que necesitas, puedes elegir el objetivo antes de salir de casa."
+        ],
+        "steps": [
+          "Decide a qué distancia te pondrás y qué anchura quieres encuadrar. Por ejemplo, 3 m de ancho desde 5 m.",
+          "El ángulo horizontal necesario es 2 × atan(anchura ÷ (2 × distancia)), que da unos 33,4°.",
+          "En full frame, un ángulo horizontal de unos 33,4° equivale a una focal de unos 60 mm. Cambia la focal en la calculadora hasta acercarte."
         ]
       },
       {
-        "heading": "Límites y errores frecuentes",
+        "heading": "Cosas que se confunden con facilidad",
         "list": [
-          "No confundas el ángulo de visión vertical con el horizontal. Al girar la cámara en vertical se intercambian, pero la diagonal permanece igual.",
-          "El ángulo de visión que citan los fabricantes de objetivos suele ser el diagonal. Compararlo con una cifra horizontal hace que los números parezcan distintos.",
-          "El cálculo usa solo el tamaño del sensor y la distancia focal. No tiene en cuenta la distorsión del objetivo ni el ligero estrechamiento que algunos objetivos muestran al enfocar de cerca.",
-          "Para una cámara concreta, elige \"Personalizado\" en el tamaño de sensor e introduce el ancho y el alto del sensor, en milímetros, según el fabricante.",
-          "La distancia focal que debes introducir es la real. Introducir una focal equivalente hace que el ángulo de visión parezca demasiado estrecho para el sensor."
+          "Girar la cámara a vertical intercambia horizontal y vertical, pero la diagonal sigue igual.",
+          "Los fabricantes suelen dar el ángulo diagonal, así que no coincidirá con una cifra basada en el ángulo horizontal.",
+          "La distorsión del objetivo y el ligero estrechamiento del campo al enfocar de cerca no están modelados.",
+          "La focal mostrada es la focal real. Si introduces un valor equivalente, el ángulo saldrá más estrecho de lo que realmente tiene el objetivo."
         ]
       }
     ],
@@ -3108,51 +3297,109 @@
     "faq": [
       {
         "question": "¿Dónde encuentro el número guía de mi flash?",
-        "answer": "Está en el manual del flash o en la ficha técnica del fabricante, normalmente indicado a ISO 100 para una posición de zoom concreta (a menudo equivalente a 35mm o 50mm). Si tu flash tiene cabezal de zoom, el número guía cambia en cada posición de zoom — usa el valor correspondiente a la posición con la que realmente estás disparando."
+        "answer": "En el manual o en la hoja de especificaciones del fabricante. Suele darse para ISO 100 y una posición de zoom concreta, a menudo equivalente a 35 mm o 50 mm. Comprueba el valor de la posición que usas."
       },
       {
         "question": "¿Por qué cambia el número guía con el ISO?",
-        "answer": "Un ISO más alto hace que el sensor sea más sensible a la misma cantidad de luz, lo que equivale a aumentar el alcance efectivo del flash — pero solo según la raíz cuadrada del ratio de ISO, no de forma proporcional. Duplicar el ISO aumenta el número guía (y la distancia) utilizable en aproximadamente un 41%, no un 100%."
+        "answer": "Un ISO más alto hace el sensor más sensible a la misma luz, lo que tiene el mismo efecto que ampliar el alcance del flash. Eso sí, crece solo con la raíz cuadrada de la proporción de ISO."
       },
       {
-        "question": "¿Esto tiene en cuenta el flash rebotado o los modificadores de luz?",
-        "answer": "No — los números guía asumen un flash directo y sin difuminar en condiciones abiertas. Rebotar el flash en un techo o pared, o añadir un difusor o softbox, reduce la luz efectiva que llega a tu sujeto, así que normalmente necesitarás un diafragma más abierto o una distancia menor que la que sugiere esta calculadora."
+        "question": "¿Tiene en cuenta el flash rebotado o los modificadores de luz?",
+        "answer": "No. El NG supone un flash directo sin difundir. Si rebotas o usas un modificador, corrige el diafragma con una toma de prueba."
+      },
+      {
+        "question": "¿Cómo cambio el cálculo al usar potencia parcial?",
+        "answer": "Introduce el NG a plena potencia multiplicado por la raíz cuadrada de la proporción de potencia. A 1/4 de potencia, el NG se reduce a la mitad."
       }
     ],
     "exampleLeftAlt": "Foto tomada cerca del flash, iluminada de forma brillante y uniforme",
     "exampleRightAlt": "Foto tomada lejos del flash, que aparece oscura y subexpuesta",
     "sections": [
       {
-        "heading": "Cómo funciona el cálculo",
+        "heading": "Cómo cambia el alcance con el ISO",
         "body": [
-          "El número guía (GN) es el número f × la distancia. Conociendo el GN, distancia = GN ÷ número f y número f = GN ÷ distancia. Los fabricantes suelen publicar el GN a ISO 100, así que al cambiar el ISO la calculadora usa GN × √(ISO ÷ 100).",
-          "El GN y la distancia se manejan en la misma unidad, metros o pies. Un metro son unos 3,28 pies."
-        ]
+          "Este es el alcance de un flash de NG 58 (m, ISO 100) a f/8. Cuadruplicar el ISO solo duplica el número guía, porque crece con la raíz cuadrada."
+        ],
+        "table": {
+          "headers": [
+            "ISO",
+            "NG ajustado",
+            "Distancia máxima a f/8"
+          ],
+          "rows": [
+            [
+              "100",
+              "58",
+              "aprox. 7,25 m"
+            ],
+            [
+              "200",
+              "aprox. 82",
+              "aprox. 10,25 m"
+            ],
+            [
+              "400",
+              "aprox. 116",
+              "aprox. 14,5 m"
+            ],
+            [
+              "800",
+              "aprox. 164",
+              "aprox. 20,5 m"
+            ]
+          ]
+        }
       },
       {
-        "heading": "Ejemplos con números",
-        "list": [
-          "Un flash con GN 58 (m, ISO 100) usado a f/8 puede iluminar correctamente un sujeto de hasta unos 7,25 m.",
-          "Subir el mismo flash a ISO 400 duplica el GN a unos 116, así que a f/8 llega a unos 14,5 m. Cuatro veces el ISO y solo el doble de GN es la relación de raíz cuadrada.",
-          "Con un flash de GN 60 (m, ISO 100) y un sujeto a 5 m, la apertura necesaria es f/12. A ISO 400 necesitas f/24.",
-          "Pasar de ISO 100 a 200 multiplica el GN por unos 1,41, de modo que un GN 58 pasa a ser de unos 82.",
-          "Un flash de GN 190 (pies, ISO 100) usado a f/5.6 llega a unos 33,9 ft."
-        ]
+        "heading": "Calcular el diafragma a partir de la distancia",
+        "steps": [
+          "Comprueba el NG del fabricante y su ISO de referencia, y ajústalo a tu ISO real con NG × √(ISO ÷ 100).",
+          "Diafragma = NG ÷ distancia. Con un flash de NG 60 (m, ISO 100) y un sujeto a 5 m, necesitas f/12.",
+          "Sube el ISO a 400 y el NG pasa a 120, lo que pide f/24. Si no puedes llegar a ese diafragma, baja la potencia del flash o aléjate."
+        ],
+        "note": "Los pies funcionan igual. Un flash de NG 190 (pies, ISO 100) a f/5.6 alcanza unos 33,9 pies."
       },
       {
-        "heading": "Cuándo usarla",
+        "heading": "¿Cuánto NG pierdes al reducir la potencia?",
         "body": [
-          "Ayuda al usar el flash en modo manual o con un estroboscopio fuera de cámara, para valorar a qué apertura y distancia obtienes suficiente luz. También sirve para preparar de antemano una tabla de referencia en eventos donde las distancias cambian a menudo."
-        ]
+          "El NG crece con la raíz cuadrada de la potencia. Partiendo de un NG a plena potencia de 60:"
+        ],
+        "table": {
+          "headers": [
+            "Potencia",
+            "NG"
+          ],
+          "rows": [
+            [
+              "1/1",
+              "60"
+            ],
+            [
+              "1/2",
+              "aprox. 42,4"
+            ],
+            [
+              "1/4",
+              "30"
+            ],
+            [
+              "1/8",
+              "aprox. 21,2"
+            ],
+            [
+              "1/16",
+              "15"
+            ]
+          ]
+        }
       },
       {
-        "heading": "Límites y errores frecuentes",
+        "heading": "Por qué los resultados reales se alejan de los números",
         "list": [
-          "Un flash con cabezal zoom tiene un GN distinto en cada posición de zoom. Introduce el GN de la posición de zoom que realmente usas.",
-          "El GN publicado se mide en condiciones ideales. La reflectividad de la sala, el tamaño del sujeto y los difusores pueden hacer que los resultados reales difieran mucho.",
-          "Rebotar el flash en el techo o una pared, o usar un difusor o una ventana de luz, reduce la luz que llega al sujeto. Puede que necesites una apertura más abierta o una distancia menor que la indicada.",
-          "Reducir la potencia del flash reduce el GN. Si introdujiste el GN a plena potencia, supón una distancia menor a potencias fraccionadas (1/2, 1/4, etc.).",
-          "La velocidad de obturación no afecta a este cálculo, pero superar la velocidad de sincronización del flash puede tapar parte del fotograma."
+          "Los flashes con cabezal zoom tienen un NG distinto en cada posición del zoom. Introduce el valor de la posición que realmente usas.",
+          "El NG publicado se mide en condiciones ideales. La reflectividad de la sala y el tamaño del sujeto pueden cambiar mucho el resultado.",
+          "Rebotar el flash o usar un difusor o una ventana de luz reduce la luz que llega al sujeto, así que hay que abrir el diafragma o acercarse.",
+          "La velocidad de obturación no entra en este cálculo, pero superar la velocidad de sincronización del flash puede dejar parte del encuadre tapada."
         ]
       }
     ],
@@ -3196,28 +3443,28 @@
     "faqTitle": "Preguntas frecuentes",
     "faq": [
       {
-        "question": "¿Por qué solo es compatible con Nikon, algunos modelos Canon y algunos cuerpos Sony por ahora?",
-        "answer": "Nikon documenta este valor (ShutterCount) como un número sin cifrar dentro de su bloque MakerNote, algo que hemos verificado de forma independiente con archivos reales de cámara. Canon publica la ubicación de almacenamiento para un puñado de cuerpos EOS R —la R5, la R6, la R6 Mark II, la R7, la R8, la R10, la R50, la R100 y la RP—, así que también son compatibles. La serie profesional original de Canon (EOS-1D, EOS-1Ds, EOS-1D Mark II, EOS-1Ds Mark II y EOS-1Ds Mark II N, en CR2/JPEG) está documentada del mismo modo, así que también es compatible. De Sony admitimos la A7M5, A1 II, A7R VI, A6700, A7C II, A7C R y FX2: la ubicación de almacenamiento está documentada públicamente y el valor se guarda en un bloque ligeramente ofuscado que desciframos. Lo hemos verificado con archivos ARW y JPEG reales de una A7M5; los demás usan el mismo formato documentado y se añadieron por ese motivo. Otros cuerpos Sony y otros fabricantes (Fujifilm, Olympus, Panasonic, Pentax) o no guardan un valor equivalente en el archivo, o lo hacen de una forma que varía según el modelo y requiere trabajo aparte para cada cámara. Iremos ampliando la compatibilidad con otras marcas de forma progresiva."
+        "question": "¿Por qué por ahora solo es compatible con Nikon, algunos Canon y algunos Sony?",
+        "answer": "Nikon guarda el contador de disparos en la nota del fabricante sin cifrar, algo que confirma la documentación pública, y lo hemos verificado con archivos de cámaras reales. En Canon, la ubicación está documentada solo para ciertos modelos EOS R (R5, R6, R6 Mark II, R7, R8, R10, R50, R100, RP) y para los primeros cuerpos profesionales (EOS-1D, 1Ds, 1D Mark II, 1Ds Mark II, 1Ds Mark II N). En Sony, la ubicación está documentada para la A7 V, A1 II, A7R VI, A6700, A7C II, A7C R y FX2, y el valor está ligeramente ofuscado, así que la herramienta lo decodifica. Solo la A7 V se comprobó con archivos ARW y JPEG reales. Los demás modelos de Sony y las demás marcas (Fujifilm, Olympus, Panasonic, Pentax) o no registran el valor en absoluto o lo guardan de forma específica de cada modelo, lo que requiere trabajo individual."
       },
       {
-        "question": "¿Es compatible con cámaras Canon?",
-        "answer": "Sí, con un puñado de modelos. Actualmente son compatibles la EOS R5, la EOS R6, la EOS R6 Mark II, la EOS R7, la EOS R8, la EOS R10, la EOS R50, la EOS R100 y la EOS RP (solo archivos CR3), además de la serie profesional original EOS-1D, EOS-1Ds, EOS-1D Mark II, EOS-1Ds Mark II y EOS-1Ds Mark II N (archivos CR2/JPEG). A diferencia de Nikon, Canon guarda este valor en una posición de byte distinta para casi cada modelo de cámara, y actualmente solo existe una ubicación documentada públicamente para estos catorce cuerpos. El resto de cámaras Canon, antiguas o nuevas (incluida la EOS-1D Mark III), no están mapeadas."
+        "question": "¿Funciona con cámaras Canon?",
+        "answer": "En parte. Es compatible con las EOS R5, R6, R6 Mark II, R7, R8, R10, R50, R100 y RP (solo archivos CR3), y con las primeras profesionales EOS-1D, 1Ds, 1D Mark II, 1Ds Mark II y 1Ds Mark II N (CR2 y JPEG). A diferencia de Nikon, Canon guarda el valor en un lugar distinto en casi cada modelo, y estas catorce son las únicas ubicaciones confirmadas públicamente. Todos los demás modelos de Canon, antiguos y nuevos, no están mapeados."
       },
       {
-        "question": "¿Admite cámaras Sony?",
-        "answer": "Por ahora las Sony A7M5 (α7 V), A1 II, A7R VI, A6700, A7C II, A7C R y FX2, tanto en archivos ARW como en JPEG de cámara. El conteo solo sube con el obturador mecánico, así que hace falta una foto tomada con él. En la A7M5, A1 II y A7R VI las fotos con obturador electrónico (silencioso) no llevan el valor, y la herramienta lo indica en lugar de forzar un número. Solo la A7M5 se ha verificado con archivos reales; las demás se añadieron por compartir su formato documentado. El resto de cuerpos Sony aún no son compatibles."
+        "question": "¿Funciona con cámaras Sony?",
+        "answer": "Es compatible con la A7 V (A7M5), A1 II, A7R VI, A6700, A7C II, A7C R y FX2, y lee tanto archivos ARW como JPEG de cámara. El contador solo sube con el obturador mecánico, así que sube una foto hecha de ese modo. En la A7 V, A1 II y A7R VI, las fotos con obturador electrónico (silencioso) no registran valor, por lo que la herramienta muestra un aviso en lugar de forzar un número. Solo la A7 V se verificó con archivos reales, y las demás se apoyan en documentación pública del mismo formato. Los demás modelos de Sony aún no son compatibles."
       },
       {
-        "question": "¿Funciona con archivos JPEG o solo con RAW?",
-        "answer": "Con ambos. Los JPEG tomados directamente por la cámara conservan los mismos datos MakerNote que los archivos NEF, siempre que no se hayan vuelto a guardar o editado con otro programa (lo que normalmente elimina o reescribe estos metadatos)."
+        "question": "¿Funciona con JPEG o solo con archivos RAW?",
+        "answer": "Con ambos. Un JPEG recién salido de la cámara conserva los mismos datos de la nota del fabricante que el NEF, siempre que no se haya vuelto a guardar ni editar en otro programa."
       },
       {
         "question": "¿Se sube mi foto a algún sitio?",
-        "answer": "No. El archivo se lee y analiza por completo en tu navegador mediante JavaScript; nunca se envía a ningún servidor, igual que el resto de herramientas de ExifLens."
+        "answer": "No. El archivo se analiza con JavaScript en tu navegador y nunca se envía a un servidor, igual que con el resto de herramientas de ExifLens."
       },
       {
-        "question": "¿Cambia el conteo de disparos si reinicio o formateo la cámara?",
-        "answer": "No. El conteo de disparos no es un ajuste, sino un total acumulado dentro de la cámara, así que restablecer los ajustes o formatear la tarjeta normalmente no lo borra ni lo devuelve a cero. Esta herramienta no se conecta al cuerpo: lee el valor escrito en el archivo de la foto, que es el conteo en el momento en que se tomó, y las fotos guardadas de nuevo en un editor o recibidas por mensajería y redes sociales pueden haberlo perdido. Si compras de segunda mano, pide un original hecho el mismo día."
+        "question": "¿Restablecer o formatear la cámara cambia el contador de disparos?",
+        "answer": "No. El contador no es un ajuste sino un recuento acumulado de cuántas veces ha funcionado la cámara, así que restablecer los ajustes o formatear una tarjeta normalmente no lo borra ni lo devuelve a cero. Esta herramienta no se conecta al cuerpo de la cámara. Lee el valor guardado en el archivo de la foto, que es el recuento en el momento en que se hizo esa foto. Una imagen que se guardó de nuevo en un editor, o que se recibió por una aplicación de mensajería o una red social, puede haber perdido esta información. Si compras de segunda mano, pide un original hecho ese mismo día."
       }
     ],
     "supportCanon": "Canon - EOS R5, EOS R6, EOS R6 Mark II, EOS R7, EOS R8, EOS R10, EOS R50, EOS R100, EOS RP, PowerShot G5 X Mark II (solo archivos CR3); EOS-1D, EOS-1Ds, EOS-1D Mark II, EOS-1Ds Mark II, EOS-1Ds Mark II N (archivos CR2/JPEG)",
@@ -3229,36 +3476,64 @@
     "exampleRightAlt": "Foto de una cámara DSLR usada siendo inspeccionada antes de comprarla",
     "sections": [
       {
-        "heading": "Cómo lee el valor",
+        "heading": "Qué es compatible, de un vistazo",
         "body": [
-          "Muchas cámaras registran el contador del obturador en una zona específica del fabricante dentro del archivo de la foto, llamada MakerNote. Los visores EXIF habituales no interpretan esa zona, así que el valor queda oculto, pero esta herramienta lee los bytes en bruto del archivo y lo encuentra directamente.",
-          "En Nikon lee el campo del contador del obturador, sin cifrar, dentro del MakerNote. En Canon lee una ubicación de almacenamiento documentada públicamente en los archivos CR3 de las EOS R5, R6, R6 Mark II, R7, R8, R10, R50, R100 y RP, y en los archivos CR2/JPEG de las EOS-1D, 1Ds, 1D Mark II, 1Ds Mark II y 1Ds Mark II N originales. En los cuerpos Sony admitidos (A7M5, A1 II, A7R VI, A6700, A7C II, A7C R, FX2) descifra un bloque ligeramente ofuscado de los archivos ARW y JPEG de cámara para leer el contador del obturador mecánico. Todo se ejecuta en tu navegador y tu foto nunca se envía a ningún sitio."
+          "La herramienta lee el contador de disparos de la zona específica del fabricante dentro del archivo (la nota del fabricante). Los visores EXIF habituales no interpretan esa zona, por eso el número no aparece en ellos."
+        ],
+        "table": {
+          "headers": [
+            "Marca",
+            "Tipo de archivo",
+            "Modelos compatibles"
+          ],
+          "rows": [
+            [
+              "Nikon",
+              "NEF, JPEG de cámara",
+              "Cámaras Nikon (lee la entrada del contador de disparos sin cifrar)"
+            ],
+            [
+              "Canon",
+              "CR3",
+              "EOS R5, R6, R6 Mark II, R7, R8, R10, R50, R100, RP"
+            ],
+            [
+              "Canon",
+              "CR2, JPEG",
+              "EOS-1D, 1Ds, 1D Mark II, 1Ds Mark II, 1Ds Mark II N"
+            ],
+            [
+              "Sony",
+              "ARW, JPEG de cámara",
+              "A7 V (A7M5), A1 II, A7R VI, A6700, A7C II, A7C R, FX2 (fotogramas con obturador mecánico)"
+            ]
+          ]
+        },
+        "note": "Los modelos de Canon y Sony que no aparecen arriba, y también Fujifilm, Olympus, Panasonic y Pentax, no son compatibles. Con un archivo no compatible, la herramienta muestra un aviso en lugar de forzar un número."
+      },
+      {
+        "heading": "Comprobar una cámara de segunda mano antes de comprarla",
+        "steps": [
+          "Pide al vendedor un archivo original recién salido de la cámara, no uno editado o que haya pasado por redes sociales.",
+          "Súbelo aquí para ver el nombre del modelo y el contador de disparos.",
+          "Compara el contador con la vida útil del obturador que indica el fabricante para ese modelo.",
+          "Si no hay valor o el modelo no es compatible, juzga la cámara revisando su estado y funcionamiento en persona."
         ]
       },
       {
-        "heading": "Cómo usarla y qué admite",
+        "heading": "Cómo leer el número con sensatez",
         "list": [
-          "Arrastra un RAW de Nikon (.NEF), un JPEG de la cámara un archivo CR3 o CR2 de Canon o un archivo ARW de un cuerpo Sony admitido, y aparecerán el modelo de cámara y el contador del obturador.",
-          "Se admiten NEF y JPEG de cámara de Nikon, y archivos CR3 o CR2 de los modelos de Canon indicados, y ARW y JPEG de cámara de los cuerpos Sony indicados (fotos con obturador mecánico).",
-          "Otros cuerpos de Canon, los cuerpos Sony distintos de los indicados, Fujifilm, Olympus, Panasonic y Pentax no se admiten, porque o no guardan el valor en el archivo o lo guardan de forma distinta según el modelo, lo que exige un trabajo aparte.",
-          "Si subes un archivo de una cámara no admitida, la herramienta no fuerza un número; te indica que esa cámara no es compatible."
+          "El contador de disparos es solo una referencia del estado de la cámara. Las cifras de vida útil varían según el modelo, y superarlas no significa que la cámara falle enseguida.",
+          "Las fotos editadas o subidas a redes sociales suelen perder sus metadatos, así que puede no haber valor.",
+          "Algunas cámaras sin espejo registran exposiciones del sensor en lugar de accionamientos del obturador, así que el número puede no significar lo mismo que un contador de obturador mecánico.",
+          "Algunos modelos antiguos o de gama de entrada no registran este valor nunca, así que ninguna herramienta puede leerlo."
         ]
       },
       {
-        "heading": "Cuándo usarla",
+        "heading": "Cuánto se ha verificado cada marca",
         "body": [
-          "Es útil antes de comprar una cámara de segunda mano, para comprobar tú mismo el contador del obturador con la foto original que envía el vendedor. También puedes usarla para vigilar el uso de tu propia cámara con el tiempo."
-        ]
-      },
-      {
-        "heading": "Límites y errores frecuentes",
-        "list": [
-          "Las fotos que pasaron por edición o redes sociales pueden haber perdido sus metadatos, así que el valor puede faltar. Usa el archivo original directamente de la cámara.",
-          "El contador del obturador es solo una referencia para juzgar el estado de una cámara. La durabilidad nominal del obturador varía según el modelo, y superarla no significa que la cámara falle de inmediato.",
-          "Algunas cámaras sin espejo cuentan exposiciones del sensor y no accionamientos del obturador mecánico, así que el número puede significar algo distinto.",
-          "Algunos modelos antiguos o de gama de entrada no registran este valor en absoluto, así que ninguna herramienta puede leerlo.",
-          "La compatibilidad con los modelos Canon admitidos (R5/R6 y otros, incluida la serie EOS-1D más antigua) se basa en datos publicados y no se ha verificado con cada unidad y versión de firmware. Si un contador parece incorrecto, avísanos.",
-          "En los cuerpos Sony admitidos el conteo solo sube con fotos tomadas con el obturador mecánico, y las fotos con obturador electrónico (silencioso) no llevan un valor legible. La A7M5 se verificó con archivos reales; las A1 II, A7R VI, A6700, A7C II, A7C R y FX2 se añadieron por compartir el mismo formato documentado, sin verificación con archivos reales."
+          "Nikon se ha verificado directamente con archivos de cámaras reales. La compatibilidad con Canon se basa en material publicado y no se ha confirmado en todos los productos y versiones de firmware.",
+          "En Sony, el contador solo aumenta con las tomas hechas con el obturador mecánico. Las tomas con obturador electrónico (silencioso) pueden no mostrar valor o dejar el contador sin cambios. La A7 V se verificó con archivos reales, mientras que la A1 II, A7R VI, A6700, A7C II, A7C R y FX2 se añadieron según documentación pública del mismo formato y no se han comprobado en las cámaras físicas. Si un valor te parece raro, avísanos."
         ]
       }
     ],
@@ -3306,53 +3581,107 @@
     "faq": [
       {
         "question": "¿Cuándo son exactamente la hora dorada y la hora azul?",
-        "answer": "La hora dorada ocurre mientras la altitud del sol está entre aproximadamente -0,83° y +6° sobre el horizonte; la hora azul, entre aproximadamente -6° y -0,83°. Tanto la duración como el horario de cada intervalo varían según la fecha y la ubicación."
+        "answer": "La hora dorada es cuando la altura del sol está entre aprox. -0,83° y +6°, y la hora azul cuando está entre aprox. -6° y -0,83°. Cada una ocurre una vez en torno al amanecer y otra en torno al atardecer."
       },
       {
-        "question": "¿Por qué las horas parecen incorrectas si introduzco coordenadas de otra región?",
-        "answer": "Esta calculadora tiene un diseño ligero que no usa una base de datos de zonas horarias: muestra las horas calculadas en la zona horaria actual de este dispositivo (navegador). Eso es preciso para tu entorno inmediato cuando usas \"Usar mi ubicación\", pero si introduces manualmente coordenadas de una zona horaria completamente distinta, las horas mostradas reflejan la zona horaria de este dispositivo, no la hora local de ese lugar."
+        "question": "¿Por qué las horas parecen incorrectas cuando introduzco coordenadas de otro país?",
+        "answer": "Porque las horas calculadas se muestran en la zona horaria actual de tu dispositivo. Para coordenadas en el extranjero, suma o resta la diferencia horaria para obtener la hora local."
       },
       {
         "question": "¿Se envía mi ubicación a un servidor?",
-        "answer": "No. Tu latitud y longitud solo se usan para el cálculo en tu navegador; nunca se envían ni se guardan en ningún sitio. El botón \"Usar mi ubicación\" simplemente utiliza el aviso de permiso de ubicación estándar de tu navegador."
+        "answer": "No. La latitud y la longitud se usan solo dentro de tu navegador y no se envían ni se guardan en ningún sitio."
       },
       {
-        "question": "¿Tengo que conceder permiso de ubicación para usar esto?",
-        "answer": "No — puedes introducir la latitud y la longitud manualmente y usar la calculadora sin conceder ningún permiso de ubicación."
+        "question": "¿Puedo usarla sin permitir el acceso a la ubicación?",
+        "answer": "Sí. Escribe tú mismo la latitud y la longitud y funciona sin ningún permiso de ubicación."
+      },
+      {
+        "question": "¿Merece la pena disparar cuando termina la hora dorada?",
+        "answer": "Por la tarde, la hora azul sigue a la hora dorada. El cielo se vuelve de un azul profundo, que combina muy bien con las luces de la ciudad si usas trípode."
       }
     ],
     "exampleLeftAlt": "Foto de paisaje tomada durante la hora dorada, con luz cálida y suave",
     "exampleRightAlt": "Foto de paisaje tomada durante la hora azul, con luz fría y tenue",
     "sections": [
       {
-        "heading": "Cómo funciona el cálculo",
+        "heading": "Las cuatro franjas del día",
         "body": [
-          "La calculadora obtiene la altura del sol a partir de tu fecha y de la latitud/longitud, y halla los tramos horarios en los que está dentro de ciertas bandas. El amanecer y el atardecer son el momento en que el borde superior del sol toca el horizonte (altura de unos -0,83°). La hora dorada va desde ese momento hasta una altura de unos +6°, y la hora azul abarca de unos -6° hasta el amanecer (o desde justo después del atardecer hasta -6°).",
-          "Los resultados se muestran como hora azul de la mañana, hora dorada de la mañana, hora dorada de la tarde y hora azul de la tarde. Tu ubicación solo se usa en tu navegador y nunca se envía a un servidor."
-        ]
+          "Estos son los valores para Incheon, Corea del Sur (latitud 37,4563, longitud 126,7052) el 2 de octubre de 2026, en hora local."
+        ],
+        "table": {
+          "headers": [
+            "Franja",
+            "Hora"
+          ],
+          "rows": [
+            [
+              "Hora azul de la mañana",
+              "aprox. 06:03–06:29"
+            ],
+            [
+              "Hora dorada de la mañana",
+              "aprox. 06:29–07:03"
+            ],
+            [
+              "Hora dorada de la tarde",
+              "aprox. 17:40–18:15"
+            ],
+            [
+              "Hora azul de la tarde",
+              "aprox. 18:15–18:41"
+            ]
+          ]
+        },
+        "note": "El amanecer y el atardecer se cuentan cuando el borde superior del sol toca el horizonte (una altura de aprox. -0,83°). La hora dorada va desde ese momento hasta una altura de aprox. +6°, y la hora azul abarca alturas desde aprox. -6° hasta el amanecer, o desde la puesta del sol hasta -6°."
       },
       {
-        "heading": "Ejemplos con números",
-        "list": [
-          "En Incheon, Corea (latitud 37,4563, longitud 126,7052) el 2 de octubre de 2026, la hora azul de la mañana va de aprox. 06:03 a 06:29 y la hora dorada de la mañana de aprox. 06:29 a 07:03. La hora dorada de la tarde va de aprox. 17:40 a 18:15 y la hora azul de la tarde de aprox. 18:15 a 18:41.",
-          "En el mismo lugar, la hora dorada de la tarde en el solsticio de verano (21 de junio) va de aprox. 19:18 a 19:57 (unos 39 minutos), y en el solsticio de invierno (21 de diciembre) de aprox. 16:37 a 17:18 (unos 41 minutos). Las horas cambian mucho con la estación, pero la duración se mantiene parecida.",
-          "Cerca del ecuador, en Singapur (2 de octubre de 2026), la hora dorada dura unos 27 minutos y la azul unos 21, menos que en Incheon, porque el sol se pone en un ángulo más vertical.",
-          "En Tromsø, en el Ártico (latitud 69,65°), el sol no se pone el 21 de junio y no sale el 21 de diciembre, así que no hay hora dorada ni azul, y la calculadora muestra una nota que lo indica."
-        ]
-      },
-      {
-        "heading": "Cuándo usarla",
+        "heading": "Qué cambia con la estación y la latitud",
         "body": [
-          "Cuando ya sabes dónde y cuándo vas a fotografiar, te ayuda a fijar con exactitud la hora de llegada y de preparación antes del amanecer. También sirve para comparar qué día y a qué hora de un viaje es mejor para disparar."
+          "Las horas del reloj cambian mucho a lo largo del año, pero la duración de la hora dorada se mantiene bastante parecida. La latitud, en cambio, cambia mucho la duración."
+        ],
+        "table": {
+          "headers": [
+            "Lugar y fecha",
+            "Resultado"
+          ],
+          "rows": [
+            [
+              "Incheon, 21 de junio (solsticio de verano), hora dorada de la tarde",
+              "aprox. 19:18–19:57 (unos 39 minutos)"
+            ],
+            [
+              "Incheon, 21 de diciembre (solsticio de invierno), hora dorada de la tarde",
+              "aprox. 16:37–17:18 (unos 41 minutos)"
+            ],
+            [
+              "Singapur, 2 de octubre",
+              "hora dorada de unos 27 minutos, hora azul de unos 21 minutos"
+            ],
+            [
+              "Tromsø, Noruega, 21 de junio / 21 de diciembre",
+              "el sol no se pone o no sale, así que no hay franjas"
+            ]
+          ]
+        },
+        "list": [
+          "Cerca del ecuador el sol cae casi en vertical, así que ambas franjas son cortas."
         ]
       },
       {
-        "heading": "Límites y errores frecuentes",
+        "heading": "Planifica tu sesión",
+        "steps": [
+          "Introduce la latitud y la longitud de tu lugar y la fecha, o pulsa «Usar mi ubicación».",
+          "Llega unos 30 minutos antes de la hora de inicio para decidir el encuadre y montar el trípode.",
+          "Aprovecha la luz cálida y baja de la hora dorada y, a continuación, prepara el trípode y velocidades lentas para la hora azul.",
+          "Si comparas varios días, cambia la fecha y elige el mejor de tu calendario."
+        ]
+      },
+      {
+        "heading": "Cómo leer los resultados",
         "list": [
-          "Las horas se muestran en la zona horaria actual de este dispositivo. Si introduces coordenadas de otra región, puede que no sean la hora local de ese lugar, así que ten en cuenta la diferencia horaria.",
-          "El cálculo refleja solo la posición geométrica del sol. Las nubes, la neblina, las condiciones atmosféricas y el relieve, como montañas o edificios, pueden cambiar cuándo aparece realmente la luz.",
-          "La hora dorada y la azul no tienen bordes nítidos; la luz cambia gradualmente. Llega y prepárate unos minutos antes de la hora de inicio para ir sobre seguro.",
-          "En latitudes altas, el sol de medianoche del pleno verano y la noche polar del pleno invierno pueden hacer que esas bandas no se den.",
+          "Las horas siguen la zona horaria del dispositivo que usas (tu navegador). Si introduces coordenadas de otra región, el resultado puede no estar en la hora local de ese lugar, así que ten en cuenta la diferencia horaria.",
+          "El cálculo usa solo la posición geométrica del sol. Las nubes, la bruma, las montañas y los edificios pueden cambiar cuándo llega realmente la luz.",
+          "La hora dorada y la hora azul no empiezan ni terminan con una línea nítida. La luz cambia poco a poco.",
           "La latitud es positiva al norte y negativa al sur, y la longitud es positiva al este y negativa al oeste. Un signo equivocado te lleva a un lugar completamente distinto."
         ]
       }
