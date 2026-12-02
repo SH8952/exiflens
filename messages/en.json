@@ -1321,52 +1321,118 @@
     "faqTitle": "Frequently Asked Questions",
     "faq": [
       {
-        "question": "What is hyperfocal distance?",
-        "answer": "It's the focus distance that gives you the maximum depth of field for a given focal length and aperture — everything from half that distance to infinity appears acceptably sharp."
+        "question": "Where should I focus to keep a nearby flower and a distant mountain sharp?",
+        "answer": "Start near the hyperfocal distance. At 24mm and f/11 on full frame that is about 1.77 m, which keeps everything from about 0.89 m to infinity acceptably sharp. If the flower is closer than that, stop down further or consider focus stacking."
       },
       {
-        "question": "Why does sensor size affect the result?",
-        "answer": "Smaller sensors need a smaller circle of confusion to look equally sharp when viewed at the same size, which changes the depth of field for the same focal length and aperture."
+        "question": "What is the most effective way to blur the background more?",
+        "answer": "Get closer to your subject and keep the background far away. Then open the aperture, and if the framing allows, use a longer focal length. At 3 m, a 50mm f/2.8 gives about 60 cm of depth, while an 85mm f/2.8 gives only about 20 cm."
       },
       {
-        "question": "Is this exact for my camera?",
-        "answer": "It's a close, industry-standard approximation. For critical work, treat the results as a starting point rather than an exact guarantee."
+        "question": "Where do I measure the subject distance from?",
+        "answer": "From the sensor (focal plane) inside the camera, not from the front of the lens. At close distances a few centimeters make a large difference."
+      },
+      {
+        "question": "Do I enter the equivalent focal length on a crop-sensor camera?",
+        "answer": "No. Enter the actual focal length marked on the lens and pick the APS-C or Micro Four Thirds sensor size. Using the equivalent value would apply the crop factor twice and skew the result."
       }
     ],
     "exampleLeftAlt": "Photo focused on a close subject with a shallow depth of field",
     "exampleRightAlt": "Photo focused on a distant subject with a deep depth of field",
     "sections": [
       {
-        "heading": "How the calculation works",
+        "heading": "Reading the result for real scenes",
         "body": [
-          "The calculator first finds the hyperfocal distance, H = f²/(N·c) + f, where f is focal length, N is the f-number and c is the circle of confusion set by sensor size. For a subject distance s it then finds the near limit Dn = H·s/(H+(s−f)) and the far limit Df = H·s/(H−(s−f)); the difference is the total depth of field.",
-          "When the subject distance reaches the hyperfocal distance or more, the far limit is shown as infinity. Enter the distance from the camera sensor (focal plane) to the subject."
-        ]
+          "Every figure below assumes a full-frame sensor (circle of confusion 0.03 mm). Enter the same values and you will get the same numbers."
+        ],
+        "table": {
+          "headers": [
+            "Scene",
+            "Settings",
+            "Sharp zone",
+            "Width"
+          ],
+          "rows": [
+            [
+              "Portrait",
+              "85mm f/1.8, subject at 3 m (about 10 ft)",
+              "about 2.94–3.07 m (9.6–10.1 ft)",
+              "about 13 cm (5 in)"
+            ],
+            [
+              "Landscape",
+              "24mm f/11, focused at 1.77 m (hyperfocal)",
+              "about 0.89 m to infinity (2.9 ft to infinity)",
+              "to infinity"
+            ],
+            [
+              "Street",
+              "35mm f/8, focused at 3 m",
+              "about 1.90–7.09 m (6.2–23.3 ft)",
+              "about 5.2 m (17 ft)"
+            ]
+          ]
+        },
+        "note": "In a tight portrait, focusing on the eyes can already leave the tip of the nose or the ears outside the sharp zone. The wide zone in the street example is why zone focusing works: you set the distance once and keep walking."
       },
       {
-        "heading": "Worked examples",
-        "list": [
-          "On full frame (circle of confusion 0.03 mm), a 50 mm lens at f/1.8 focused at 2 m has a hyperfocal distance of about 46.3 m. The sharp zone runs from about 1.92 m to 2.09 m, a total depth of field of only about 17 cm.",
-          "An 85 mm lens at f/1.8 on a portrait subject 3 m away gives roughly 2.94 m to 3.07 m (about 13 cm). That is why you need to place focus precisely on the eyes.",
-          "A 24 mm lens at f/11 focused at 3 m has a hyperfocal distance of about 1.77 m, so the far limit is infinity and the near limit is about 1.12 m. Everything from 1.12 m to infinity is sharp.",
-          "With the same 50 mm, f/8 and 2 m, full frame gives about 1.69 m to 2.46 m (about 77 cm), while Micro Four Thirds (circle of confusion 0.015 mm) gives about 1.83 m to 2.21 m (about 38 cm). Sensor size changes the result."
-        ]
-      },
-      {
-        "heading": "When to use it",
+        "heading": "Change one thing at a time",
         "body": [
-          "For landscapes, use it to find where to focus so a nearby flower and a distant mountain are both sharp. For portraits, use it to judge how far to open the aperture for enough background blur. Before buying a lens you can also compare the depth of field of f/1.4 and f/2.8 at the same angle of view in numbers."
+          "Start from a full-frame 50mm at f/2.8 focused at 3 m, which gives about 2.73–3.33 m (roughly 60 cm of depth). Here is what happens when you change a single value."
+        ],
+        "table": {
+          "headers": [
+            "Change",
+            "Sharp zone",
+            "Width",
+            "Versus baseline"
+          ],
+          "rows": [
+            [
+              "Baseline (50mm, f/2.8, 3 m)",
+              "2.73–3.33 m",
+              "about 60 cm",
+              "-"
+            ],
+            [
+              "Stop down to f/5.6",
+              "2.51–3.74 m",
+              "about 1.23 m",
+              "about 2x"
+            ],
+            [
+              "Move subject to 6 m",
+              "5.00–7.50 m",
+              "about 2.49 m",
+              "about 4x"
+            ],
+            [
+              "Switch to 85mm",
+              "2.90–3.11 m",
+              "about 20 cm",
+              "about one third"
+            ]
+          ]
+        },
+        "list": [
+          "In this setup, subject distance mattered most, then aperture, then focal length. If you want a softer background, stepping closer to your subject helps as much as opening the aperture."
         ]
       },
       {
-        "heading": "Limits and common mistakes",
-        "list": [
-          "The circle of confusion is a viewing-condition reference value. If you print large or zoom in far, the truly sharp zone can be narrower than calculated.",
-          "Stopping down too far softens the whole image through diffraction. Closing to f/22 for more depth of field is not always a gain.",
-          "The calculation assumes focus lands exactly where you aimed. With shallow depth of field, small autofocus errors change the result a lot.",
-          "Choosing a sensor size that does not match your camera shifts the result. On a crop body, check the sensor size first.",
-          "Enter the real focal length printed on the lens, not an equivalent value."
+        "heading": "The assumption behind the numbers",
+        "body": [
+          "Depth of field depends on what you agree to call sharp. That agreement is the circle of confusion. The defaults here are 0.03 mm for full frame, 0.02 mm for APS-C and 0.015 mm for Micro Four Thirds, roughly the sensor diagonal divided by 1,500.",
+          "These values assume a standard print or screen viewing size. If you make a large print or inspect the file at 100%, the zone that actually looks sharp will be narrower than the calculation. For important work, stop down a little more than the numbers suggest."
         ]
+      },
+      {
+        "heading": "When the result will not match reality",
+        "list": [
+          "Enter the real focal length printed on the lens, not an equivalent. On a crop body, choose the matching sensor size instead.",
+          "Measure the subject distance from the sensor (focal plane), not the front of the lens. Most bodies have a Φ mark on top that shows where that plane is.",
+          "A small autofocus error ruins shallow-depth shots. At f/1.8, zoom in on the back of the camera to check critical focus."
+        ],
+        "note": "Closing down to f/16–f/22 adds diffraction softening, so a larger calculated depth of field does not always mean a sharper picture."
       }
     ],
     "related": {
@@ -1410,52 +1476,135 @@
     "faqTitle": "Frequently Asked Questions",
     "faq": [
       {
-        "question": "What does ‘a stop’ mean?",
-        "answer": "One stop is a doubling or halving of the light reaching your sensor — one full click on most aperture, shutter speed, or ISO dials."
+        "question": "Why does the aperture change by about 1.41 instead of 2 per stop?",
+        "answer": "Because light gathering depends on the area of the opening, which scales with the square of its diameter. To double the area you multiply the diameter by the square root of 2 (about 1.41), and the f-number moves by that same factor."
       },
       {
-        "question": "Why does the aperture calculation use a factor of 2?",
-        "answer": "Light passes through a lens opening, so it scales with area, not diameter — that’s why the f-number needs to change more than shutter speed or ISO to represent the same one-stop change."
+        "question": "I want to freeze motion but the photo gets too dark. What now?",
+        "answer": "Make up for the faster shutter by opening the aperture or raising ISO. If that is still not enough, adding light is the real solution."
       },
       {
-        "question": "Can I freeze motion without changing my exposure?",
-        "answer": "Yes — set ‘Change’ to Shutter Speed and pick a faster speed, then choose Aperture or ISO to compensate with, and the calculator gives you the exact value that keeps the same brightness."
+        "question": "How is this different from exposure compensation?",
+        "answer": "Exposure compensation changes how bright the final picture is. This calculator keeps the brightness the same and only changes the combination of aperture, shutter speed and ISO that produces it."
       }
     ],
     "exampleLeftAlt": "Freeze-motion photo made with a fast shutter speed",
     "exampleRightAlt": "Motion-blur photo made with a slow shutter speed",
     "sections": [
       {
-        "heading": "How the calculation works",
+        "heading": "What one stop looks like in practice",
         "body": [
-          "Exposure is the sum of the brightness that aperture, shutter speed and ISO produce. The calculator converts all three to the same unit, the stop. Doubling shutter time or ISO adds one stop, while aperture follows the area of the opening, so it scales with the inverse square of the f-number. That is why going from f/4 to f/2.8 adds one stop.",
-          "You pick one setting you want to change and one setting to compensate with. The third stays at its baseline value, and the calculator finds the compensating value that keeps overall brightness the same."
-        ]
+          "The table shows equivalent exposures moving in whole stops. The baseline is 1/125 s, f/5.6, ISO 400."
+        ],
+        "table": {
+          "headers": [
+            "Versus baseline",
+            "Shutter speed",
+            "Aperture",
+            "ISO"
+          ],
+          "rows": [
+            [
+              "-2 stops (darker)",
+              "1/500",
+              "f/11",
+              "100"
+            ],
+            [
+              "-1 stop",
+              "1/250",
+              "f/8",
+              "200"
+            ],
+            [
+              "Baseline",
+              "1/125",
+              "f/5.6",
+              "400"
+            ],
+            [
+              "+1 stop",
+              "1/60",
+              "f/4",
+              "800"
+            ],
+            [
+              "+2 stops (brighter)",
+              "1/30",
+              "f/2.8",
+              "1600"
+            ]
+          ]
+        },
+        "note": "Each aperture step multiplies the f-number by about 1.41 (the square root of 2), because the area of the opening scales with the square of its diameter."
       },
       {
-        "heading": "Worked examples",
-        "list": [
-          "From a baseline of f/4, 1/125 s and ISO 400, raising shutter speed to 1/500 s to freeze motion (2 stops) needs f/2 to compensate with aperture while ISO stays fixed.",
-          "From the same baseline, opening to f/2 (2 stops) and compensating with shutter speed gives 1/500 s. It agrees with the example above.",
-          "From the same baseline, lowering ISO to 100 (2 stops) while keeping aperture fixed means slowing the shutter to about 1/31 s (roughly 1/30 s) for the same brightness.",
-          "From f/8, 1/60 s and ISO 200, opening to f/2.8 adds about 3 stops, so compensating with shutter speed while ISO stays fixed gives about 1/490 s (roughly 1/500 s)."
-        ]
+        "heading": "Common situations and the matching change",
+        "table": {
+          "headers": [
+            "Situation",
+            "Starting exposure",
+            "What you want",
+            "How to keep the brightness"
+          ],
+          "rows": [
+            [
+              "Freeze a running child",
+              "1/125, f/8, ISO 100",
+              "1/1000 (3 stops faster)",
+              "Open to f/2.8 (3 stops) or raise ISO to 800"
+            ],
+            [
+              "Blurrier background",
+              "1/250, f/2.8, ISO 100",
+              "f/1.4 (2 stops brighter)",
+              "Use 1/1000 (2 stops faster)"
+            ],
+            [
+              "Cleaner indoor shot",
+              "1/60, f/4, ISO 1600",
+              "ISO 400 (2 stops darker)",
+              "Use 1/15, or open to f/2"
+            ]
+          ]
+        }
       },
       {
-        "heading": "When to use it",
+        "heading": "What each side of the triangle costs",
         "body": [
-          "It is most useful when you already know a correct exposure and want to change a setting for a creative reason, such as more background blur or frozen motion, without changing brightness. It is also a good way to build intuition for how the three settings relate while you practice manual mode."
+          "Many combinations give the same brightness, but they do not give the same photograph. Deciding which setting to sacrifice first is the heart of exposure."
+        ],
+        "list": [
+          "A slower shutter blurs motion and makes camera shake more likely.",
+          "A wider aperture blurs the background and thins the focus plane, while stopping down too far softens the image through diffraction.",
+          "A higher ISO brightens the image at the price of more noise."
         ]
       },
       {
-        "heading": "Limits and common mistakes",
-        "list": [
-          "It assumes your baseline exposure is already right. If the baseline is off, the result is off by the same amount.",
-          "Many cameras use 1/3-stop steps, so choose the available setting closest to the calculated value. A small difference is usually not a problem.",
-          "In very long exposures, reciprocity failure can make the image darker than calculated, and this calculator does not account for it.",
-          "Changing aperture also changes depth of field, raising ISO adds noise and changing shutter speed changes how motion looks. The same brightness does not mean the same photo.",
-          "You cannot pick the same setting for both the one you change and the one that compensates."
-        ]
+        "heading": "Reading the third-stop scale",
+        "body": [
+          "Most cameras adjust in thirds of a stop. Three clicks equal exactly one stop."
+        ],
+        "table": {
+          "headers": [
+            "Setting",
+            "One stop in thirds"
+          ],
+          "rows": [
+            [
+              "Aperture",
+              "f/2.8 → f/3.2 → f/3.5 → f/4"
+            ],
+            [
+              "ISO",
+              "100 → 125 → 160 → 200"
+            ],
+            [
+              "Shutter",
+              "1/125 → 1/160 → 1/200 → 1/250"
+            ]
+          ]
+        }
       }
     ],
     "related": {
@@ -1510,51 +1659,89 @@
     "faqTitle": "Frequently Asked Questions",
     "faq": [
       {
-        "question": "How do I pick a good interval?",
-        "answer": "It depends on how fast your subject moves — clouds and sunsets often work well around 3–10 seconds, while very slow scenes (building sites, plant growth) may use minutes between shots. Start with the video duration you want and let this calculator work backward from there."
+        "question": "How do I choose the interval?",
+        "answer": "Base it on how fast the subject moves and how fast you want it to look in the clip. Start with the shorter value from the table, shoot a short test, and adjust."
       },
       {
-        "question": "Why does my video length come out shorter than I expected?",
-        "answer": "Video duration depends on both your total shots and your chosen frame rate — the same number of shots plays back faster (and shorter) at 60fps than at 24fps."
+        "question": "Why is my clip shorter than expected?",
+        "answer": "Clip length is the number of frames divided by the frame rate. 720 frames last 30 seconds at 24 fps but only 12 seconds at 60 fps, so check your frame rate first."
       },
       {
-        "question": "What is a 180° shutter angle and why does it matter?",
-        "answer": "It’s the traditional film-industry standard where your shutter speed is exactly half your frame interval, producing motion blur that looks natural to viewers. This calculator’s shutter angle result tells you how close your settings are to that look."
+        "question": "Is a low shutter angle a problem?",
+        "answer": "It depends on the look you want. For crisp, stepped motion it is fine. If you want clouds or water to flow smoothly, lengthen the exposure to raise the ratio."
+      },
+      {
+        "question": "How do I raise the shutter angle in daylight?",
+        "answer": "In bright light a long exposure overexposes the frame, so you need an ND filter to cut the light. With a 5-second interval, a 2.5-second exposure gives about 180° and a smooth result."
+      },
+      {
+        "question": "Where does the default file size come from?",
+        "answer": "The default is 25 MB per frame, an estimate for RAW files from a typical high-resolution camera. If you know your real file size, enter it for a more accurate figure."
       }
     ],
     "exampleLeftAlt": "Long-exposure night sky timelapse frame with star trails",
     "exampleRightAlt": "Fast-moving clouds captured across a timelapse sequence",
     "sections": [
       {
-        "heading": "How the calculation works",
+        "heading": "Plan backwards from the finished clip",
         "body": [
-          "Shot count equals shooting time divided by interval. Knowing any two of the three fixes the third, and when you enter interval and duration the shot count is rounded down. Video length is shot count divided by frame rate (fps), and storage is shot count × file size per shot, divided by 1,024 to get GB.",
-          "Shutter angle is your shutter speed divided by the interval. A 100% ratio counts as 360°. Under 30% is flagged as choppy, 30 to 70% as a natural cinematic amount, and over 70% as smooth with heavy motion blur."
+          "Working backwards from the video you want removes most planning mistakes."
+        ],
+        "steps": [
+          "Work out the frame count: clip length times frame rate. A 10-second clip at 24 fps needs 240 frames, and a 15-second clip at 30 fps needs 450.",
+          "Choose the interval. The faster the subject moves, the shorter the interval. 240 frames at a 5-second interval take 1,200 seconds, which is 20 minutes of shooting.",
+          "Check storage and power. If each file is 25 MB, 240 frames come to about 5.9 GB, and you need a battery that outlasts the shoot."
         ]
       },
       {
-        "heading": "Worked examples",
-        "list": [
-          "With the defaults, a 5 s interval over 60 minutes gives 720 shots, and at 24 fps the video runs 30 s. At 25 MB per shot, storage is about 17.58 GB.",
-          "A 3-hour sunset at an 8 s interval is 1,350 shots. At 30 fps that is 45 s of video, and about 32.96 GB at 25 MB per shot.",
-          "To make a 10 s video at 24 fps you need 240 frames. Shooting for 30 minutes (1,800 s), set the interval to 7.5 s.",
-          "With a 5 s interval and a 1/50 s shutter, the ratio is only 0.4%, which is choppy. With a 2 s interval and a 1 s shutter, the ratio is 50% (180°), a cinematic amount."
-        ]
-      },
-      {
-        "heading": "When to use it",
+        "heading": "Interval starting points by subject",
         "body": [
-          "It is most useful when you decide the video length first and work backward to the shots, interval and storage you need. It also helps when you want to try different intervals for scenes that change at different speeds, such as clouds and sunsets."
-        ]
+          "These are common starting points, not rules. Adjust them to the actual speed of your scene."
+        ],
+        "table": {
+          "headers": [
+            "Subject",
+            "Interval to start with"
+          ],
+          "rows": [
+            [
+              "Fast-moving clouds",
+              "2–5 seconds"
+            ],
+            [
+              "Sunrise or sunset",
+              "5–10 seconds"
+            ],
+            [
+              "City crowds and traffic",
+              "1–2 seconds"
+            ],
+            [
+              "Night sky",
+              "Exposure time + 1–3 seconds (about 21–23 s for a 20 s exposure)"
+            ],
+            [
+              "Flowers opening, construction sites",
+              "A few minutes to a few hours"
+            ]
+          ]
+        }
       },
       {
-        "heading": "Limits and common mistakes",
+        "heading": "Using shutter angle to judge smoothness",
+        "body": [
+          "The calculator divides shutter speed by the interval and multiplies by 360° to give a shutter angle. Below 30% the result tends to look choppy, 30–70% looks cinematic, and above 70% looks smooth.",
+          "For example, a 1/50 s exposure every 5 seconds is about 0.4%, or roughly 1.4°, so motion will look like a strobe. Lengthen the exposure to 2.5 seconds at the same interval and the ratio becomes 50% (180°), which makes motion flow."
+        ],
+        "note": "In daylight, exposures that long usually require an ND filter."
+      },
+      {
+        "heading": "Field checklist",
         "list": [
-          "The interval has to be longer than the exposure time. If it is shorter than your shutter speed, the camera cannot keep up.",
-          "The camera also needs time to save each photo, so do not set the interval exactly equal to the shutter speed. Leave some margin.",
-          "A scene that goes from day to night changes brightness a lot, so shutter speed changes too. Keep in mind that shutter angle is based on a single shutter speed.",
-          "Storage is an estimate from the file size you enter. It can differ from reality depending on camera and format.",
-          "Also check that your battery and memory card are enough for the whole shooting time."
+          "Lock exposure manually to avoid flicker between frames. Scenes where the light changes dramatically, such as sunrise, need extra thought.",
+          "The interval must be longer than the exposure time plus the camera's write time. If the exposure is close to the interval, frames may be skipped.",
+          "Plan for about 20% more storage than the calculator reports.",
+          "Fix the tripod and do not touch the framing while the sequence runs."
         ]
       }
     ],
@@ -1597,51 +1784,88 @@
     "faqTitle": "Frequently Asked Questions",
     "faq": [
       {
-        "question": "Why do the 500 rule and NPF rule give different answers?",
-        "answer": "The 500 rule only considers focal length and crop factor. The NPF rule also accounts for your aperture and your camera’s pixel pitch, which is why two cameras with the same focal length but different resolutions get different NPF results."
+        "question": "Which is more accurate, the Rule of 500 or the NPF rule?",
+        "answer": "Both are approximations, but NPF accounts for aperture and pixel size, so it fits modern cameras better. Use the Rule of 500 for a quick estimate and NPF when you want to be precise."
       },
       {
-        "question": "Which rule should I trust more?",
-        "answer": "The NPF rule is generally considered more accurate, especially on modern high-megapixel cameras, since smaller pixels make star trailing visible at shorter exposure times than the simple 500 rule assumes."
+        "question": "Why does the same lens give different results on different cameras?",
+        "answer": "NPF depends on pixel size. Smaller pixels (higher resolution) show even a short smear of a star. A 14mm f/2.8 works out to about 20 seconds at 24.2 MP and about 16 seconds at 45 MP."
       },
       {
-        "question": "I don’t know my camera’s exact megapixel count — what do I do?",
-        "answer": "Pick the resolution preset closest to your camera’s actual megapixel count; the listed example models can help you match it."
+        "question": "What happens if I expose longer than the calculated time?",
+        "answer": "Stars stretch from points into short lines. They may not show when the image is shrunk for social media, but they become visible in a large print."
       }
     ],
     "exampleLeftAlt": "Milky Way photographed with pinpoint stars using a short exposure",
     "exampleRightAlt": "Night sky photo showing star trails from an overly long exposure",
     "sections": [
       {
-        "heading": "How the calculation works",
+        "heading": "The two rules side by side",
         "body": [
-          "The 500 rule gives exposure time in seconds as 500 ÷ (focal length × crop factor). The NPF rule uses (35 × f-number + 30 × pixel pitch in μm) ÷ focal length, so it accounts for your aperture and the real size of your sensor's pixels.",
-          "Pixel pitch is sensor width divided by horizontal pixel count, and the pixel count comes from megapixels and aspect ratio. The closer your sensor size and resolution presets are to your camera, the closer the result is to reality."
-        ]
+          "These values use the same formulas as the calculator, for a full-frame sensor with a 3:2 aspect ratio. Pixel pitch is about 6.0 μm at 24.2 MP, 5.1 μm at 33 MP and 4.4 μm at 45 MP."
+        ],
+        "table": {
+          "headers": [
+            "Lens",
+            "Resolution",
+            "Rule of 500",
+            "NPF rule"
+          ],
+          "rows": [
+            [
+              "14mm f/2.8",
+              "24.2 MP",
+              "about 36 s",
+              "about 20 s"
+            ],
+            [
+              "20mm f/1.8",
+              "24.2 MP",
+              "25 s",
+              "about 12 s"
+            ],
+            [
+              "14mm f/2.8",
+              "45 MP",
+              "about 36 s",
+              "about 16 s"
+            ],
+            [
+              "24mm f/1.4",
+              "33 MP",
+              "about 21 s",
+              "about 8 s"
+            ],
+            [
+              "35mm f/1.8",
+              "45 MP",
+              "about 14 s",
+              "about 6 s"
+            ]
+          ]
+        }
       },
       {
-        "heading": "Worked examples",
-        "list": [
-          "Full frame, 24 mm f/2.8, about 45 MP (pixel pitch about 4.4 μm): the 500 rule gives about 21 s and the NPF rule about 9.6 s. The higher the resolution, the bigger the gap.",
-          "The same lens on a roughly 24.2 MP full-frame body (about 6.0 μm) stretches the NPF result to about 12 s. Fewer megapixels mean larger pixels, so a slightly longer exposure is still safe.",
-          "Full frame, 14 mm f/2.8, about 61 MP (about 3.8 μm): 500 rule about 36 s, NPF about 15 s.",
-          "APS-C (crop 1.5), 16 mm f/2.8, about 33 MP (about 3.3 μm): 500 rule about 21 s, NPF about 12 s."
-        ]
-      },
-      {
-        "heading": "When to use it",
+        "heading": "Which number should set your exposure?",
         "body": [
-          "Before heading out for the Milky Way or star photos, work out the maximum exposure for each lens and camera combination so you are not calculating in the dark on location. Seeing both rules side by side also shows which one is more conservative."
+          "Treat the NPF value as the upper limit for pinpoint stars. The Rule of 500 is a simple estimate from an era of lower resolution, and on high-megapixel cameras it tends to overshoot.",
+          "If the NPF time leaves your stars too dim, raise ISO to compensate. If star trails are part of the picture, you can deliberately exceed the limit."
         ]
       },
       {
-        "heading": "Limits and common mistakes",
+        "heading": "Why the part of the sky matters",
+        "body": [
+          "Stars appear to move at different speeds depending on where you point. They move fastest near the celestial equator (in the Northern Hemisphere, toward the south and the eastern and western horizons) and barely move near the celestial poles (toward Polaris)."
+        ],
+        "note": "The calculator's figure is a conservative limit based on the fastest-moving part of the sky. Facing Polaris, you can often expose longer than the number and still keep point-like stars."
+      },
+      {
+        "heading": "Easy things to get wrong",
         "list": [
-          "Both rules estimate whether stars look like points at normal viewing size. If you print large or view at 100%, shoot shorter.",
-          "The estimates assume a sky near the celestial equator. Stars near the celestial pole, such as around Polaris, move more slowly and can take longer exposures, while stars near the celestial equator trail faster.",
-          "On a crop body, enter the real focal length; the crop factor is applied through the sensor size you pick. Entering an equivalent focal length counts it twice.",
-          "A shorter exposure gathers less light. How to balance it with a wider aperture and higher ISO is a separate decision.",
-          "If you do not know your exact megapixel count, choose the closest preset. A small difference barely changes the result."
+          "Enter the lens's real focal length, not an equivalent, and pick the sensor size that matches your camera.",
+          "Choose the closest megapixel preset. At the same sensor size, more megapixels means a shorter limit.",
+          "Focus on a bright star using live view magnification and lock it in manual focus.",
+          "Going slightly over the limit does not ruin the shot. How much it matters depends on how large you view or print the image."
         ]
       }
     ],
@@ -1696,52 +1920,122 @@
     "faqTitle": "Frequently Asked Questions",
     "faq": [
       {
-        "question": "How many frames and what step size should I bracket with?",
-        "answer": "Three frames at ±1 stop is often enough for an ordinary scene. For high-contrast scenes like backlighting or sunsets, widen the step (±2 stops) or add more frames (7 or 9) to cover a wider brightness range."
+        "question": "How many frames should I shoot?",
+        "answer": "Three are enough when the contrast is modest, while backlit scenes and interiors with windows are safer at five to seven. More frames do not always improve the merge, and they add processing time and ghosting risk."
       },
       {
-        "question": "Should I bracket aperture, shutter speed, or ISO?",
-        "answer": "For static scenes on a tripod (like landscapes), shutter-speed bracketing is most common, since depth of field stays identical across frames. For handheld shots or scenes with movement, ISO bracketing can be worth considering instead."
+        "question": "My camera has auto bracketing. Why use this calculator?",
+        "answer": "Each camera limits the number of frames and the span of auto bracketing. If you need a wider range or want to confirm settings manually, working out the values in advance keeps the field work clear."
       },
       {
-        "question": "Why does this show an estimated total shooting time?",
-        "answer": "Long-exposure bracketing (for example, night landscapes) stretches each frame's exposure time, so a full bracket can take much longer than expected. This helps you plan around how long a tripod needs to stay in position, or how much a scene's light might shift during the sequence."
+        "question": "Should I shoot RAW or JPEG?",
+        "answer": "RAW holds more tonal information, which gives better merges and often lets you use a smaller exposure spread. If storage allows, RAW is the better choice."
+      },
+      {
+        "question": "What does the total brightness range mean?",
+        "answer": "It shows how far the brightest and darkest frames sit from your baseline. Five frames at ±1 stop span ±2 stops, which is a total of 4 stops."
       }
     ],
     "exampleLeftAlt": "A camera mounted on a tripod outdoors, set up for exposure bracketing",
     "exampleRightAlt": "An HDR-blended photo combining several differently exposed frames",
     "sections": [
       {
-        "heading": "How the bracket list is built",
+        "heading": "Choosing the number of frames and the step",
         "body": [
-          "The calculator puts your baseline exposure in the middle (0 EV) and adds frames above and below it, spaced by the step size you choose. Frame counts are limited to the odd numbers 3, 5, 7 and 9 so there is always a baseline frame, and step sizes are 1/3, 1/2, 1 or 2 stops.",
-          "Only one of aperture, shutter speed or ISO changes; the other two stay at their baseline values. Shutter speed and ISO double with every stop, while the f-number changes by about 1.41 times (√2) per stop but in the opposite direction. A brighter (+EV) frame uses a wider aperture, which means a smaller f-number."
-        ]
+          "The right choice depends on how contrasty the scene is. These are good starting points."
+        ],
+        "table": {
+          "headers": [
+            "Scene",
+            "Frames",
+            "Step"
+          ],
+          "rows": [
+            [
+              "Little difference between sky and ground",
+              "3",
+              "±1 stop"
+            ],
+            [
+              "Sunset or backlit landscape",
+              "5",
+              "±1–2 stops"
+            ],
+            [
+              "Interior with bright windows, very high contrast",
+              "7 or more",
+              "±2 stops"
+            ],
+            [
+              "Smoother blend wanted",
+              "More frames",
+              "1/3–1/2 stop"
+            ]
+          ]
+        }
       },
       {
-        "heading": "Worked examples",
-        "list": [
-          "Baseline 1/125 s, f/8, ISO 100 with shutter-speed bracketing, 5 frames at ±1 stop: the frames are about 1/500 s, 1/250 s, 1/125 s, 1/62 s and 1/31 s. The total brightness range is 4 stops, and with 1.5 s of overhead per shot the estimated total shooting time is about 7.6 s.",
-          "For a night scene with a 4 s baseline, the same 5-frame bracket gives 1 s, 2 s, 4 s, 8 s and 16 s. The exposures alone add up to 31 s, and with overhead the tripod has to stay still for about 38.5 s.",
-          "If you bracket aperture instead, starting from f/8, the +1 stop frame is about f/5.7 and the -1 stop frame is about f/11."
-        ]
-      },
-      {
-        "heading": "How to read the dynamic range guide",
+        "heading": "Why bracket with shutter speed only",
         "body": [
-          "A total brightness range under 4 stops is labeled \"standard\": most scenes fit in a single exposure, so bracketing is optional. From 4 up to 8 stops it is \"high contrast\", the range where HDR blending helps with a bright sky over a shaded foreground. At 8 stops or more it is \"very wide\", for scenes like backlit silhouettes or a bright window in a dark room, where more frames are worth considering.",
-          "These categories are rules of thumb. How much a single frame can actually hold depends on your camera sensor and whether you shoot RAW."
+          "Brackets are normally made by changing shutter speed alone. Changing aperture alters depth of field from frame to frame and makes blending harder, and changing ISO gives each frame different noise.",
+          "The calculator still lets you bracket aperture or ISO for cases where the shutter cannot be slowed further, such as a moving subject, or where your camera only offers another bracketing method."
         ]
       },
       {
-        "heading": "Limits and common mistakes",
+        "heading": "Checking the numbers",
+        "body": [
+          "This is a 7-frame bracket at ±2 stops from 1/125 s, f/8, ISO 100. The total span is 12 stops."
+        ],
+        "table": {
+          "headers": [
+            "Versus baseline",
+            "Shutter speed"
+          ],
+          "rows": [
+            [
+              "-6 stops",
+              "about 1/8000 s"
+            ],
+            [
+              "-4 stops",
+              "about 1/2000 s"
+            ],
+            [
+              "-2 stops",
+              "about 1/500 s"
+            ],
+            [
+              "Baseline",
+              "1/125 s"
+            ],
+            [
+              "+2 stops",
+              "about 1/30 s"
+            ],
+            [
+              "+4 stops",
+              "about 1/8 s"
+            ],
+            [
+              "+6 stops",
+              "about 1/2 s"
+            ]
+          ]
+        },
         "list": [
-          "For still scenes such as landscapes, shutter-speed bracketing is the safest choice. Changing aperture changes depth of field between frames, and changing ISO changes noise.",
-          "Even on a tripod, leaves in the wind or moving people can leave ghosting when you merge the frames. The more frames you shoot, the bigger the risk.",
-          "Your camera's automatic exposure bracketing (AEB) supports different frame counts and step sizes depending on the model. Treat the results as a reference and check the real settings range.",
-          "For long exposures, the longest frame may exceed your camera's maximum shutter speed. In that case consider bulb mode or a smaller step.",
-          "The default overhead of 1.5 s per shot is a typical estimate. If your camera clears its buffer slowly, raise the value yourself."
+          "Nine frames at 1/3-stop steps from the same baseline span about 2.7 stops between the darkest and brightest frames, which gives smooth tonal gradation.",
+          "At night with a 4-second baseline, five frames at ±1 stop are 1, 2, 4, 8 and 16 seconds. That is 31 seconds of exposure alone, and about 38.5 seconds with a short gap between shots, during which the tripod must not move."
         ]
+      },
+      {
+        "heading": "Shooting order and cautions",
+        "steps": [
+          "Mount the camera on a tripod, frame the scene and prepare a remote release or a 2-second timer.",
+          "Take your baseline from an average metering reading of the whole scene.",
+          "Shoot with auto exposure bracketing using the values from this calculator, and continue by changing shutter speed manually if the camera's span is too narrow.",
+          "Afterwards, check for anything that moved, such as people or clouds."
+        ],
+        "note": "People, clouds and wind-blown grass change position between frames and can cause ghosting in the merged image."
       }
     ],
     "related": {
@@ -1802,52 +2096,115 @@
     "faqTitle": "Frequently Asked Questions",
     "faq": [
       {
-        "question": "Do I really need 300 DPI?",
-        "answer": "Not always. 300 DPI is a common benchmark for prints viewed up close (albums, framed photos), but large posters or banners viewed from a distance can look plenty sharp at around 150 DPI. The farther the viewing distance, the lower the DPI you need."
+        "question": "Are DPI and PPI the same thing?",
+        "answer": "Strictly, DPI is the density of dots a printer lays down and PPI is the pixel density of an image or screen. For photo printing the terms are often used interchangeably, and this calculator works from the image's pixel count."
       },
       {
-        "question": "If my resolution is too low, do I always need to re-shoot?",
-        "answer": "No. If the shortfall is small (an upscale factor of 1.3x or less in the advanced section), ordinary resizing is often enough, and an AI upscaler is a solid option beyond that. Re-shooting or choosing a smaller print size is really only worth recommending once the factor passes about 2x."
+        "question": "Do I always need 300 DPI?",
+        "answer": "It is the usual target for prints viewed up close. Large prints viewed from farther away often look fine at 150–200 DPI."
       },
       {
-        "question": "What's the difference between photo print sizes and paper sizes like A4?",
-        "answer": "Photo print sizes (4×6, 8×10, etc.) are the inch-based sizes common at photo labs, while sizes like A4/A3 are ISO standard sizes used for office and general printing. This calculator offers both as presets, plus a 'Custom' option for anything else."
+        "question": "How do I calculate for a cropped photo?",
+        "answer": "Enter the pixel dimensions after the crop. If you crop a 6,000×4,000 photo in half to 3,000×2,000, it prints up to 10×6.7 inches at 300 DPI."
+      },
+      {
+        "question": "Can I print photos taken with a smartphone?",
+        "answer": "Yes. A 12 MP photo reaches about 13×10 inches at 300 DPI. Photos taken with digital zoom may have a lower real resolution, though."
+      },
+      {
+        "question": "What should I check before sending files to a print shop?",
+        "answer": "Confirm the print size and resolution the shop requires, then use this calculator to see whether your pixel count is enough. Do not downsize the file more than needed; sending a file with sufficient resolution is the safer choice."
       }
     ],
     "exampleLeftAlt": "A printed photo being examined closely for sharpness",
     "exampleRightAlt": "A large-format printer producing a photo print",
     "sections": [
       {
-        "heading": "How the calculation works",
+        "heading": "Choosing a DPI",
         "body": [
-          "The maximum print size in inches is your photo's pixel count divided by DPI. Width and height are calculated separately, and a cm value is shown using 2.54 cm per inch. If you already have a target print size, width and height in inches × DPI gives the pixels you need, and the product of the two is the required megapixels.",
-          "The upscale factor in the advanced section is the square root of required megapixels divided by current megapixels. At 1 or below no enlargement is needed, up to 1.3 is minor, up to 2 is moderate, and above 2 is a major shortfall."
-        ]
+          "DPI depends on viewing distance and purpose. These are commonly used guidelines."
+        ],
+        "table": {
+          "headers": [
+            "DPI",
+            "Typical use"
+          ],
+          "rows": [
+            [
+              "300",
+              "Photo books, small frames and prints viewed up close"
+            ],
+            [
+              "200–240",
+              "Medium framed prints viewed from beyond arm's length"
+            ],
+            [
+              "About 150",
+              "Large posters and banners viewed from a distance"
+            ]
+          ]
+        }
       },
       {
-        "heading": "Worked examples",
-        "list": [
-          "A 6000×4000 px photo (about 24 MP) can print up to about 20.0×13.3 in (about 50.8×33.9 cm) at 300 DPI, or about 40.0×26.7 in at 150 DPI.",
-          "An 8×10 in print at 300 DPI needs 2,400×3,000 px (7.2 MP), and A4 (8.27×11.69 in) needs about 2,480×3,508 px (8.7 MP). A 24 MP photo has plenty of headroom.",
-          "16×20 in needs 4,800×6,000 px (28.8 MP), an upscale factor of about 1.10 for a 24 MP photo, and A2 needs about 4,961×7,016 px (34.8 MP), about 1.20. Both are minor, so ordinary resizing is enough.",
-          "20×30 in needs 6,000×9,000 px (54 MP), about 1.5, and A1 needs about 7,016×9,933 px (69.7 MP), about 1.7. In this range an AI upscaler can help."
-        ]
-      },
-      {
-        "heading": "When to use it",
+        "heading": "Pixels needed for common print sizes",
         "body": [
-          "Use it before ordering a framed print, an album or a poster, to check that your photo's resolution is enough. It is also handy when you wonder how large you can print, or when choosing a camera and estimating the megapixels a given print size needs."
+          "These figures are calculated at 300 DPI."
+        ],
+        "table": {
+          "headers": [
+            "Print size",
+            "Pixels needed",
+            "Megapixels"
+          ],
+          "rows": [
+            [
+              "4×6 in",
+              "1,200×1,800",
+              "about 2.2 MP"
+            ],
+            [
+              "5×7 in",
+              "1,500×2,100",
+              "about 3.2 MP"
+            ],
+            [
+              "8×10 in",
+              "2,400×3,000",
+              "about 7.2 MP"
+            ],
+            [
+              "11×14 in",
+              "3,300×4,200",
+              "about 13.9 MP"
+            ],
+            [
+              "A4 (8.27×11.69 in)",
+              "about 2,480×3,508",
+              "about 8.7 MP"
+            ],
+            [
+              "A3 (11.69×16.54 in)",
+              "about 3,507×4,962",
+              "about 17.4 MP"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "How large can a phone or camera photo print?",
+        "body": [
+          "A 4,000×3,000-pixel photo (12 MP) prints about 13.3×10 inches at 300 DPI and about 26.7×20 inches at 150 DPI. A 4,032×3,024-pixel phone photo reaches about 13.4×10.1 inches at 300 DPI.",
+          "So 12 MP is already enough for typical prints up to A4 or A3. The trouble comes from heavy enlargement or from photos you cropped hard. Recalculate with the pixel size after cropping."
         ]
       },
       {
-        "heading": "Limits and common mistakes",
-        "list": [
-          "300 DPI is the benchmark for prints viewed up close. Large posters and banners viewed from a distance often look sharp at 150 to 200 DPI.",
-          "If you cropped the photo, enter the pixel size after cropping. Entering the original camera size will say you can print larger than you really can.",
-          "For print sizes with a different aspect ratio (for example a 3:2 photo printed at 4:5), the edges get cropped, so the actual layout can differ from the calculated result.",
-          "Falling short on pixels does not always mean re-shooting. At 1.3× or below, ordinary resizing is often enough.",
-          "Real print quality also depends on the print shop's equipment and paper."
-        ]
+        "heading": "When the result says you are short",
+        "steps": [
+          "Check the enlargement factor. At 1.3x or below, ordinary resizing is usually fine.",
+          "Around 2x, an AI upscaler can help, but always inspect the result.",
+          "If viewers stand far away, recalculate at 150–200 DPI, which is often the most realistic fix."
+        ],
+        "note": "Changing the DPI value in the file properties does not add pixels. The actual pixel count is what matters."
       }
     ],
     "related": {
@@ -1901,52 +2258,105 @@
     "faqTitle": "Frequently Asked Questions",
     "faq": [
       {
-        "question": "Should I calculate based on RAW or JPEG?",
-        "answer": "Use RAW if you plan to do significant editing afterward, or JPEG if you need ready-to-use results right away. If your camera saves both formats at once, add the two file sizes together and enter that total with the 'Custom' option."
+        "question": "Why does the calculator treat 1 GB as 1,000 MB?",
+        "answer": "Card makers label capacity that way, so the calculator uses the same basis. Operating systems may report in units of 1,024, which is why a formatted card can look slightly smaller."
       },
       {
-        "question": "How many backup copies should I keep?",
-        "answer": "A common rule of thumb is at least 2–3 total copies including the original (for example: camera original + external drive + cloud). Entering 1 in the advanced 'Extra Backup Copies' field calculates storage for 2 total copies including the original."
+        "question": "What does the \"extra backup copies\" setting mean?",
+        "answer": "It is the number of copies on top of the originals. A value of 1 means the originals plus one copy, so you need twice the space."
       },
       {
-        "question": "Why might the real upload time differ from the estimate?",
-        "answer": "This calculator assumes your entered upload speed holds steady the whole time, which is a theoretical estimate. Real-world uploads often take longer due to network congestion, Wi-Fi conditions, or the cloud service's own processing speed."
+        "question": "What is the difference between Mbps and MB/s for upload speed?",
+        "answer": "Mbps means megabits per second and MB/s means megabytes per second. There are 8 bits in a byte, so 100 Mbps is about 12.5 MB/s. The calculator takes Mbps."
       }
     ],
     "exampleLeftAlt": "Several camera memory cards laid out together",
     "exampleRightAlt": "Photos being backed up to an external hard drive",
     "sections": [
       {
-        "heading": "How the calculation works",
+        "heading": "Three scenarios worked out",
         "body": [
-          "The math is simple. Original storage in GB is file size per shot (MB) × number of shots ÷ 1,000, and total storage is the original × (1 + extra backup copies). Cards needed is total storage divided by card size, rounded up. Using 1 GB = 1,000 MB matches how card makers label capacity.",
-          "The default file sizes assume a typical 24–45 MP full-frame or APS-C camera: about 8 MB for JPEG, 30 MB for compressed RAW and 65 MB for uncompressed RAW. Real sizes depend on your sensor and the scene, so use \"Custom\" if you know your actual file size."
-        ]
-      },
-      {
-        "heading": "Worked examples",
+          "These examples use the default compressed RAW size of about 30 MB."
+        ],
+        "table": {
+          "headers": [
+            "Situation",
+            "Shots",
+            "Originals",
+            "With one backup copy"
+          ],
+          "rows": [
+            [
+              "Wedding shoot",
+              "1,200",
+              "36 GB",
+              "72 GB"
+            ],
+            [
+              "One-week trip (250 a day)",
+              "1,750",
+              "52.5 GB",
+              "105 GB"
+            ],
+            [
+              "Five-day photo outing (300 a day)",
+              "1,500",
+              "45 GB",
+              "90 GB"
+            ]
+          ]
+        },
         "list": [
-          "Shooting 300 frames a day for 5 days is 1,500 shots. In compressed RAW (30 MB) the original is 45 GB; with one extra backup copy you need 90 GB, which one 128 GB card covers.",
-          "The same 1,500 shots as JPEG (8 MB) come to 12 GB, or 24 GB with a backup. Changing format alone cuts the storage to roughly a quarter.",
-          "In uncompressed RAW (65 MB) the original is 97.5 GB and 195 GB with a backup, which takes two 128 GB cards.",
-          "Uploading 90 GB (backup included) at 100 Mbps takes about 2 hours in theory (7,200 s). For 195 GB it is about 4 hours 20 minutes."
+          "The wedding's 36 GB fits on one 64 GB card, but splitting it over two cards is safer.",
+          "The trip's 105 GB including backup needs two 64 GB cards.",
+          "Uploading that 105 GB over a 50 Mbps connection takes about 4 hours 40 minutes in theory, or about 2 hours 20 minutes at 100 Mbps."
         ]
       },
       {
-        "heading": "When to use it",
+        "heading": "A feel for file sizes by format",
         "body": [
-          "Use it before a trip to decide how many cards to pack, to pick an external SSD size, or to estimate space before a shoot that produces hundreds of frames at once, like a timelapse. The daily-shots mode suits trips and projects where you shoot a similar amount every day."
+          "The defaults are representative values for roughly 24–45 megapixel cameras. Files grow with resolution and with noisy scenes, so if you can, enter the average size of your recent shots."
+        ],
+        "table": {
+          "headers": [
+            "Format",
+            "Default file size",
+            "For 1,500 shots"
+          ],
+          "rows": [
+            [
+              "JPEG",
+              "about 8 MB",
+              "12 GB"
+            ],
+            [
+              "Compressed RAW",
+              "about 30 MB",
+              "45 GB"
+            ],
+            [
+              "Uncompressed RAW",
+              "about 65 MB",
+              "97.5 GB"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "How many cards to bring",
+        "list": [
+          "Add 20–30% to the calculated total. Formatted cards show less capacity than advertised, and some days you will shoot more than planned.",
+          "Spreading shots over several cards limits the damage if one card fails.",
+          "On a trip, copying each day's shots to a portable SSD or laptop that evening is the safest backup."
         ]
       },
       {
-        "heading": "Limits and common mistakes",
+        "heading": "What the calculation leaves out",
         "list": [
-          "If your camera saves RAW and JPEG together, add both file sizes and enter the total under \"Custom\". Calculating only one format can leave you short.",
-          "Usable space is a little below a card's labeled capacity, and filling a card to the brim is risky. As the page notes, plan for 10–20% more than the calculated figure.",
-          "Backup copies means extra copies beyond the original. Entering 1 calculates for 2 total copies including the original.",
-          "Upload time is a theoretical value that assumes your entered speed holds steady. Real uploads can take longer depending on the network.",
-          "Video is not included. If you also record video, add its storage separately."
-        ]
+          "Video is not included. It uses far more space per minute and needs its own estimate.",
+          "Edited JPEG or TIFF exports, sidecar files and catalog data need space on top of the originals."
+        ],
+        "note": "Upload time is a theoretical figure. Real connections are often slower."
       }
     ],
     "related": {
@@ -2009,51 +2419,95 @@
     "faqTitle": "Frequently Asked Questions",
     "faq": [
       {
-        "question": "Are my photos really never uploaded anywhere?",
-        "answer": "Correct. Everything runs as JavaScript inside your own browser — it reads and rebuilds the file locally with no network request involved. You can verify this yourself in your browser's developer tools Network tab."
+        "question": "Are my photos uploaded to a server?",
+        "answer": "No. Everything runs in your browser and your photos are never sent anywhere."
       },
       {
-        "question": "Does removing metadata reduce photo quality?",
-        "answer": "No. This tool doesn't re-compress the image at all — it only cuts out the byte ranges where metadata is stored, leaving the original pixel data completely untouched."
+        "question": "Does removing metadata reduce image quality?",
+        "answer": "No. Pixel data is not recompressed. Only the metadata sections are removed at the byte level."
       },
       {
-        "question": "I want to remove just the GPS data but keep the camera info.",
-        "answer": "Turn on the 'Remove GPS location only' checkbox in Advanced Options — for JPEG files, this strips just the GPS coordinates while leaving camera model, lens, and shooting settings intact."
+        "question": "Don't social networks strip location data automatically?",
+        "answer": "Handling varies by service and can change, so check before relying on it. Removing the data yourself before uploading is safe regardless of any service's policy."
+      },
+      {
+        "question": "What should I do with the original?",
+        "answer": "Keep it separately. Once metadata is removed it cannot be restored."
       }
     ],
     "exampleLeftAlt": "A photo's metadata panel showing camera settings and GPS location",
     "exampleRightAlt": "A clean photo file with all metadata stripped out",
     "sections": [
       {
-        "heading": "What gets removed and how",
+        "heading": "A quick routine before you upload",
+        "steps": [
+          "Add your photos and check the list to see which ones contain camera data or GPS.",
+          "Decide whether hiding the location is enough or whether you also want camera and settings data gone.",
+          "Pick the options, run the tool, and confirm the done status and the removed items.",
+          "Download the results and upload those, keeping the originals somewhere safe."
+        ]
+      },
+      {
+        "heading": "What is removed, by format",
         "body": [
-          "The tool does not re-compress your image. It cuts out only the parts of the file that hold metadata, at the byte level, and copies the pixel data through unchanged, so quality does not change at all.",
-          "In JPEG it removes the APP1 segment (EXIF and XMP), the APP13 segment (IPTC) and text comments (COM), while leaving the JFIF header and the ICC color profile so colors stay the same. In PNG it removes text chunks (tEXt, zTXt, iTXt), the EXIF chunk and the modification-time chunk (tIME). In WebP it removes the EXIF and XMP chunks."
-        ]
+          "The tool does not recompress the image. It cuts out only the metadata regions, so quality does not change."
+        ],
+        "table": {
+          "headers": [
+            "Format",
+            "Removed",
+            "Kept"
+          ],
+          "rows": [
+            [
+              "JPEG",
+              "EXIF and XMP (APP1), IPTC (APP13), text comments",
+              "ICC color profile, JFIF header"
+            ],
+            [
+              "PNG",
+              "Text chunks (tEXt, zTXt, iTXt), EXIF chunk, modification time (tIME)",
+              "Pixel data"
+            ],
+            [
+              "WebP",
+              "EXIF and XMP chunks",
+              "Pixel data"
+            ]
+          ]
+        }
       },
       {
-        "heading": "How to use it and the options",
+        "heading": "Full removal or GPS only?",
+        "table": {
+          "headers": [
+            "What you want",
+            "Suggested option"
+          ],
+          "rows": [
+            [
+              "Share on social media or with strangers",
+              "Remove everything"
+            ],
+            [
+              "Show camera and settings but hide the location",
+              "Remove GPS only (JPEG only)"
+            ],
+            [
+              "Keep copyright details (IPTC)",
+              "Turn the IPTC option off"
+            ]
+          ]
+        },
+        "note": "Some editors copy GPS data into XMP as well, so to be certain the location is gone, use full removal."
+      },
+      {
+        "heading": "What can still reveal information",
         "list": [
-          "Supported formats are JPEG, PNG and WebP. You can add several files at once, process them, and download them one by one or as a ZIP.",
-          "\"Remove GPS location only\" deletes just the GPS coordinates in JPEG and keeps camera model, lens and shooting settings. Some editing tools also copy GPS into XMP, so for guaranteed location removal turn this off and use full removal.",
-          "\"Remove IPTC\" is on by default. Turn it off if you want copyright information to stay attached to the photo.",
-          "Before processing, the tool shows whether each photo has camera info or GPS, so you can see what will be removed."
-        ]
-      },
-      {
-        "heading": "When to use it",
-        "body": [
-          "Use it before posting to social media, a blog or a marketplace to keep the location of photos taken near your home from leaking out. It is also useful before submitting photos to a stock site or a client when you want to tidy up equipment and settings information."
-        ]
-      },
-      {
-        "heading": "Limits and common mistakes",
-        "list": [
-          "HEIC and TIFF are not supported. Convert iPhone HEIC photos to JPEG first.",
-          "The tool does not remove what is visible in the picture, such as faces, signs or license plates. It removes metadata only.",
-          "Some social networks strip metadata on upload, but this varies by service, so removing it yourself first is safer.",
-          "Your original stays untouched and you download a new file. Check the result before deleting the original.",
-          "Everything happens in your browser and your photos are never sent to a server."
+          "Anything visible in the image itself, such as signs, street names, buildings and faces, stays regardless of metadata removal.",
+          "A file name that contains a date or place is still exposed.",
+          "Copies you have already uploaded elsewhere are out of reach of this tool.",
+          "Supported formats are JPEG, PNG and WebP. Convert other formats first."
         ]
       }
     ],
@@ -2111,50 +2565,113 @@
     "faq": [
       {
         "question": "How is the crop factor calculated?",
-        "answer": "It's the ratio between the sensor's diagonal length and a full-frame (36×24mm) sensor's diagonal (about 43.3mm). This closely matches the crop factors manufacturers officially quote (e.g. 1.5x for APS-C, 2.0x for Micro Four Thirds)."
+        "answer": "It is the diagonal of a full-frame sensor (about 43.3 mm) divided by the diagonal of your sensor."
       },
       {
-        "question": "What does the 'precise depth-of-field diagnosis' advanced option show?",
-        "answer": "It calculates the actual hyperfocal distance, near/far limits, and total depth of field for the sensor, focal length, aperture, and subject distance you entered. The circle-of-confusion value used is a standard approximation based on the sensor diagonal, so real-world results can vary with print size and viewing distance."
+        "question": "Does equivalence make the lens more telephoto?",
+        "answer": "The lens itself does not change. The smaller sensor records only the center of the image, so the same lens covers a narrower view and looks more telephoto in terms of angle."
       },
       {
-        "question": "Why is the 'equivalent aperture' different when compared to another sensor?",
-        "answer": "Depth of field and background blur are governed by the lens's actual physical aperture diameter, not the f-number alone. When the field of view is matched across different sensor sizes, the f-number that produces the same apparent depth of field scales with the ratio of the two sensors' crop factors."
+        "question": "Does equivalent aperture affect exposure?",
+        "answer": "No. Equivalent aperture is a reference for comparing background blur. Exposure is still calculated from the real f-number set on the lens."
+      },
+      {
+        "question": "When should I enter the sensor size manually?",
+        "answer": "When your sensor is not in the presets or you know its exact dimensions. Enter the width and height in millimeters and the crop factor is calculated for you."
+      },
+      {
+        "question": "What does a full-frame 35mm lens look like on an APS-C body?",
+        "answer": "The equivalent focal length becomes longer and the view narrower. With this calculator that is about 54mm on Nikon and Sony APS-C and about 56mm on Canon APS-C."
       }
     ],
     "exampleLeftAlt": "The same lens framed on a full-frame camera",
     "exampleRightAlt": "The same lens framed on a crop-sensor camera, showing a narrower field of view",
     "sections": [
       {
-        "heading": "How the calculation works",
+        "heading": "Equivalent focal lengths for common sensors",
         "body": [
-          "Crop factor is the diagonal of a full-frame (36×24 mm) sensor, about 43.3 mm, divided by the diagonal of your sensor. The equivalent focal length is the real focal length times the crop factor, and field of view is 2 × atan(sensor dimension ÷ (2 × focal length)), calculated separately for width and height.",
-          "In the advanced options, the comparison sensor tells you which focal length gives the same field of view: your equivalent focal length divided by the comparison sensor's crop factor. The equivalent aperture multiplies your f-number by (your crop factor ÷ comparison crop factor) to show the f-number that gives similar depth of field for the same framing."
-        ]
+          "The calculator uses a crop factor of 1.00 for full frame, about 1.61 for Canon APS-C, about 1.53 for Nikon, Sony and Fujifilm APS-C, about 2.00 for Micro Four Thirds, about 2.73 for 1-inch and about 0.79 for medium format."
+        ],
+        "table": {
+          "headers": [
+            "Sensor",
+            "Lens",
+            "Equivalent focal length"
+          ],
+          "rows": [
+            [
+              "Canon APS-C",
+              "35mm",
+              "about 56mm"
+            ],
+            [
+              "Nikon / Sony APS-C",
+              "50mm",
+              "about 77mm (horizontal angle about 26.4°)"
+            ],
+            [
+              "Micro Four Thirds",
+              "25mm",
+              "about 50mm"
+            ],
+            [
+              "1-inch",
+              "9mm",
+              "about 25mm"
+            ],
+            [
+              "Medium format",
+              "80mm",
+              "about 63mm"
+            ]
+          ]
+        }
       },
       {
-        "heading": "Worked examples",
-        "list": [
-          "The crop factors for the sensor presets are full frame 1.00, Canon APS-C about 1.61, Nikon/Sony/Fuji APS-C about 1.53, Micro Four Thirds about 2.00, 1-inch about 2.73 and medium format about 0.79. These line up with the 1.5×, 1.6× and 2× figures manufacturers usually quote.",
-          "A 50 mm lens on a Nikon or Sony APS-C camera has an equivalent focal length of about 77 mm, with a field of view of about 26.4° wide and 17.7° tall. The same 50 mm on full frame is about 39.6° wide.",
-          "A 25 mm lens on Micro Four Thirds is equivalent to about 50 mm. To get that field of view on APS-C (Nikon/Sony) you would need a lens of about 33 mm.",
-          "Comparing a Micro Four Thirds 25 mm f/1.8 with full frame gives an equivalent aperture of about f/3.6, meaning background blur similar to f/3.6 on full frame for the same framing."
-        ]
-      },
-      {
-        "heading": "When to use it",
+        "heading": "Matching a view across systems",
         "body": [
-          "Use it when switching to a camera with a different sensor size or buying a lens, to see what focal length gives your current field of view on another system. It also helps when you want to check the equivalent focal lengths quoted in photo descriptions for different sensors."
-        ]
+          "If you want the view of a 50mm lens on full frame, here is the focal length each system needs."
+        ],
+        "table": {
+          "headers": [
+            "System",
+            "Focal length needed"
+          ],
+          "rows": [
+            [
+              "Full frame",
+              "50mm"
+            ],
+            [
+              "Canon APS-C",
+              "about 31mm"
+            ],
+            [
+              "Nikon / Sony / Fujifilm APS-C",
+              "about 33mm"
+            ],
+            [
+              "Micro Four Thirds",
+              "25mm"
+            ]
+          ]
+        }
       },
       {
-        "heading": "Limits and common mistakes",
+        "heading": "Field of view and depth of field are separate questions",
+        "body": [
+          "Equivalence is a number for comparing angle of view. Smaller sensors give less background blur at the same f-number, so compare depth of field using an equivalent aperture.",
+          "For example, a Micro Four Thirds 25mm f/1.8 gives a similar angle of view and background blur to a full-frame 50mm f/3.6."
+        ],
+        "note": "Exposure (shutter speed and ISO) is not converted. It still follows the real f/1.8."
+      },
+      {
+        "heading": "Common misunderstandings",
         "list": [
-          "Crop factor applies to field of view only. It does not change the lens's real focal length or exposure (f-number, shutter speed, ISO), so your exposure settings stay the same.",
-          "Equivalent aperture is for comparing depth of field and background blur, not for exposure. The same f/1.8 on a smaller sensor gives deeper depth of field.",
-          "Do not mix up the focal length printed on the lens with the equivalent focal length. Depth-of-field and astro calculators need the real focal length.",
-          "Canon APS-C and other makers' APS-C sensors differ slightly in size, so their crop factors are 1.61 and 1.53.",
-          "Results are approximations from standard formulas and can differ a little from real lens distortion or manufacturer-published specifications."
+          "The focal length engraved on a lens does not change. The equivalent value only says \"on full frame, this angle would need about this focal length.\"",
+          "A full-frame lens on an APS-C body uses only the central part of the image circle, so the view narrows.",
+          "Crop factors are approximations, since makers do not use identical values. Enter your sensor's exact size for a more precise result.",
+          "Perspective is set by where you stand, not by the lens."
         ]
       }
     ],
@@ -2202,51 +2719,80 @@
     "faqTitle": "Frequently Asked Questions",
     "faq": [
       {
-        "question": "How is this different from the single-value DoF calculator?",
-        "answer": "It uses the exact same formulas, but shows every standard aperture's hyperfocal distance, and every preset subject distance's near/far limits, in table form instead of one result at a time."
+        "question": "Why is everything sharp to infinity when I focus at the hyperfocal distance?",
+        "answer": "Focusing there pushes the far limit out to infinity, while the near limit lands at about half that distance. That is the point which covers infinity and still reaches as close as possible."
       },
       {
-        "question": "Why doesn't the hyperfocal table need a subject distance?",
-        "answer": "Hyperfocal distance depends only on focal length, aperture, and sensor size (via the circle of confusion) — not on how far away your subject is."
+        "question": "Why is the hyperfocal distance farther on a smaller sensor?",
+        "answer": "A smaller sensor has a smaller circle of confusion, so the standard for what counts as sharp is stricter at the same focal length and aperture."
       },
       {
-        "question": "Can I use a custom sensor size?",
-        "answer": "Yes — choose \"Custom\" under Sensor Size and enter your own circle of confusion value in millimeters."
+        "question": "What does \"infinity\" in the table mean?",
+        "answer": "The subject distance is at or beyond the hyperfocal distance, so the far limit is calculated as infinity."
       }
     ],
     "exampleLeftAlt": "Landscape photo focused at the hyperfocal distance, sharp from the foreground to infinity",
     "exampleRightAlt": "Landscape photo focused too close, leaving the distant background out of focus",
     "sections": [
       {
-        "heading": "How to read the hyperfocal table",
+        "heading": "Using the two tables in sequence",
         "body": [
-          "The hyperfocal distance is the focus distance that keeps everything out to infinity acceptably sharp while stretching the in-focus zone as close to you as possible. Focus there and the zone from half that distance to infinity falls within acceptable sharpness. Each row of the table gives this distance in meters for one aperture.",
-          "The formula is H = f² / (N × c), plus f. Here f is focal length, N is the f-number and c is the circle of confusion in millimeters. A longer focal length or a wider aperture pushes the hyperfocal distance farther away, and stopping down brings it closer."
-        ]
+          "For landscapes, the tables work well in this order."
+        ],
+        "steps": [
+          "Look up the hyperfocal distance for the aperture you plan to use in the hyperfocal table.",
+          "In the depth-of-field table, check the near limit when you focus at that distance.",
+          "See whether your closest subject falls inside that limit. If not, stop down further."
+        ],
+        "note": "Example: on full frame at 35mm and f/11, the hyperfocal distance is about 3.75 m (12.3 ft). Focus there and everything from about 1.88 m (6.2 ft) to infinity is acceptably sharp."
       },
       {
-        "heading": "Worked examples",
-        "list": [
-          "Full frame, 24mm at f/8: the hyperfocal distance is about 2.42 m. Focus at 2.42 m and everything from roughly 1.2 m to infinity is acceptably sharp.",
-          "Sensor size matters at 35mm and f/8: about 5.14 m on full frame, but about 7.69 m on APS-C (using a 0.02 mm circle of confusion). A smaller sensor allows a smaller circle of confusion, which pushes the hyperfocal distance out.",
-          "Full frame, 50mm at f/2.8: about 29.81 m. Stop the same lens down to f/8 and it drops to about 10.47 m."
-        ]
-      },
-      {
-        "heading": "How to read the depth-of-field table",
+        "heading": "How hyperfocal distance changes with aperture",
         "body": [
-          "The depth-of-field table uses the aperture you chose above and lists the near limit, far limit and total depth of field at nine subject distances from 0.5 m to 100 m. When the subject distance is at or beyond the hyperfocal distance, the far limit reads \"Infinity\".",
-          "For example, a full-frame 50mm lens focused on a subject 5 m away keeps about 3.39 m to 9.49 m sharp at f/8 (about 6.10 m in total), but only about 4.29 m to 6.00 m at f/2.8 (about 1.71 m in total). One aperture change at the same distance changes the sharp zone dramatically."
+          "Values for a full-frame 24mm lens. Each stop you close down brings the distance in to about 70% (1/√2) of the previous value."
+        ],
+        "table": {
+          "headers": [
+            "Aperture",
+            "Hyperfocal distance"
+          ],
+          "rows": [
+            [
+              "f/4",
+              "about 4.82 m (15.8 ft)"
+            ],
+            [
+              "f/5.6",
+              "about 3.45 m (11.3 ft)"
+            ],
+            [
+              "f/8",
+              "about 2.42 m (7.9 ft)"
+            ],
+            [
+              "f/11",
+              "about 1.77 m (5.8 ft)"
+            ],
+            [
+              "f/16",
+              "about 1.22 m (4.0 ft)"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Table or single-value calculator?",
+        "body": [
+          "Use these tables to compare many conditions before you shoot. Use the single-value depth of field calculator when you want exact near and far limits for the one setup in front of you. Both use the same formula."
         ]
       },
       {
-        "heading": "Limits and common mistakes",
+        "heading": "Before you rely on the table",
         "list": [
-          "The circle of confusion values are common approximations for each sensor size. If you plan to print large or inspect images at 100%, choose \"Custom\" and enter a smaller value to be more conservative.",
-          "When you focus at the hyperfocal distance, the near limit sits at about half that distance. If a very close foreground matters, check that point before you shoot.",
-          "Stopping down too far lets diffraction soften the whole image. The smallest aperture in the table is not always the best choice.",
-          "These are theoretical reference values. Lens behavior and real focusing accuracy vary, so check important frames by zooming in after you shoot."
-        ]
+          "The circle of confusion is an approximation for each sensor. In a large print or at high magnification, the real sharp zone will be narrower than the table says.",
+          "Enter the real focal length marked on the lens and the correct sensor size."
+        ],
+        "note": "Focusing exactly at the hyperfocal distance works best when you can judge distance accurately. In practice, aiming slightly beyond your target distance is the safer habit."
       }
     ],
     "related": {
