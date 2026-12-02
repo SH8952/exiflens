@@ -4455,5 +4455,21 @@
     "owner": "nombre del fotógrafo o propietario",
     "none": "No se encontraron coordenadas GPS, número de serie ni nombre de propietario",
     "separator": ", "
+  },
+  "PhotoAutofill": {
+    "dropHint": "Arrastra una foto aquí o haz clic para elegirla",
+    "dropActive": "Suéltala aquí",
+    "loading": "Leyendo la foto...",
+    "sub": "Rellena distancia focal, apertura y tamaño del sensor (se procesa en tu navegador, sin subirla)",
+    "itemFocal": "distancia focal {value} mm",
+    "itemAperture": "apertura f/{value}",
+    "itemApertureNear": "apertura f/{from} → aplicada como f/{value}",
+    "itemSensor": "sensor {value}",
+    "none": "No se pudo leer la distancia focal ni la apertura de esta foto.",
+    "error": "No se pudo leer la foto. Prueba con otro archivo.",
+    "focalMissing": "distancia focal no encontrada",
+    "apertureMissing": "apertura no encontrada",
+    "sensorMissing": "sensor no encontrado (elígelo manualmente)",
+    "remove": "Cerrar información de la foto"
   }
 }

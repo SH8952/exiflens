@@ -11,7 +11,7 @@ export default async function Layout({
 }) {
   const { locale } = await params;
   return (
-    <ClientMessages locale={locale} namespaces={["DofHyperfocalTable", "Share"]}>
+    <ClientMessages locale={locale} namespaces={["DofHyperfocalTable", "PhotoAutofill", "Share"]}>
       {children}
     </ClientMessages>
   );

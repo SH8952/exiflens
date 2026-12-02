@@ -4457,5 +4457,21 @@
     "owner": "촬영자·소유자 이름",
     "none": "위치 좌표·기기 일련번호·소유자 이름이 확인되지 않았습니다",
     "separator": ", "
+  },
+  "PhotoAutofill": {
+    "dropHint": "사진을 끌어다 놓거나 클릭해서 선택하세요",
+    "dropActive": "여기에 놓으세요",
+    "loading": "사진을 읽는 중...",
+    "sub": "초점거리·조리개·센서 크기를 자동으로 채웁니다 (브라우저에서만 처리, 업로드 없음)",
+    "itemFocal": "초점거리 {value}mm",
+    "itemAperture": "조리개 f/{value}",
+    "itemApertureNear": "조리개 f/{from} → f/{value}로 반영",
+    "itemSensor": "센서 {value}",
+    "none": "이 사진에서 읽을 수 있는 초점거리·조리개 정보가 없습니다.",
+    "error": "사진을 읽지 못했습니다. 다른 파일로 시도해 주세요.",
+    "focalMissing": "초점거리 확인 안 됨",
+    "apertureMissing": "조리개 확인 안 됨",
+    "sensorMissing": "센서 확인 안 됨 (직접 선택)",
+    "remove": "사진 정보 닫기"
   }
 }

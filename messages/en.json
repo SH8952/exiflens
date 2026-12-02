@@ -4460,5 +4460,21 @@
     "owner": "photographer or owner name",
     "none": "No GPS coordinates, serial number, or owner name found",
     "separator": ", "
+  },
+  "PhotoAutofill": {
+    "dropHint": "Drop a photo here or click to choose one",
+    "dropActive": "Drop it here",
+    "loading": "Reading photo...",
+    "sub": "Fills focal length, aperture and sensor size automatically (processed in your browser, never uploaded)",
+    "itemFocal": "focal length {value}mm",
+    "itemAperture": "aperture f/{value}",
+    "itemApertureNear": "aperture f/{from} → applied as f/{value}",
+    "itemSensor": "sensor {value}",
+    "none": "No focal length or aperture could be read from this photo.",
+    "error": "Could not read the photo. Please try another file.",
+    "focalMissing": "focal length not found",
+    "apertureMissing": "aperture not found",
+    "sensorMissing": "sensor not found (choose manually)",
+    "remove": "Close photo info"
   }
 }

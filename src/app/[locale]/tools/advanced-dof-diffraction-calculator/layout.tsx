@@ -11,7 +11,7 @@ export default async function Layout({
 }) {
   const { locale } = await params;
   return (
-    <ClientMessages locale={locale} namespaces={["AdvancedDofDiffractionCalculator", "Share"]}>
+    <ClientMessages locale={locale} namespaces={["AdvancedDofDiffractionCalculator", "PhotoAutofill", "Share"]}>
       {children}
     </ClientMessages>
   );

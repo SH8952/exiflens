@@ -10,6 +10,7 @@ import {
   readSharedParams,
 } from "@/lib/shared-params";
 import { Input } from "@/components/ui/input";
+import { PhotoAutofillZone } from "@/components/photo-autofill-zone";
 import {
   Select,
   SelectContent,
@@ -18,7 +19,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import {
-  APERTURE_PRESETS,
+  APERTURE_STEPS,
   DEFAULT_APERTURE,
   DEFAULT_FOCAL_LENGTH_MM,
   DEFAULT_SUBJECT_DISTANCE_M,
@@ -51,7 +52,7 @@ export function AdvancedDofDiffractionCard() {
     const q = readSharedParams();
     if (!q) return;
     const f = parseBoundedNumber(q.get("f"), 1, 2000);
-    const a = parseNumberChoice(q.get("a"), APERTURE_PRESETS);
+    const a = parseNumberChoice(q.get("a"), APERTURE_STEPS);
     const d = parseBoundedNumber(q.get("d"), 0.01, 100000);
     const s = parseStringChoice(
       q.get("s"),
@@ -103,6 +104,13 @@ export function AdvancedDofDiffractionCard() {
         {t("cardTitle")}
       </h2>
       <div className="flex flex-col gap-3 text-sm">
+        <PhotoAutofillZone
+          onApply={(v) => {
+            if (v.focalMm !== null) setFocalLength(v.focalMm);
+            if (v.aperture !== null) setAperture(v.aperture);
+            if (v.sensorId !== null) setSensorId(v.sensorId);
+          }}
+        />
         <label className="flex flex-col gap-1.5">
           <span className="text-muted-foreground">{t("focalLength")}</span>
           <Input
@@ -167,7 +175,7 @@ export function AdvancedDofDiffractionCard() {
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              {APERTURE_PRESETS.map((f) => (
+              {APERTURE_STEPS.map((f) => (
                 <SelectItem key={f} value={String(f)}>
                   f/{f}
                 </SelectItem>
