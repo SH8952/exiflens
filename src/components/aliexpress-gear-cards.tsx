@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import type { AliexpressProduct } from "@/lib/aliexpress";
+import { GEAR_GRID_CLASS, GEAR_SKELETON_COUNT, GEAR_CARD_CLASS, GEAR_NAME_CLASS, GEAR_PRICE_CLASS, GEAR_IMAGE_SIZES, gearExtraClass } from "@/lib/gear-grid";
 
 // 2026-11-16 PageSpeed 지적(이미지 전송 334KiB): 알리익스프레스 상품 이미지가 800~2000px 원본인데
 // 카드에는 약 250px로 표시된다. 알리 CDN은 파일명 뒤에 `_350x350.jpg`를 붙이면 축소본(약 66KB → 17KB)을
@@ -134,11 +135,11 @@ export function AliexpressGearCards({
 
   if (state === null || state.locale !== locale) {
     return (
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-        {Array.from({ length: 10 }).map((_, i) => (
+      <div className={GEAR_GRID_CLASS}>
+        {Array.from({ length: GEAR_SKELETON_COUNT }).map((_, i) => (
           <div
             key={i}
-            className="aspect-[3/4] animate-pulse rounded-lg bg-muted"
+            className={`aspect-[3/4] animate-pulse rounded-lg bg-muted${gearExtraClass(i)}`}
           />
         ))}
       </div>
@@ -151,8 +152,8 @@ export function AliexpressGearCards({
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-        {state.products.map((product) => {
+      <div className={GEAR_GRID_CLASS}>
+        {state.products.map((product, index) => {
           const isSelected = IS_DEV && selectedIds.has(product.productId);
           return (
             <a
@@ -165,7 +166,7 @@ export function AliexpressGearCards({
                 e.preventDefault();
                 toggleSelected(product.productId);
               }}
-              className={`group flex flex-col gap-2 rounded-lg border bg-background p-2 transition-colors ${
+              className={`${GEAR_CARD_CLASS}${gearExtraClass(index)} ${
                 isSelected
                   ? "border-destructive ring-2 ring-destructive"
                   : "border-border hover:border-primary/50"
@@ -176,15 +177,15 @@ export function AliexpressGearCards({
                   src={smallAliexpressImage(product.productImage)}
                   alt={product.productName}
                   fill
-                  sizes="(min-width: 640px) 20vw, 45vw"
+                  sizes={GEAR_IMAGE_SIZES}
                   className="object-cover transition-transform group-hover:scale-105"
                   unoptimized
                 />
               </div>
-              <p className="line-clamp-2 text-xs text-foreground">
+              <p className={GEAR_NAME_CLASS}>
                 {product.productName}
               </p>
-              <p className="text-sm font-semibold text-primary">
+              <p className={GEAR_PRICE_CLASS}>
                 {product.currency} {product.productPrice.toLocaleString()}
               </p>
             </a>

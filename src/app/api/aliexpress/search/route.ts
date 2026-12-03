@@ -15,6 +15,7 @@ import { rateLimit } from "@/lib/rate-limit";
 // 노출(ROW1_DISPLAY_COUNT=5)해 다양한 브랜드가 골고루 보이도록 유지.
 const ROW1_KEYWORDS = ["nisi nd", "benro nd", "neewer nd", "haida nd", "freewell nd"];
 const ROW1_DISPLAY_COUNT = 5;
+const MAIN_ROW_COUNT = 5;
 const ROW1_POOL_SIZE = 5;
 
 // Row 2 (camera accessories). 2026-09-06: 사용자가 직접 지정한 액세서리
@@ -23,7 +24,7 @@ const ROW1_POOL_SIZE = 5;
 // 문제가 있었음 — 브랜드명 검색은 그 자체로도 관련도가 높지만,
 // BLACKLIST_TITLE_WORDS 2차 필터는 안전장치로 계속 유지).
 const ACCESSORY_KEYWORDS = ["smallrig", "tilta", "ulanzi", "falcam", "lexar", "telesin"];
-const ACCESSORY_DISPLAY_COUNT = 5;
+const ACCESSORY_DISPLAY_COUNT = 6; // 5(PC) + 1(모바일 전용 추가분)
 const ACCESSORY_POOL_SIZE = 10;
 
 // 2026-09-06: 사용자가 실제 화면에서 캡처한, 관계없는 상품(로봇 장난감,
@@ -197,9 +198,20 @@ export async function GET(request: NextRequest) {
     pickRandom(pool, distribution[i]),
   );
 
+  // 2026-12-03: 모바일 12개 그리드용. 앞 10개(ND 5 + 액세서리 5)는 기존 구성,
+  // 11·12번째(ND 1 + 액세서리 1)는 맨 뒤(PC에서는 CSS로 숨김). ND 키워드가
+  // 5개뿐이라, 이미 고른 상품을 제외한 나머지 풀에서 1개를 추가로 뽑는다.
+  const pickedIds = new Set(row1Products.map((p) => p.productId));
+  const extraRow1Candidates = row1Pools
+    .flat()
+    .filter((p) => !pickedIds.has(p.productId));
+  const extraRow1 = pickRandom(extraRow1Candidates, 1);
+  const accShuffled = pickRandom(accessoryProducts, accessoryProducts.length);
   const products = [
     ...pickRandom(row1Products, row1Products.length),
-    ...pickRandom(accessoryProducts, accessoryProducts.length),
+    ...accShuffled.slice(0, MAIN_ROW_COUNT),
+    ...extraRow1,
+    ...accShuffled.slice(MAIN_ROW_COUNT),
   ];
 
   if (products.length === 0) {

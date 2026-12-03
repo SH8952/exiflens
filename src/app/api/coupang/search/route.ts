@@ -20,7 +20,8 @@ const ROW1_KEYWORDS = [
   "슈나이더크로이츠나흐 nd",
   "가변nd",
 ];
-const ROW1_DISPLAY_COUNT = 5;
+const ROW1_DISPLAY_COUNT = 6; // 5(PC) + 1(모바일 전용 추가분, 배열 맨 뒤)
+const MAIN_ROW_COUNT = 5;
 // Per keyword, how many of its top results we pool from so a different
 // product from the same brand/keyword can show up on different visits.
 const ROW1_POOL_SIZE = 5;
@@ -30,7 +31,7 @@ const ROW1_POOL_SIZE = 5;
 // every visit shows a blend of bags/tripods/memory cards rather than one
 // category monopolizing the row.
 const ACCESSORY_KEYWORDS = ["카메라 가방", "카메라 삼각대", "카메라 메모리카드"];
-const ACCESSORY_DISPLAY_COUNT = 5;
+const ACCESSORY_DISPLAY_COUNT = 6; // 5(PC) + 1(모바일 전용 추가분)
 const ACCESSORY_POOL_SIZE = 10;
 
 // Total distinct keywords across both rows: 6 (row 1) + 3 (row 2) = 9,
@@ -137,9 +138,15 @@ export async function GET(request: NextRequest) {
 
   // Combine, then shuffle within each row so brand/category groupings
   // aren't visually clustered in a fixed order.
+  // 2026-12-03: 앞 10개(ND 5 + 액세서리 5)는 기존 구성 그대로, 모바일 전용
+  // 11·12번째(ND 1 + 액세서리 1)를 맨 뒤에 붙인다(PC에서는 CSS로 숨김).
+  const row1Shuffled = pickRandom(row1Products, row1Products.length);
+  const accShuffled = pickRandom(accessoryProducts, accessoryProducts.length);
   const products = [
-    ...pickRandom(row1Products, row1Products.length),
-    ...pickRandom(accessoryProducts, accessoryProducts.length),
+    ...row1Shuffled.slice(0, MAIN_ROW_COUNT),
+    ...accShuffled.slice(0, MAIN_ROW_COUNT),
+    ...row1Shuffled.slice(MAIN_ROW_COUNT),
+    ...accShuffled.slice(MAIN_ROW_COUNT),
   ];
 
   if (products.length === 0) {

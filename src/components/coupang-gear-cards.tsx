@@ -4,6 +4,7 @@ import * as React from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useNdCalculatorStore } from "@/store/nd-calculator-store";
+import { GEAR_GRID_CLASS, GEAR_SKELETON_COUNT, GEAR_CARD_CLASS, GEAR_NAME_CLASS, GEAR_PRICE_CLASS, GEAR_IMAGE_SIZES, gearExtraClass } from "@/lib/gear-grid";
 import type { CoupangProduct } from "@/lib/coupang";
 import { AliexpressGearCards } from "@/components/aliexpress-gear-cards";
 
@@ -68,11 +69,11 @@ export function CoupangGearCards({
   // for the default filterId, which is safe to keep showing.
   if (state === null || (state.filterId !== filterId && state.filterId !== "nd1000")) {
     return (
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-        {Array.from({ length: 10 }).map((_, i) => (
+      <div className={GEAR_GRID_CLASS}>
+        {Array.from({ length: GEAR_SKELETON_COUNT }).map((_, i) => (
           <div
             key={i}
-            className="aspect-[3/4] animate-pulse rounded-lg bg-muted"
+            className={`aspect-[3/4] animate-pulse rounded-lg bg-muted${gearExtraClass(i)}`}
           />
         ))}
       </div>
@@ -92,29 +93,29 @@ export function CoupangGearCards({
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-        {state.products.map((product) => (
+      <div className={GEAR_GRID_CLASS}>
+        {state.products.map((product, index) => (
           <a
             key={product.productId}
             href={product.productUrl}
             target="_blank"
             rel="nofollow sponsored noopener noreferrer"
-            className="group flex flex-col gap-2 rounded-lg border border-border bg-background p-2 transition-colors hover:border-primary/50"
+            className={`${GEAR_CARD_CLASS} border-border hover:border-primary/50${gearExtraClass(index)}`}
           >
             <div className="relative aspect-square overflow-hidden rounded-md bg-muted">
               <Image
                 src={product.productImage}
                 alt={product.productName}
                 fill
-                sizes="(min-width: 640px) 20vw, 45vw"
+                sizes={GEAR_IMAGE_SIZES}
                 className="object-cover transition-transform group-hover:scale-105"
                 unoptimized
               />
             </div>
-            <p className="line-clamp-2 text-xs text-foreground">
+            <p className={GEAR_NAME_CLASS}>
               {product.productName}
             </p>
-            <p className="text-sm font-semibold text-primary">
+            <p className={GEAR_PRICE_CLASS}>
               {product.productPrice.toLocaleString()}원
             </p>
           </a>

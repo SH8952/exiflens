@@ -1,3 +1,18 @@
+## 2026-12-03 — 홈 "장비 추천" 모바일 4열×3줄(12개) 유동 그리드 (미푸시, 로컬 확인 대기)
+
+- 모바일(<640px): 4열×3줄=12개, 가로 스와이프 없음. 글자(clamp 9~12px)·가격·여백·간격이 화면 폭에 맞춰 유동 변화. 340px 이하 초소형은 3열×4줄. PC(≥640px)는 5열×2줄=10개 그대로(11·12번째는 `sm:hidden`).
+- 상품 12개: 앞 10개(ND 5 + 액세서리 5) 구성 유지, 맨 뒤에 ND 1 + 액세서리 1 추가(쿠팡·알리 API 라우트). 키워드별 캐시 구조라 쿠팡 호출 횟수 증가 없음.
+- 스켈레톤 12개로 맞춰 레이아웃 흔들림 방지, 섹션 안쪽 여백 모바일 축소(p-3 sm:p-5). 공통 클래스는 `src/lib/gear-grid.ts`.
+- 수정: gear-recommendation(-section).tsx, coupang/aliexpress-gear-cards.tsx, api/coupang·aliexpress/search/route.ts, lib/gear-grid.ts(신규). tsc·eslint 통과.
+- 백업(되돌리기): `_backups/gear-mobile-grid_20261203_105259`.
+
+## 2026-12-03 — 랜딩 글 2편(12/4 금 푸시 대기) + Blogger 글 2편(12/5 토 예약) 준비
+
+- 랜딩: `macro-magnification-subject-size-by-sensor`(매크로 1:1 배율 센서별 촬영 영역), `aperture-shutter-speed-equivalent-exposure`(조리개를 조일 때 셔터스피드 환산). keyfacts·도식·og 이미지 포함, 412/320px 가로 스크롤 없음, CTA 200.
+- Blogger: `indoor-iso-for-shutter-speed`(12/5 09:00 예약), `snow-photo-exposure-compensation`(12/5 13:00 예약). 글 목록에서 '예약됨' 확인.
+- 푸시 스크립트: `exiflens-landing/푸시_랜딩_매크로배율촬영영역_조리개셔터환산.command` (금요일 더블클릭).
+- 백업: `_backups/publish-1204-1205_20261203_012433`. 상세: 프로젝트 문서 `claude/exiflens-publish-1204-1205-2026-12-03.md`.
+
 ## 2026-12-02 — ND 계산기 문구 정리(셔터 라벨·stop 용어 통일)·문구 위치 변경 (푸시 완료)
 
 - "기준 셔터스피드"→"ND 없이 적정 셔터스피드", "계산된 셔터스피드"→"ND 장착 후 설정할 셔터스피드"(4개 언어). 헷갈린다는 의견 반영.
