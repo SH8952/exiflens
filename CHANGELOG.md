@@ -6,7 +6,7 @@
 - 수정: gear-recommendation(-section).tsx, coupang/aliexpress-gear-cards.tsx, api/coupang·aliexpress/search/route.ts, lib/gear-grid.ts(신규). tsc·eslint 통과.
 - 백업(되돌리기): `_backups/gear-mobile-grid_20261203_105259`.
 
-## 2026-12-03 — 랜딩 글 2편(12/4 금 푸시 대기) + Blogger 글 2편(12/5 토 예약) 준비
+## 2026-12-03 — 랜딩 글 2편(12/4 푸시 완료) + Blogger 글 2편(12/5 토 예약) 준비
 
 - 랜딩: `macro-magnification-subject-size-by-sensor`(매크로 1:1 배율 센서별 촬영 영역), `aperture-shutter-speed-equivalent-exposure`(조리개를 조일 때 셔터스피드 환산). keyfacts·도식·og 이미지 포함, 412/320px 가로 스크롤 없음, CTA 200.
 - Blogger: `indoor-iso-for-shutter-speed`(12/5 09:00 예약), `snow-photo-exposure-compensation`(12/5 13:00 예약). 글 목록에서 '예약됨' 확인.
