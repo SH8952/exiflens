@@ -1,4 +1,4 @@
-## 2026-12-06 — 블로그 12/7(월) 글: 사진 수평 맞추는 법, 수직·수평을 지켜야 하는 이유와 삼각대 없이 안정적으로 찍는 요령 (푸시 전)
+## 2026-12-06 — 블로그 12/7(월) 글: 사진 수평 맞추는 법, 수직·수평을 지켜야 하는 이유와 삼각대 없이 안정적으로 찍는 요령 (푸시 완료)
 
 - 신규 글 3편(ko/en/ja): `content/blog/{ko,en,ja}/photo-level-horizon-vertical-handheld-stability.mdx`, publishedAt 2026-12-07(KST 00:00 공개), 카테고리 사진 구도.
 - 사진 6장(800D 3장 + R5 Mark II 3장, 모두 삼각대 없이 촬영). 썸네일은 가로 사진(IMG_2900, 1/15초) 3:2 크롭. 이미지 13개 `public/blog/images/level-horizon-*.webp`(본문 프레임·원본·썸네일).
