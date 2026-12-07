@@ -1,3 +1,13 @@
+## 2026-12-07 — 애드센스 신청 전 정밀 점검 반영 1차 (로컬 확인 대기, 미푸시)
+
+- 구조화 데이터: 가이드 Article JSON-LD에 `image`(대표 이미지, 없으면 기본 og 이미지) 추가 — `src/app/[locale]/guides/[slug]/page.tsx`. 288개 가이드 해당.
+- 개인정보처리방침 4개 언어(ko/en/ja/es) 보강: 서비스 이용 중 처리 정보, 쿠키·브라우저 저장소 관리(Google 협력사 안내 링크 포함), 서비스 제공사·해외 처리, 보유 기간, 이용자 권리, 문의·개인정보 보호 담당. 실제 코드 동작(geo-country 쿠키 24시간, 동의 선택 localStorage, 가이드 펼침 sessionStorage, 방문자 카운터 합계 저장)에 맞춰 작성. 최종 수정일 2026-12-07. 파일: `messages/{ko,en,ja,es}.json`.
+- 검색 결과 제목 정리(한국어 1차): `seoTitle` 선택 필드 신설(가이드·블로그 frontmatter, `src/lib/guides.ts`·`blog.ts`·두 page.tsx). 검색 결과·공유 제목에만 쓰고 화면 H1은 title 유지. ko 가이드·블로그 15개에 짧은 seoTitle, 설명이 긴 13개는 description 재작성.
+- 내부 링크: PhotoPills 대안 가이드(←NPF 룰), ShootCalc 대안 가이드(←필터 겹치기), 이미지 워터마크 도구(←EXIF 제거 SNS 가이드)로 문장 링크 추가(4개 언어).
+- 확인만 하고 변경하지 않은 것: 블로그 x-default=en 은 es 블로그가 없어 en으로 보내는 의도된 설계. 동의 배너는 구글 인증 CMP가 있으면 양보하는 구조(코드 확인). 문의 페이지는 이미 8개 항목으로 충분.
+- 검증: tsc 통과, 변경 MDX 32개 컴파일 통과, messages JSON 4개 파싱 통과. (이 환경은 Linux라 전체 next build 는 불가 — 로컬 npm run dev 로 확인 필요.)
+- 백업(되돌리기): `_backups/precheck-audit_20261207_152623`.
+
 ## 2026-12-06 — 블로그 12/7(월) 글: 사진 수평 맞추는 법, 수직·수평을 지켜야 하는 이유와 삼각대 없이 안정적으로 찍는 요령 (푸시 완료)
 
 - 신규 글 3편(ko/en/ja): `content/blog/{ko,en,ja}/photo-level-horizon-vertical-handheld-stability.mdx`, publishedAt 2026-12-07(KST 00:00 공개), 카테고리 사진 구도.

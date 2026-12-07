@@ -75,14 +75,14 @@ export async function generateMetadata({
     languages["x-default"] = `${SITE_URL}/${BLOG_FALLBACK_LOCALE}/blog/${slug}`;
   }
   return {
-    title: meta.title,
+    title: meta.seoTitle ?? meta.title,
     description: meta.description,
     alternates: { canonical: url, languages },
     openGraph: {
       type: "article",
       locale: ogLocale(locale),
       siteName: "ExifLens",
-      title: meta.title,
+      title: meta.seoTitle ?? meta.title,
       description: meta.description,
       url,
       publishedTime: meta.publishedAt,
@@ -95,7 +95,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: meta.title,
+      title: meta.seoTitle ?? meta.title,
       description: meta.description,
       images:
         meta.thumbnail || meta.image

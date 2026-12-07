@@ -371,7 +371,7 @@
   "Privacy": {
     "title": "Privacy Policy",
     "description": "Photos are processed only in your browser and never uploaded. Learn how ExifLens uses cookies, advertising, and analytics tools.",
-    "updated": "Last updated: November 3, 2026",
+    "updated": "Last updated: December 7, 2026",
     "sections": [
       {
         "heading": "Overview",
@@ -386,11 +386,25 @@
         ]
       },
       {
+        "heading": "Information Processed While You Use the Site",
+        "body": [
+          "There are no accounts, so we never ask for your name or contact details. What is processed is the small amount of usage information needed to run and improve the site: which pages are visited, the browser and device type, the approximate country of the visit, and where the visit came from (a search engine or another site). We look at this only in aggregate through tools such as Google Analytics and Microsoft Clarity.",
+          "The country comes from a country code that our hosting provider attaches to each request. We use it to decide whether to show the cookie notice to visitors in Europe and to pick product links that fit the visitor's country; we do not store IP addresses ourselves. The visitor count in the footer stores only running totals, and an IP address may be handled for about a minute to limit abusive request rates."
+        ]
+      },
+      {
         "heading": "Cookies and Advertising",
         "body": [
           "We may use Google AdSense to display advertising on the Service. Google and its partners may use cookies, device identifiers, and similar technologies to serve ads based on your prior visits to this and other websites. You can learn more about how Google uses data on Google's Ads Privacy page, and you can opt out of personalized advertising through Google Ads Settings, or opt out of many ad vendors' personalized advertising at once at aboutads.info.",
           "We may also use cookies or similar technologies through Google Analytics or similar analytics providers to understand, in aggregate and non-identifying form, how visitors use the Service.",
           "To understand how visitors use the Service (clicks, scrolling, navigation) and improve it, we use the session recording and heatmap features of Microsoft Clarity. Areas that display photo analysis results and all input fields are masked in recordings, and the photo files you upload are never collected. For visitors in the European Economic Area, the United Kingdom, and Switzerland, Clarity is enabled only if you select \"Accept\" in the cookie banner. See the Microsoft Privacy Statement (privacy.microsoft.com) for details."
+        ]
+      },
+      {
+        "heading": "Managing Cookies and Browser Storage",
+        "body": [
+          "The site itself leaves three things on your device: a cookie with your country code (24 hours), a browser-storage value that remembers your cookie choice (kept until you clear it), and a temporary value that remembers which guide sections are expanded, in that tab only (cleared when the tab closes). Advertising and analytics cookies are set by providers such as Google and Microsoft under their own policies.",
+          "You can block or delete cookies in your browser settings. The core tools, such as the EXIF viewer and the calculators, keep working without them; you will just see less advertising and analytics. How Google uses partner information in advertising is explained at https://policies.google.com/technologies/partner-sites."
         ]
       },
       {
@@ -406,6 +420,24 @@
         ]
       },
       {
+        "heading": "Service Providers and Processing Abroad",
+        "body": [
+          "The site is hosted on Vercel, ads come from Google AdSense, and visit analytics use Google Analytics and Microsoft Clarity. These providers run servers in several countries, so usage information may be processed outside your country. We do not pass names or contact details to them, and each provider handles usage information under its own privacy terms."
+        ]
+      },
+      {
+        "heading": "Retention",
+        "body": [
+          "We do not keep identifiable visitor data on our own servers. Retention for analytics and advertising cookies follows each provider's policy, and values stored in your browser disappear when you clear cookies and site data. Emails sent to us are kept only as long as needed to answer and act on them, and we delete them on request."
+        ]
+      },
+      {
+        "heading": "Your Rights",
+        "body": [
+          "Depending on where you live, you may ask to see, correct, delete or restrict the processing of personal data about you. Email us at the address below; we will check the request, act on it where we can, and tell you the result. You can turn off personalized ads yourself in Google Ads Settings, and visitors in the European Economic Area, the United Kingdom and Switzerland can change their cookie choice at any time from the cookie notice."
+        ]
+      },
+      {
         "heading": "Children's Privacy",
         "body": [
           "The Service is not directed at children under 13, and we do not knowingly collect personal information from children."
@@ -418,9 +450,9 @@
         ]
       },
       {
-        "heading": "Contact",
+        "heading": "Contact and Privacy Responsibility",
         "body": [
-          "If you have questions about this Privacy Policy, contact us at skysmoga@gmail.com."
+          "Privacy questions and requests go directly to the site operator (Chronicle of Moments_SH) at skysmoga@gmail.com. The operator also serves as the person responsible for privacy."
         ]
       }
     ]

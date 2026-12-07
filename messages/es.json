@@ -371,7 +371,7 @@
   "Privacy": {
     "title": "Política de Privacidad",
     "description": "Las fotos se procesan solo en tu navegador y nunca se suben. Cómo usa ExifLens las cookies, la publicidad y las herramientas de análisis.",
-    "updated": "Última actualización: 3 de noviembre de 2026",
+    "updated": "Última actualización: 7 de diciembre de 2026",
     "sections": [
       {
         "heading": "Resumen",
@@ -386,11 +386,25 @@
         ]
       },
       {
+        "heading": "Información que se procesa mientras usas el sitio",
+        "body": [
+          "No hay cuentas de usuario, así que nunca te pedimos nombre ni datos de contacto. Lo que se procesa es la mínima información de uso que hace falta para mantener y mejorar el sitio: qué páginas se visitan, el tipo de navegador y dispositivo, el país aproximado desde el que se accede y de dónde viene la visita (un buscador u otro sitio). Solo la consultamos de forma agregada, mediante herramientas como Google Analytics y Microsoft Clarity.",
+          "El país procede de un código que nuestro proveedor de alojamiento añade a cada solicitud. Lo usamos para decidir si mostramos el aviso de cookies a quienes visitan desde Europa y para elegir enlaces de productos acordes al país; nosotros no guardamos direcciones IP. El contador de visitas del pie de página solo guarda totales acumulados, y una dirección IP puede tratarse durante aproximadamente un minuto para limitar solicitudes abusivas."
+        ]
+      },
+      {
         "heading": "Cookies y publicidad",
         "body": [
           "Podemos utilizar Google AdSense para mostrar publicidad en el Servicio. Google y sus socios pueden usar cookies, identificadores de dispositivo y tecnologías similares para mostrar anuncios según tus visitas anteriores a este y otros sitios web. Puedes obtener más información sobre cómo usa Google los datos en la página de privacidad de anuncios de Google, y puedes inhabilitar la publicidad personalizada desde la configuración de anuncios de Google, o inhabilitar la publicidad personalizada de muchos anunciantes a la vez en aboutads.info.",
           "También podemos usar cookies o tecnologías similares mediante Google Analytics u otros proveedores de análisis para entender, de forma agregada y no identificable, cómo se usa el Servicio.",
           "Para entender cómo se usa el Servicio (clics, desplazamiento, navegación) y mejorarlo, utilizamos las funciones de grabación de sesiones y mapas de calor de Microsoft Clarity. Las áreas que muestran los resultados del análisis de fotos y todos los campos de entrada se enmascaran en las grabaciones, y los archivos de fotos que subes nunca se recopilan. Para los visitantes del Espacio Económico Europeo, el Reino Unido y Suiza, Clarity solo se activa si seleccionas \"Aceptar\" en el banner de cookies. Consulta la Declaración de privacidad de Microsoft (privacy.microsoft.com) para más detalles."
+        ]
+      },
+      {
+        "heading": "Gestión de cookies y del almacenamiento del navegador",
+        "body": [
+          "El propio sitio deja tres cosas en tu dispositivo: una cookie con el código de tu país (24 horas), un valor en el almacenamiento del navegador que recuerda tu elección sobre las cookies (se conserva hasta que lo borres) y un valor temporal que recuerda qué secciones de las guías están desplegadas, solo en esa pestaña (se elimina al cerrarla). Las cookies de publicidad y análisis las establecen proveedores como Google y Microsoft según sus propias políticas.",
+          "Puedes bloquear o borrar las cookies desde los ajustes del navegador. Las herramientas principales, como el visor EXIF y las calculadoras, siguen funcionando sin ellas; solo verás menos publicidad y análisis. Cómo usa Google la información de sus socios en la publicidad se explica en https://policies.google.com/technologies/partner-sites."
         ]
       },
       {
@@ -406,6 +420,24 @@
         ]
       },
       {
+        "heading": "Proveedores de servicios y tratamiento fuera de tu país",
+        "body": [
+          "El sitio está alojado en Vercel, los anuncios proceden de Google AdSense y el análisis de visitas usa Google Analytics y Microsoft Clarity. Estos proveedores tienen servidores en varios países, por lo que la información de uso puede tratarse fuera del tuyo. No les entregamos nombres ni datos de contacto, y cada proveedor trata la información de uso conforme a sus propias condiciones de privacidad."
+        ]
+      },
+      {
+        "heading": "Conservación",
+        "body": [
+          "No guardamos en nuestros propios servidores datos que identifiquen a los visitantes. La conservación de las cookies de análisis y publicidad sigue la política de cada proveedor, y los valores guardados en tu navegador desaparecen cuando borras las cookies y los datos del sitio. Los correos que nos envías se conservan solo el tiempo necesario para responder y gestionarlos, y los eliminamos si lo pides."
+        ]
+      },
+      {
+        "heading": "Tus derechos",
+        "body": [
+          "Según el lugar donde vivas, puedes pedir acceder a tus datos personales, corregirlos, eliminarlos o limitar su tratamiento. Escríbenos a la dirección que figura abajo; revisaremos la solicitud, actuaremos en lo que sea posible y te comunicaremos el resultado. Puedes desactivar los anuncios personalizados en la Configuración de anuncios de Google, y quienes visitan desde el Espacio Económico Europeo, el Reino Unido y Suiza pueden cambiar su elección sobre las cookies en cualquier momento desde el aviso de cookies."
+        ]
+      },
+      {
         "heading": "Privacidad de menores",
         "body": [
           "El Servicio no está dirigido a menores de 13 años, y no recopilamos conscientemente información personal de menores."
@@ -418,9 +450,9 @@
         ]
       },
       {
-        "heading": "Contacto",
+        "heading": "Contacto y responsable de privacidad",
         "body": [
-          "Si tienes preguntas sobre esta Política de Privacidad, contáctanos en skysmoga@gmail.com."
+          "Las preguntas y solicitudes sobre privacidad llegan directamente al operador del sitio (Chronicle of Moments_SH) en skysmoga@gmail.com. El operador es también la persona responsable de la privacidad."
         ]
       }
     ]

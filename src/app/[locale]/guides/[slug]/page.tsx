@@ -49,7 +49,7 @@ export async function generateMetadata({
   if (!meta) return {};
 
   return {
-    title: meta.title,
+    title: meta.seoTitle ?? meta.title,
     description: meta.description,
     alternates: {
       canonical: `${SITE_URL}/${locale}/guides/${slug}`,
@@ -59,7 +59,7 @@ export async function generateMetadata({
       type: "article",
       locale: ogLocale(locale),
       siteName: "ExifLens",
-      title: meta.title,
+      title: meta.seoTitle ?? meta.title,
       description: meta.description,
       url: `${SITE_URL}/${locale}/guides/${slug}`,
       publishedTime: meta.publishedAt,
@@ -68,7 +68,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: meta.title,
+      title: meta.seoTitle ?? meta.title,
       description: meta.description,
       images: meta.image ? [`${SITE_URL}${meta.image}`] : DEFAULT_TWITTER_IMAGES,
     },
@@ -155,6 +155,8 @@ export default async function GuidePage({
     description: meta.description,
     datePublished: meta.publishedAt,
     dateModified: meta.updatedAt ?? meta.publishedAt,
+    // 2026-12-07: 대표 이미지(og:image 와 동일)를 구조화 데이터에도 명시. 이미지가 없는 글은 사이트 기본 이미지.
+    image: [meta.image ? `${SITE_URL}${meta.image}` : DEFAULT_OG_IMAGES[0].url],
     author: {
       "@type": "Person",
       name: "Photographer SH",

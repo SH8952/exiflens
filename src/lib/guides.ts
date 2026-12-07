@@ -13,6 +13,8 @@ const GUIDES_DIR = path.join(process.cwd(), "content", "guides");
 
 export type GuideFrontmatter = {
   title: string;
+  /** 선택: 검색 결과·공유 미리보기에만 쓰는 짧은 제목. 없으면 title 을 쓴다(화면의 H1 은 항상 title). */
+  seoTitle?: string;
   description: string;
   publishedAt: string;
   updatedAt?: string;
