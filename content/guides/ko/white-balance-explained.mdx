@@ -28,6 +28,8 @@ imageCreditUrl: "https://unsplash.com/@alex_devera?utm_source=ExifLens&utm_mediu
 
 헷갈리는 부분이 하나 있습니다. 카메라 메뉴에서 켈빈 값을 직접 낮추면 사진은 더 푸르게 바뀝니다. 그 값은 "지금 광원이 이 정도로 붉다"고 카메라에 알려 주는 숫자라서, 카메라가 그 반대 방향인 파란색을 더해 중화하기 때문입니다. 반대로 값을 높이면 사진은 더 노랗게 됩니다. 사진을 더 따뜻하게 만들고 싶으면 숫자를 올린다고 기억하시면 됩니다.
 
+> 참고: 광원별 색온도 범위(촛불 약 1,000~2,000K, 텅스텐 전구 약 2,500~3,500K, 맑은 낮 약 5,000~6,500K, 흐린 하늘 약 6,500~8,000K 등)는 [Cambridge in Colour의 화이트밸런스 튜토리얼](https://www.cambridgeincolour.com/tutorials/white-balance.htm)에 정리되어 있으며, 출처마다 범위가 조금씩 다릅니다.
+
 ## 같은 숫자 간격이 같은 변화는 아닙니다
 
 켈빈 슬라이더를 만져 보면 낮은 쪽은 조금만 움직여도 색이 확 변하고, 높은 쪽은 많이 움직여도 비슷해 보입니다. 사람 눈이 색 변화를 켈빈이 아니라 그 역수인 미레드(mired, 1,000,000÷K)에 가깝게 느끼기 때문입니다.
@@ -40,6 +42,8 @@ imageCreditUrl: "https://unsplash.com/@alex_devera?utm_source=ExifLens&utm_mediu
 | 6,500K → 7,500K | 1,000 | 약 21 |
 
 같은 1,000K 차이인데 2,000에서 3,000으로 가는 변화는 6,500에서 7,500으로 가는 변화의 8배 가까이 됩니다. 그래서 촛불이나 백열등처럼 낮은 색온도 광원에서는 50~100K만 건드려도 눈에 띄고, 햇빛이나 그늘 구간에서는 200~300K씩 움직여야 차이가 보입니다. 후보정에서 슬라이더를 어느 정도 움직일지 감이 안 올 때 이 사실이 도움이 됩니다.
+
+> 참고: 미레드(mired)는 100만을 켈빈 값으로 나눈 단위로, 필터나 젤이 색온도를 얼마나 옮기는지를 나타내는 데 쓰입니다([Wikipedia: Mired](https://en.wikipedia.org/wiki/Mired)).
 
 ## 프리셋은 평균값이고, 혼합광에서는 한쪽을 포기해야 합니다
 
@@ -57,6 +61,8 @@ imageCreditUrl: "https://unsplash.com/@alex_devera?utm_source=ExifLens&utm_mediu
 ## RAW는 되돌릴 수 있고 JPEG는 어렵습니다
 
 RAW 파일에서는 화이트밸런스가 센서 데이터에 구워지지 않고 설정값으로 함께 기록됩니다. 그래서 촬영 때 틀렸어도 후반 작업에서 켈빈 슬라이더로 바로잡을 수 있습니다. JPEG는 화이트밸런스가 픽셀 값에 반영되어 저장되기 때문에, 크게 어긋난 색을 완전히 복구하기가 어렵습니다. 빛이 까다로운 곳에서 찍는다면 RAW가 부담을 덜어 줍니다. 두 형식의 차이는 [RAW와 JPEG 비교](/ko/guides/raw-vs-jpeg-which-should-you-shoot)에서 따로 정리했습니다.
+
+> 참고: RAW 파일은 촬영 후에도 화이트밸런스를 바꿀 수 있다는 설명은 [Cambridge in Colour](https://www.cambridgeincolour.com/tutorials/white-balance.htm)에서 확인할 수 있습니다.
 
 ## 색이 주제인 장면은 자동에 맡기지 않습니다
 
