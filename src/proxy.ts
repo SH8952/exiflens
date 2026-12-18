@@ -1,6 +1,12 @@
-import { NextResponse, type NextRequest } from "next/server";
+import {
+  NextResponse,
+  type NextFetchEvent,
+  type NextRequest,
+} from "next/server";
 import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
+import { isBotUserAgent } from "@/lib/bot-detect";
+import { recordBotPageHit } from "@/lib/visitor-counter";
 
 const intlMiddleware = createMiddleware(routing);
 
@@ -19,7 +25,30 @@ const DEV_EXCLUDE_TOKEN = process.env.DEV_EXCLUDE_TOKEN;
  * Vercel provides one. Locally (or off Vercel) the header is absent, the
  * cookie is never set, and resolution falls back to locale alone.
  */
-export default function proxy(request: NextRequest) {
+const LOCALE_PAGE_PATH = /^\/(?:ko|en|ja|es)(?:\/|$)/;
+const STATIC_FILE_PATH = /\.[a-z0-9]+$/i;
+const LOCAL_HOSTNAMES = new Set(["localhost", "127.0.0.1", "[::1]", "::1"]);
+
+export default function proxy(request: NextRequest, event: NextFetchEvent) {
+  // Bot page requests (added 2026-12-19): the footer's bot counter used to be
+  // filled only by bots that ran the page's client JS, so most crawlers were
+  // never counted. Count them here, server-side, on the page request itself.
+  // Only locale-prefixed pages are counted (bare "/" redirects would double
+  // count one visit), static files are skipped, and the bot response is passed
+  // through untouched (no locale middleware) exactly as before.
+  const pathname = request.nextUrl.pathname;
+  if (
+    isBotUserAgent(request.headers.get("user-agent")) &&
+    LOCALE_PAGE_PATH.test(pathname) &&
+    !STATIC_FILE_PATH.test(pathname)
+  ) {
+    const isLocal =
+      process.env.NODE_ENV === "development" ||
+      LOCAL_HOSTNAMES.has(request.nextUrl.hostname);
+    if (!isLocal) event.waitUntil(recordBotPageHit());
+    return NextResponse.next();
+  }
+
   let response = intlMiddleware(request);
 
   // next-intl redirects prefix-less URLs (/blog/x -> /en/blog/x) with 307
@@ -98,6 +127,20 @@ export const config = {
     {
       source: "/:locale(ko|en|ja|es)/:path*",
       has: [{ type: "query", key: "dev" }],
+    },
+    // 2026-12-19: bot page requests also run the proxy, only to be counted by
+    // the bot counter (see the top of proxy()). Keep this list in sync with
+    // src/lib/bot-detect.ts (the proxy re-checks with the full pattern).
+    {
+      source: "/:locale(ko|en|ja|es)/:path*",
+      has: [
+        {
+          type: "header",
+          key: "user-agent",
+          value:
+            ".*([Bb]ot|[Cc]rawl|[Ss]pider|[Ss]lurp|[Yy]eti|[Ff]acebookexternalhit|[Mm]ediapartners|[Ll]ighthouse|[Hh]eadlessChrome|[Gg]oogle-InspectionTool|[Dd]aumoa|[Cc]hatGPT-User|claude-web|anthropic-ai|meta-webindexer|exauser|[Ss]eranking|[Ss]emrush).*",
+        },
+      ],
     },
   ],
 };

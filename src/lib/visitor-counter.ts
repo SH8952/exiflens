@@ -90,3 +90,15 @@ export async function incrementBotCounts(): Promise<VisitorCounts> {
   await upstash("expire", dailyKey, DAILY_TTL_SECONDS);
   return { daily, total };
 }
+
+/**
+ * Records one bot page request (called by src/proxy.ts). Uses the fewest
+ * Redis commands possible because the Upstash free tier is shared by three
+ * sites: 2 INCR per hit, and EXPIRE only when the daily key was just created.
+ */
+export async function recordBotPageHit(): Promise<void> {
+  const dailyKey = BOT_DAILY_KEY_PREFIX + todayKstDateString();
+  const daily = await upstash("incr", dailyKey);
+  await upstash("incr", BOT_TOTAL_KEY);
+  if (daily === 1) await upstash("expire", dailyKey, DAILY_TTL_SECONDS);
+}
