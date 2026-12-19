@@ -1,3 +1,9 @@
+## 2026-12-19 — llms.txt 추가 (SEO·GEO 점검 후속)
+
+- 신규 `public/llms.txt`: 사이트 소개, 주요 페이지, 도구 16종, 다른 언어 홈, 사이트맵·RSS 안내(영문 주소 기준). 링크한 페이지·도구 경로는 모두 실제 존재 확인.
+- 점검 결과: 사이트맵(hreflang·이미지·실제 lastmod), canonical, 구조화 데이터(가이드 Article, 블로그 BlogPosting, 도구 FAQ·WebApplication)는 양호. 남은 보완: 조직·작성자 정보 보강(외부 프로필 주소 대기), 가이드·블로그 FAQ 구조화 데이터, 글 첫머리 요약, 뉴스 공개 시 사이트맵·RSS 추가.
+- 프로젝트 문서: `claude/exiflens-seo-geo-audit-2026-12-19.md`. 백업: `_backups/seo-geo_20261219_144825`.
+
 ## 2026-12-19 — 봇 카운터 봇 이름 5종 추가 (푸시 대기, 로컬 확인 필요)
 
 - 배경: 서버 집계 배포(커밋 b7a672e, READY) 후 푸터 Bots today 676 · Total 1,791. Vercel CDN 24시간 봇 표(합계 약 1,783)와 비교하니 UA에 "bot"이 없는 meta-externalagent(682), barkrowler(25), claude-user(2), google-read-aloud(1), daum-preview(1)가 집계에서 빠져 있었음(약 711건).

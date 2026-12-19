@@ -1,0 +1,46 @@
+# ExifLens
+
+> ExifLens (exifnd.com) is a free, browser-based toolkit for photographers: an EXIF metadata viewer, an ND filter long-exposure calculator, shooting calculators, and plain-language photography guides. Photos are processed locally in the browser and never uploaded. Available in Korean, English, Japanese and Spanish. The Korean brand name is 엑시플.
+
+Written and maintained by Photographer SH (see the About page). Every guide shows its author, publish date and last update.
+
+## Main pages
+
+- [Home (English)](https://exifnd.com/en): EXIF viewer and ND filter calculator
+- [Frame generator](https://exifnd.com/en/frame): add an EXIF information frame to a photo
+- [All tools](https://exifnd.com/en/tools): index of every calculator and image tool
+- [Guides](https://exifnd.com/en/guides): photography guides with worked examples
+- [Blog](https://exifnd.com/en/blog): shooting notes with real photos and EXIF data
+- [FAQ](https://exifnd.com/en/faq): common questions about the tools
+- [About](https://exifnd.com/en/about): author and site background
+- [Contact](https://exifnd.com/en/contact)
+
+## Calculators and tools
+
+- [Depth of field calculator](https://exifnd.com/en/tools/dof-calculator)
+- [Hyperfocal distance table](https://exifnd.com/en/tools/dof-hyperfocal-table)
+- [Advanced DOF and diffraction calculator](https://exifnd.com/en/tools/advanced-dof-diffraction-calculator)
+- [Exposure stops calculator](https://exifnd.com/en/tools/exposure-stops-calculator)
+- [Sunny 16 calculator](https://exifnd.com/en/tools/sunny-16-calculator)
+- [Bracketing and HDR calculator](https://exifnd.com/en/tools/bracketing-calculator)
+- [Astrophotography (NPF rule) calculator](https://exifnd.com/en/tools/astrophotography-calculator)
+- [Time-lapse calculator](https://exifnd.com/en/tools/timelapse-calculator)
+- [Storage calculator](https://exifnd.com/en/tools/storage-calculator)
+- [Print resolution calculator](https://exifnd.com/en/tools/print-resolution-calculator)
+- [Crop factor calculator](https://exifnd.com/en/tools/crop-factor-calculator)
+- [Camera field of view calculator](https://exifnd.com/en/tools/camera-fov-calculator)
+- [Flash guide number calculator](https://exifnd.com/en/tools/flash-guide-number-calculator)
+- [Golden hour calculator](https://exifnd.com/en/tools/golden-hour-calculator)
+- [Shutter count checker](https://exifnd.com/en/tools/shutter-count-checker)
+- [EXIF remover](https://exifnd.com/en/tools/exif-remover)
+
+## Other languages
+
+- [한국어](https://exifnd.com/ko)
+- [日本語](https://exifnd.com/ja)
+- [Español](https://exifnd.com/es)
+
+## Optional
+
+- [Sitemap](https://exifnd.com/sitemap.xml)
+- [RSS feed](https://exifnd.com/rss.xml)
