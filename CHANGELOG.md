@@ -1,4 +1,12 @@
-## 2026-12-19 — 봇 카운터 서버 집계로 변경 (푸시 대기, 로컬 확인 필요)
+## 2026-12-19 — 봇 카운터 봇 이름 5종 추가 (푸시 대기, 로컬 확인 필요)
+
+- 배경: 서버 집계 배포(커밋 b7a672e, READY) 후 푸터 Bots today 676 · Total 1,791. Vercel CDN 24시간 봇 표(합계 약 1,783)와 비교하니 UA에 "bot"이 없는 meta-externalagent(682), barkrowler(25), claude-user(2), google-read-aloud(1), daum-preview(1)가 집계에서 빠져 있었음(약 711건).
+- 변경: `src/lib/bot-detect.ts` 패턴에 위 5개 추가, `src/proxy.ts` 봇 matcher UA 항목에 같은 5개 추가(대소문자 구분 형태로).
+- 검증: tsc·eslint 통과, 패턴 시험(5개 UA true, 일반 Chrome·DaumApps 인앱 UA false).
+- 남은 일: 푸시 후 Vercel 24시간 봇 표와 Bots today 재비교.
+- 백업: `_backups/bot-counter2_20261219_132411`.
+
+## 2026-12-19 — 봇 카운터 서버 집계로 변경 (푸시 완료, b7a672e)
 
 - 원인: 푸터 "Bots today"는 페이지가 열린 뒤 브라우저가 `/api/visitor-count`를 호출할 때만 집계돼, 자바스크립트를 실행하지 않는 대부분의 봇(Vercel CDN 표 기준 수십~수백 건/일)이 빠져 있었음. 또 봇 판별이 UA의 "bot" 글자 위주라 meta-webindexer·exauser 등은 놓칠 수 있었음.
 - 변경: ① `src/lib/bot-detect.ts` 신설(봇 UA 패턴 공용화, meta-webindexer·exauser·seranking·semrush 보강) ② `src/proxy.ts`: 봇 UA의 언어 접두사 페이지 요청을 서버에서 직접 집계(정적 파일·접두사 없는 주소·localhost 제외, 응답은 기존처럼 그대로 통과, matcher에 봇 UA 항목 추가) ③ `src/lib/visitor-counter.ts`: `recordBotPageHit()` 추가(요청당 INCR 2회, EXPIRE는 일 키 생성 시 1회) ④ `src/app/api/visitor-count/route.ts`: 패턴을 공용 파일에서 가져오고, 봇은 중복 집계하지 않고 사람 수치에서만 제외(읽기 전용).
