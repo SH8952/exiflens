@@ -9,6 +9,7 @@ import {
   DEFAULT_TWITTER_IMAGES,
   SITE_URL,
   breadcrumbJsonLd,
+  faqPageJsonLd,
   languageAlternates,
   ogLocale,
 } from "@/lib/seo";
@@ -87,7 +88,8 @@ export default async function GuidePage({
 
   const compiled = await compileGuide(locale as Locale, slug);
   if (!compiled) notFound();
-  const { Content, meta, headings } = compiled;
+  const { Content, meta, headings, faq } = compiled;
+  const faqJsonLd = faqPageJsonLd(faq);
   const relatedGuides = getRelatedGuides(locale as Locale, slug);
 
   // 가이드 하단 "무료 도구" 링크 3개. 도구 페이지가 내부 링크를 고르게 받도록,
@@ -187,6 +189,12 @@ export default async function GuidePage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }}
       />
+      {faqJsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      ) : null}
 
       <Link
         href="/guides"

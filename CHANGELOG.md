@@ -1,3 +1,11 @@
+## 2026-12-19 — 가이드·블로그 FAQPage 구조화 데이터 추가 (푸시 대기)
+
+- 변경: ① `src/lib/guides.ts`: `collectFaqItems` 플러그인 신설(FAQ 구역의 H3 질문과 이어지는 답을 화면 텍스트 그대로 수집, 본문 HTML 불변), `compileGuide`가 `faq` 반환 ② `src/lib/blog.ts`: 같은 수집, 컴파일 캐시에 faq 포함 ③ `src/lib/seo.ts`: `faqPageJsonLd` ④ 가이드·블로그 글 페이지에 FAQPage JSON-LD 출력(질문이 있는 글만).
+- 화면에 보이는 내용·수정일(updatedAt)·사이트맵 변경 없음(재색인 불필요).
+- 대상: 블로그 ko·en·ja 각 20편(질문 75개), 가이드 ko 18·en 14·ja 15·es 16편 중 H3 질문이 있는 글. FAQ에 H3가 없는 일부 글(18편)은 건너뜀.
+- 검증: tsc·eslint 통과, 실제 MDX(en 가이드 4문항, ko 블로그 3문항)로 플러그인 추출 결과가 본문과 일치함을 확인(별도 환경 시험). 사용자 로컬 확인 후 푸시.
+- 백업: `_backups/faq-jsonld_20261219_150827`.
+
 ## 2026-12-19 — llms.txt 추가 (SEO·GEO 점검 후속)
 
 - 신규 `public/llms.txt`: 사이트 소개, 주요 페이지, 도구 16종, 다른 언어 홈, 사이트맵·RSS 안내(영문 주소 기준). 링크한 페이지·도구 경로는 모두 실제 존재 확인.

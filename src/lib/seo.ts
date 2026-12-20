@@ -46,6 +46,23 @@ export function languageAlternates(path = "") {
   };
 }
 
+/**
+ * FAQPage JSON-LD (2026-12-19): 글 본문의 "자주 묻는 질문" 구역(H3 질문 + 이어지는 답)을 그대로 옮긴다.
+ * 화면에 보이는 내용과 같은 텍스트만 쓰며, 질문이 없으면 null(스크립트를 만들지 않음).
+ */
+export function faqPageJsonLd(items: { question: string; answer: string }[]) {
+  if (items.length === 0) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+}
+
 /** BreadcrumbList JSON-LD for search-result breadcrumb trails. */
 export function breadcrumbJsonLd(items: { name: string; url: string }[]) {
   return {

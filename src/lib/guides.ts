@@ -86,6 +86,53 @@ function hastText(node: HastNode): string {
   return (node.children ?? []).map(hastText).join("");
 }
 
+/** 본문 "자주 묻는 질문" 구역의 질문 하나와 답(FAQPage 구조화 데이터용, 화면 텍스트 그대로). */
+export type FaqItem = {
+  question: string;
+  answer: string;
+};
+
+/**
+ * FAQ 수집 플러그인(2026-12-19): FAQ 구역(H2 제목은 boxKind 규칙과 동일)의 H3를 질문,
+ * 다음 H3/H2 전까지의 내용을 답으로 `items` 에 채운다. 본문 HTML은 건드리지 않는다.
+ * 반드시 wrapGuideBoxes 앞(= 최상위 노드가 아직 평평할 때)에 둔다.
+ */
+export function collectFaqItems(
+  items: FaqItem[],
+  locale: Locale,
+  extraSummaryTitles: readonly string[] = [],
+) {
+  return () => (tree: HastNode) => {
+    let inFaq = false;
+    let question: string | null = null;
+    let answer: string[] = [];
+    const flush = () => {
+      if (question) {
+        const text = answer.join(" ").replace(/\s+/g, " ").trim();
+        if (text) items.push({ question, answer: text });
+      }
+      question = null;
+      answer = [];
+    };
+    for (const node of tree.children ?? []) {
+      if (node.type !== "element") continue;
+      if (node.tagName === "h2") {
+        flush();
+        inFaq = boxKind(hastText(node), locale, extraSummaryTitles) === "faq";
+        continue;
+      }
+      if (!inFaq) continue;
+      if (node.tagName === "h3") {
+        flush();
+        question = hastText(node).replace(/\s+/g, " ").trim();
+        continue;
+      }
+      if (question) answer.push(hastText(node));
+    }
+    flush();
+  };
+}
+
 /**
  * 목차용 H2 수집 플러그인. 반드시 rehypeSlug 뒤(= id가 이미 붙은 뒤)에, 그리고
  * rehypeAutolinkHeadings 앞에 둔다 — 앞에 두면 id가 없고, 뒤에 두면 앵커 아이콘이
@@ -298,6 +345,8 @@ export async function compileGuide(
   Content: ComponentType<{ components?: Record<string, ComponentType<never>> }>;
   meta: GuideMeta;
   headings: GuideHeading[];
+  /** 자주 묻는 질문 구역의 질문·답(FAQPage 구조화 데이터용). 없으면 빈 배열. */
+  faq: FaqItem[];
 } | null> {
   const filePath = path.join(guideDir(locale), `${slug}.mdx`);
   if (!fs.existsSync(filePath)) return null;
@@ -307,6 +356,7 @@ export async function compileGuide(
   const fm = data as GuideFrontmatter;
 
   const headings: GuideHeading[] = [];
+  const faq: FaqItem[] = [];
 
   const { default: Content } = await evaluate(content, {
     ...runtime,
@@ -319,6 +369,7 @@ export async function compileGuide(
     rehypePlugins: [
       rehypeSlug,
       collectH2Headings(headings),
+      collectFaqItems(faq, locale),
       () => wrapGuideBoxes(locale),
       rehypeAutolinkHeadings,
     ],
@@ -334,5 +385,6 @@ export async function compileGuide(
       readingMinutes: estimateReadingMinutes(content, locale),
     },
     headings,
+    faq,
   };
 }

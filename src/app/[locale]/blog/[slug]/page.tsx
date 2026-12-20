@@ -6,6 +6,7 @@ import { Link, permanentRedirect } from "@/i18n/navigation";
 import {
   SITE_URL,
   breadcrumbJsonLd,
+  faqPageJsonLd,
   ogLocale,
 } from "@/lib/seo";
 import {
@@ -121,7 +122,8 @@ export default async function BlogPostPage({
 
   const compiled = await compileBlogPost(slug, locale as BlogLocale);
   if (!compiled) notFound();
-  const { Content, meta, headings } = compiled;
+  const { Content, meta, headings, faq } = compiled;
+  const faqJsonLd = faqPageJsonLd(faq);
   const relatedPosts = getRelatedBlogPosts(slug, 3, locale as BlogLocale);
   // 2026-12-01: 이 글과 주제가 맞는 가이드(매핑: src/lib/guide-blog-links.ts). 해당 언어에 없는 가이드는 건너뛴다.
   const relatedGuideLinks = getGuidesForBlog(slug)
@@ -177,6 +179,12 @@ export default async function BlogPostPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }}
       />
+      {faqJsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      ) : null}
 
       <Link
         href="/blog"

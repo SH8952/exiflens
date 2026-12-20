@@ -8,8 +8,10 @@ import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import * as runtime from "react/jsx-runtime";
 import type { ComponentType } from "react";
 import {
+  collectFaqItems,
   collectH2Headings,
   wrapGuideBoxes,
+  type FaqItem,
   type GuideHeading,
 } from "@/lib/guides";
 
@@ -173,7 +175,10 @@ export function hasBlogPost(slug: string, locale: BlogLocale): boolean {
 }
 
 type BlogContent = ComponentType<{ components?: Record<string, ComponentType<never>> }>;
-const blogCompileCache = new Map<string, { Content: BlogContent; headings: GuideHeading[] }>();
+const blogCompileCache = new Map<
+  string,
+  { Content: BlogContent; headings: GuideHeading[]; faq: FaqItem[] }
+>();
 
 /** 이 글이 공개된 모든 블로그 언어(hreflang 대체 주소용). */
 export function getBlogLocalesFor(slug: string): BlogLocale[] {
@@ -188,6 +193,8 @@ export async function compileBlogPost(
   meta: BlogMeta;
   /** 본문 H2 소제목(목차용). 가이드 목차와 같은 방식으로 수집한다. */
   headings: GuideHeading[];
+  /** 자주 묻는 질문 구역의 질문·답(FAQPage 구조화 데이터용). 없으면 빈 배열. */
+  faq: FaqItem[];
 } | null> {
   const filePath = path.join(blogDir(locale), `${slug}.mdx`);
   if (!fs.existsSync(filePath)) return null;
@@ -204,11 +211,14 @@ export async function compileBlogPost(
   const cached = process.env.NODE_ENV === "production" ? blogCompileCache.get(cacheKey) : undefined;
   let Content: BlogContent;
   let headings: GuideHeading[];
+  let faq: FaqItem[];
   if (cached) {
     Content = cached.Content;
     headings = [...cached.headings];
+    faq = [...cached.faq];
   } else {
     headings = [];
+    faq = [];
     const evaluated = await evaluate(content, {
       ...runtime,
       // singleTilde: false — 가이드와 동일. "~"를 범위 표기(예: "f/11~f/16")로 쓰는데
@@ -220,13 +230,14 @@ export async function compileBlogPost(
       rehypePlugins: [
         rehypeSlug,
         collectH2Headings(headings),
+        collectFaqItems(faq, locale),
         () => wrapGuideBoxes(locale, locale === "ko" ? ["정리"] : []),
         rehypeAutolinkHeadings,
       ],
     });
     Content = evaluated.default as BlogContent;
     if (process.env.NODE_ENV === "production") {
-      blogCompileCache.set(cacheKey, { Content, headings: [...headings] });
+      blogCompileCache.set(cacheKey, { Content, headings: [...headings], faq: [...faq] });
     }
   }
 
@@ -238,5 +249,6 @@ export async function compileBlogPost(
       readingMinutes: estimateReadingMinutes(content, locale),
     },
     headings,
+    faq,
   };
 }
