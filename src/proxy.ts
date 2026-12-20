@@ -138,7 +138,7 @@ export const config = {
           type: "header",
           key: "user-agent",
           value:
-            ".*([Bb]ot|[Cc]rawl|[Ss]pider|[Ss]lurp|[Yy]eti|[Ff]acebookexternalhit|[Mm]ediapartners|[Ll]ighthouse|[Hh]eadlessChrome|[Gg]oogle-InspectionTool|[Dd]aumoa|[Cc]hatGPT-User|claude-web|anthropic-ai|meta-webindexer|meta-externalagent|exauser|[Ss]eranking|[Ss]emrush|[Bb]arkrowler|[Cc]laude-[Uu]ser|[Gg]oogle-[Rr]ead-[Aa]loud|[Dd]aum-[Pp]review).*",
+            ".*([Bb]ot|[Cc]rawl|[Ss]pider|[Ss]lurp|[Yy]eti|[Ff]acebookexternalhit|[Mm]ediapartners|[Ll]ighthouse|[Hh]eadlessChrome|[Gg]oogle-InspectionTool|[Dd]aumoa|[Cc]hatGPT-User|claude-web|anthropic-ai|meta-webindexer|meta-externalagent|exauser|[Ss]eranking|[Ss]emrush|[Bb]arkrowler|[Cc]laude-[Uu]ser|[Gg]oogle-[Rr]ead-[Aa]loud|[Dd]aum-[Pp]review|[Gg]oogle[Oo]ther).*",
         },
       ],
     },

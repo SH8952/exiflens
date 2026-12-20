@@ -1,3 +1,9 @@
+## 2026-12-21 — 봇 판별에 googleother 추가
+- 배경: FlyDroneMap 봇 카운터 이식 점검 중 Vercel 봇 표에서 googleother(UA에 "bot"이 없는 구글 크롤러)가 집계에서 빠지는 것을 확인. 사용자 승인으로 ExifLens에도 동일 보강.
+- 변경: `src/lib/bot-detect.ts` 정규식 끝에 `googleother` 추가, `src/proxy.ts` 4번째 matcher 봇 헤더 패턴에 `[Gg]oogle[Oo]ther` 추가(두 목록 동기화 규칙 유지). 그 외 변경 없음.
+- 검증: `tsc --noEmit`, 봇/사람 UA 샘플 판별 확인(아래 기록). localhost 화면 확인은 사용자 몫.
+- 롤백: `git revert <이번 커밋>`. 백업: 위 백업 폴더 `googleother_*`.
+
 ## 2026-12-19 — 가이드·블로그 FAQPage 구조화 데이터 추가 (푸시 대기)
 
 - 변경: ① `src/lib/guides.ts`: `collectFaqItems` 플러그인 신설(FAQ 구역의 H3 질문과 이어지는 답을 화면 텍스트 그대로 수집, 본문 HTML 불변), `compileGuide`가 `faq` 반환 ② `src/lib/blog.ts`: 같은 수집, 컴파일 캐시에 faq 포함 ③ `src/lib/seo.ts`: `faqPageJsonLd` ④ 가이드·블로그 글 페이지에 FAQPage JSON-LD 출력(질문이 있는 글만).
