@@ -1,3 +1,9 @@
+## 2026-12-24 공개 예정 — 블로그 신규 글 "낮 강변 풍경 촬영에서 CPL 필터가 필요한 이유와 장단점, 두 카메라로 확인한 분위기" (ko/en/ja, 푸시 대기)
+- 내용: 2026-06-26 같은 날 FinePix F60fd(콤팩트) 7장 + R5 Mark II 2장 풍경 사진 9장, publishedAt 2026-12-24(목요일 00:00 KST 공개), 분류 풍경 사진, 썸네일 = 해 질 녘 크레인·산 사진 3:2. 1번 사진만 벤로 브라이튼 CPL(어댑터링 사용). CPL 목적·장단점, 벤로코리아 제품 페이지에서 확인한 브라이튼 CPL 특징(레드·그린 채도 강조, QB28 광학유리, 자석 방식·어댑터링 별도 구매, 82/95mm 판매)을 담음. 필터 없이 찍은 비교 사진이 없다는 점과 제조사 예시 사진이라는 점을 본문에 명시.
+- 파일: `content/blog/{ko,en,ja}/two-cameras-cpl-filter-riverside-landscape-mood.mdx`, `public/blog/images/two-cameras-{1..9}.webp`·`-full.webp`·`two-cameras-thumb.webp`(19개). 원본 사진에 이미 들어 있는 ©Chronicle of Moments_SH 표시를 그대로 사용.
+- 검증: MDX 3개 언어 컴파일 통과, 내부 링크·이미지 존재 확인, 사진 대조표 확인. 코드 변경 없음. 사용자 로컬 확인 후 푸시.
+- 백업: `_backups/blog-two-cameras_20261221_072827`.
+
 ## 2026-12-21 — 블로그 신규 글 "해외 여행 야경 사진, 길거리 간판 불빛과 크리스마스 장식을 찍을 때 셔터스피드·ISO 고르는 법" (ko/en/ja, 푸시 대기)
 - 내용: 2024-12-03 방콕 야간 사진 6장(R7, RF15-35mm 5장 + 30mm F1.4 Art 1장), publishedAt 2026-12-21, 분류 야간 촬영, 썸네일 = 네온 간판 건물 전경 3:2. 사용자 한줄평(처음 맞는 동남아 겨울, 30도 안팎의 밤, 크리스마스 장식·간판 인상) 반영. EXIF는 사용자 스크린샷·원본 파일 값만 사용.
 - 파일: `content/blog/{ko,en,ja}/overseas-travel-night-photography-neon-signs-christmas-lights.mdx`, `public/blog/images/night-travel-{1..6}.webp`·`-full.webp`·`night-travel-thumb.webp`(13개). GPS 제거(재인코딩).
