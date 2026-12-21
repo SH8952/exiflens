@@ -1,3 +1,9 @@
+## 2026-12-21 — 블로그 신규 글 "해외 여행 야경 사진, 길거리 간판 불빛과 크리스마스 장식을 찍을 때 셔터스피드·ISO 고르는 법" (ko/en/ja, 푸시 대기)
+- 내용: 2024-12-03 방콕 야간 사진 6장(R7, RF15-35mm 5장 + 30mm F1.4 Art 1장), publishedAt 2026-12-21, 분류 야간 촬영, 썸네일 = 네온 간판 건물 전경 3:2. 사용자 한줄평(처음 맞는 동남아 겨울, 30도 안팎의 밤, 크리스마스 장식·간판 인상) 반영. EXIF는 사용자 스크린샷·원본 파일 값만 사용.
+- 파일: `content/blog/{ko,en,ja}/overseas-travel-night-photography-neon-signs-christmas-lights.mdx`, `public/blog/images/night-travel-{1..6}.webp`·`-full.webp`·`night-travel-thumb.webp`(13개). GPS 제거(재인코딩).
+- 검증: MDX 3개 언어 컴파일 통과, 내부 링크(도구·가이드) 존재 확인, 사진 대조표 확인. 코드 변경 없음. 사용자 로컬 확인 후 푸시.
+- 백업: `_backups/blog-bangkok-night_20261221_065225`.
+
 ## 2026-12-21 — 봇 판별에 googleother 추가
 - 배경: FlyDroneMap 봇 카운터 이식 점검 중 Vercel 봇 표에서 googleother(UA에 "bot"이 없는 구글 크롤러)가 집계에서 빠지는 것을 확인. 사용자 승인으로 ExifLens에도 동일 보강.
 - 변경: `src/lib/bot-detect.ts` 정규식 끝에 `googleother` 추가, `src/proxy.ts` 4번째 matcher 봇 헤더 패턴에 `[Gg]oogle[Oo]ther` 추가(두 목록 동기화 규칙 유지). 그 외 변경 없음.
