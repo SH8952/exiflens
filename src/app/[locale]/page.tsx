@@ -10,6 +10,7 @@ import { GearRecommendationSection } from "@/components/gear-recommendation-sect
 import { CrossLinkFlyDroneMap } from "@/components/cross-link/cross-link-flydronemap";
 import { HomeUsageSection } from "@/components/home-usage-section";
 import { HomeTrustBadges } from "@/components/home-trust-badges";
+import { HomeHeroBackground } from "@/components/home-hero-background";
 import { HomeGuideHighlights } from "@/components/home-guide-highlights";
 import { HomeToolsHighlights } from "@/components/home-tools-highlights";
 import { HomeBlogHighlights } from "@/components/home-blog-highlights";
@@ -36,8 +37,10 @@ export default async function HomePage({
 
   return (
     <div
-      className={`mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-10${koWrap}`}
+      className={`relative isolate mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-10${koWrap}`}
     >
+      {/* 2026-12-24: 640px 이상에서는 화면 전체(고정)에 사진 슬라이드 배경을 깐다(테스트, 모바일은 그리지 않음). */}
+      <HomeHeroBackground />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
