@@ -37,7 +37,7 @@ export default async function HomePage({
 
   return (
     <div
-      className={`relative isolate mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-10${koWrap}`}
+      className={`relative mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-10${koWrap}`}
     >
       {/* 2026-12-24: 640px 이상에서는 화면 전체(고정)에 사진 슬라이드 배경을 깐다(테스트, 모바일은 그리지 않음). */}
       <HomeHeroBackground />
