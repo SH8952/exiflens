@@ -1,3 +1,17 @@
+## 2026-12-24 — 방문자 카운터를 "하루 1방문자" 기준으로 변경 (로컬 확인 대기·미배포)
+- 배경: 푸터 Today가 페이지 로드 횟수(새로고침·페이지 이동마다 +1)라 실제 방문자 수로 읽히지 않음. 사용자 요청으로 방식 A(쿠키) 적용.
+- 변경: 페이지를 열 때는 숫자만 읽고(GET, 증가 없음), 첫 사람 행동(클릭·터치·키·스크롤·마우스 이동) 때 POST로 집계. 같은 브라우저는 KST 하루 1회만 집계(`v_seen` 쿠키=오늘 날짜, 자정 만료, httpOnly). 기존 누적(Total)은 유지, 새 기준은 2026-12-25(KST)부터 비교.
+- 봇 보강: 페이지가 30초 보이는데 행동이 전혀 없으면 `unverified`로 보내 봇 카운터에만 +1(사람 수에는 미포함). 이미 오늘 사람으로 확인된 브라우저는 제외. 알려진 봇 UA·관리자 쿠키·로컬은 기존대로 미집계.
+- 보안: POST는 same-origin(sec-fetch-site)만 허용, 기존 IP당 분당 60회 제한 유지.
+- 파일: `src/app/api/visitor-count/route.ts`, `src/lib/visitor-counter.ts`(KST 헬퍼 2개 추가), `src/components/visitor-counter.tsx`.
+- 검증: tsc·eslint 통과. 로컬은 집계 제외라 푸터 표시만 확인 가능, 실제 집계는 배포 후 확인.
+- 백업: `_backups/visitor-counter-daily_20261224_125541`.
+
+## 2026-12-24 — 랜딩 12/25(금) 2편 빌드 + Blogger 12/26(토) 2편 예약
+- 랜딩(푸시 대기): `video-recording-time-by-bitrate-card`(4K 100Mbps 64GB 약 85분, 12/22 원고 이월), `group-photo-two-rows-aperture-depth`(두 줄 단체 사진 조리개, 12/22 원고 이월). 푸시 스크립트 `exiflens-landing/푸시_랜딩_영상녹화시간_단체사진조리개.command`(명시 파일 29개). og 이미지 2장, 허브 카테고리(i18n_hub.py)에 topic 2개 추가. 412/320px 가로 스크롤 없음.
+- Blogger 예약 완료: 12/26 09:00 `flicker-banding-safe-shutter-60hz`(60Hz 조명 줄무늬 안전 셔터), 12/26 13:00 `variable-aperture-zoom-stop-loss`(가변 조리개 줌 스톱 손실). 파일 `build_post_25_*`, `build_post_26_*`, posts.json 추가.
+- 백업: `_backups/landing-1225-1226-publish_20261224_1030`.
+
 ## 2026-12-24 — 홈 상단 사진 슬라이드 배경 (PC·태블릿 640px 이상, 로컬 확인 대기·미배포)
 - 내용: 홈(/ko·/en·/ja·/es) 제목·설명·배지 영역을 둥근 배너로 만들고 그 뒤에 가로 사진 5장을 3초마다 왼쪽으로 넘어가는 슬라이드로 깔았다. 어두운 막(라이트/다크 공통)으로 글자 가독성 확보. 업로드 박스부터 아래는 변경 없음. 640px 미만(모바일)은 기존 그대로이며 사진도 받지 않는다.
 - 파일: 신규 `src/components/home-hero-background.tsx`, `public/home-hero/hero-1..5.webp`(랜딩 허브 PC용과 동일), 수정 `src/app/[locale]/page.tsx`(상단 블록만), `src/components/home-trust-badges.tsx`(sm 이상 배지 색).
