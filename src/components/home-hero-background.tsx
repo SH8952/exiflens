@@ -4,7 +4,7 @@ import { useEffect, useRef, useSyncExternalStore } from "react";
 
 /**
  * 홈 화면 전체(가로·세로, 스크롤해도 고정) 뒤에 깔리는 사진 슬라이드 배경 (2026-12-24, PC·태블릿 폭 640px 이상만).
- * - 640px 미만(모바일)은 세로 사진 15장(m-*.webp)을 화면 가득(cover) 보여 주고, 640px 이상은 가로 사진 10장을 쓴다. 폭에 맞지 않는 쪽 사진은 받지 않는다.
+ * - 640px 미만(모바일)은 세로 사진 15장(m-*.webp)을 좌우 잘림 없이 화면 폭에 맞춰 위쪽에 붙여 보여 주고 아래는 배경색으로 서서히 사라지게 하며, 640px 이상은 가로 사진 10장을 쓴다. 폭에 맞지 않는 쪽 사진은 받지 않는다.
  * - 사진은 잘리지 않고 창 크기에 맞춰 전체가 보이며(contain), 남는 여백은 같은 사진을 흐리게 늘려 채운다.
  * - 첫 장만 먼저 불러오고, 나머지는 페이지 로드가 끝난 뒤 받는다(첫 화면 속도 보호).
  * - 3초마다 왼쪽으로 넘어가고 마지막 장 뒤에 첫 장 복제본을 두어 끊김 없이 순환한다.
@@ -119,21 +119,36 @@ export function HomeHeroBackground() {
             const lazy =
               idx === 0 ? { src: M_SRC(k) } : { "data-src": M_SRC(k) };
             return (
-              <div key={idx} className="relative h-full w-full flex-none overflow-hidden">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  {...lazy}
-                  alt=""
-                  width={1080}
-                  height={1620}
-                  decoding="async"
-                  className="h-full w-full object-cover"
-                />
+              <div
+                key={idx}
+                className="relative h-full w-full flex-none overflow-hidden"
+                style={{ containerType: "size" }}
+              >
+                {/* 좌우가 잘리지 않도록 화면 폭에 맞추고(창이 더 가로로 넓으면 높이에 맞춤) 화면 위쪽에 붙인다. 아래 가장자리는 사이트 배경색으로 서서히 사라진다. */}
+                <div
+                  className="absolute left-1/2 top-0 -translate-x-1/2"
+                  style={{
+                    width: "min(100cqw, 66.6667cqh)",
+                    aspectRatio: "2 / 3",
+                    WebkitMaskImage: PHOTO_FADE,
+                    maskImage: PHOTO_FADE,
+                  }}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    {...lazy}
+                    alt=""
+                    width={1080}
+                    height={1620}
+                    decoding="async"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
               </div>
             );
           })}
         </div>
-        {/* 글자 가독성을 위한 막: 모바일은 화면이 좁아 조금 더 진하게 */}
+        {/* 글자 가독성을 위한 막: 모바일은 화면이 좁아 조금 더 진하게(아래 빈 공간은 배경색이라 그대로 이어진다) */}
         <div className="absolute inset-0 bg-gradient-to-b from-background/65 via-background/78 to-background/90" />
       </div>
     );
