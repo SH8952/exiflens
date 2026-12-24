@@ -4,7 +4,7 @@ import { useEffect, useRef, useSyncExternalStore } from "react";
 
 /**
  * 홈 화면 전체(가로·세로, 스크롤해도 고정) 뒤에 깔리는 사진 슬라이드 배경 (2026-12-24, PC·태블릿 폭 640px 이상만).
- * - 640px 미만(모바일)에서는 아무것도 그리지 않으므로 이미지를 받지도 않는다.
+ * - 640px 미만(모바일)은 세로 사진 15장(m-*.webp)을 화면 가득(cover) 보여 주고, 640px 이상은 가로 사진 10장을 쓴다. 폭에 맞지 않는 쪽 사진은 받지 않는다.
  * - 사진은 잘리지 않고 창 크기에 맞춰 전체가 보이며(contain), 남는 여백은 같은 사진을 흐리게 늘려 채운다.
  * - 첫 장만 먼저 불러오고, 나머지는 페이지 로드가 끝난 뒤 받는다(첫 화면 속도 보호).
  * - 3초마다 왼쪽으로 넘어가고 마지막 장 뒤에 첫 장 복제본을 두어 끊김 없이 순환한다.
@@ -15,6 +15,11 @@ import { useEffect, useRef, useSyncExternalStore } from "react";
 const PHOTO_ORDER = [1, 6, 2, 9, 3, 7, 5, 8, 4, 10];
 const SRC = (k: number) => `/home-hero/hero-${k}.webp`;
 const ORDER = [...PHOTO_ORDER, PHOTO_ORDER[0]];
+
+// 모바일(640px 미만) 세로 사진 15장: 랜딩 허브 모바일용 10장(m-1~10) + 새로 추가한 5장(m-11~15)을 섞어 배치
+const M_PHOTO_ORDER = [1, 11, 2, 3, 12, 4, 5, 13, 6, 7, 14, 8, 9, 15, 10];
+const M_SRC = (k: number) => `/home-hero/m-${k}.webp`;
+const M_ORDER = [...M_PHOTO_ORDER, M_PHOTO_ORDER[0]];
 
 // 흐린 여백 마스크: 사진이 끝나는 높이(=min(창 높이, 창 너비÷1.5))까지만 보이게 해서 사진 아래쪽에는 흐린 복사본이 생기지 않는다.
 const PHOTO_BOTTOM = "min(100cqh, 66.6667cqw)";
@@ -28,13 +33,14 @@ function subscribe(cb: () => void) {
   mq.addEventListener("change", cb);
   return () => mq.removeEventListener("change", cb);
 }
+// 서버·첫 렌더에서는 아무것도 그리지 않고, 브라우저에서 폭에 따라 wide(PC·태블릿) / narrow(모바일)를 고른다.
+type Mode = "none" | "wide" | "narrow";
+const getMode = (): Mode =>
+  window.matchMedia(QUERY).matches ? "wide" : "narrow";
 
 export function HomeHeroBackground() {
-  const enabled = useSyncExternalStore(
-    subscribe,
-    () => window.matchMedia(QUERY).matches,
-    () => false,
-  );
+  const mode = useSyncExternalStore<Mode>(subscribe, getMode, () => "none");
+  const enabled = mode !== "none";
   const trackRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -98,9 +104,40 @@ export function HomeHeroBackground() {
       track.style.transition = "";
       track.style.transform = "";
     };
-  }, [enabled]);
+  }, [enabled, mode]);
 
   if (!enabled) return null;
+
+  if (mode === "narrow") {
+    return (
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+      >
+        <div ref={trackRef} className="flex h-full w-full will-change-transform">
+          {M_ORDER.map((k, idx) => {
+            const lazy =
+              idx === 0 ? { src: M_SRC(k) } : { "data-src": M_SRC(k) };
+            return (
+              <div key={idx} className="relative h-full w-full flex-none overflow-hidden">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  {...lazy}
+                  alt=""
+                  width={1080}
+                  height={1620}
+                  decoding="async"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            );
+          })}
+        </div>
+        {/* 글자 가독성을 위한 막: 모바일은 화면이 좁아 조금 더 진하게 */}
+        <div className="absolute inset-0 bg-gradient-to-b from-background/65 via-background/78 to-background/90" />
+      </div>
+    );
+  }
 
   return (
     <div
