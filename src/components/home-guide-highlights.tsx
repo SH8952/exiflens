@@ -48,12 +48,12 @@ export async function HomeGuideHighlights({ locale }: { locale: string }) {
         </p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
         {guides.map((guide) => (
           <Link
             key={guide.slug}
             href={`/guides/${guide.slug}`}
-            className="group flex flex-col gap-3 rounded-xl border border-border bg-card p-4 transition hover:border-foreground/30"
+            className="group flex flex-col gap-2 rounded-xl border border-border bg-card p-3 transition hover:border-foreground/30 sm:gap-3 sm:p-4"
           >
             {guide.image ? (
               <div className="relative aspect-[16/9] overflow-hidden rounded-lg bg-muted">
@@ -61,19 +61,19 @@ export async function HomeGuideHighlights({ locale }: { locale: string }) {
                   src={guide.image}
                   alt={getGuideImageAlt(locale as Locale, guide.image, guide.title)}
                   fill
-                  sizes="(min-width: 640px) 33vw, calc(100vw - 64px)"
+                  sizes="(min-width: 640px) 33vw, 50vw"
                   className="object-cover transition duration-300 group-hover:scale-105"
                 />
               </div>
             ) : null}
             <div className="flex flex-col gap-1.5">
-              <h3 className="font-semibold leading-snug tracking-tight group-hover:underline">
+              <h3 className="line-clamp-4 text-[15px] font-semibold leading-snug tracking-tight group-hover:underline sm:line-clamp-none sm:text-base">
                 {guide.title}
               </h3>
-              <p className="line-clamp-3 text-sm text-muted-foreground">
+              <p className="line-clamp-2 text-[13px] text-muted-foreground sm:line-clamp-3 sm:text-sm">
                 {guide.description}
               </p>
-              <span className="text-xs text-muted-foreground">
+              <span className="hidden text-xs text-muted-foreground sm:inline">
                 {tGuides("readingTime", { minutes: guide.readingMinutes })}
               </span>
             </div>
