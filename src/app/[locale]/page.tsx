@@ -55,8 +55,9 @@ export default async function HomePage({
       />
 
       <div className="flex flex-col items-center gap-2 text-center">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-          {t("title")}
+        {/* 2026-12-24: 모든 언어는 화면용 제목(titleHero)을 따로 쓴다(어절 단위로 미리 줄바꿈 \n 지정, keep-all·balance로 어색한 꺾임 방지): 768px 미만은 두 줄(줄바꿈 \n), 768px 이상은 한 줄. 다른 언어는 기존 title 그대로. 브라우저 탭 제목(metaTitle)은 별개. */}
+        <h1 className="whitespace-pre-line text-balance text-3xl font-bold tracking-tight [word-break:keep-all] sm:text-4xl md:whitespace-normal">
+          {t.has("titleHero") ? t("titleHero") : t("title")}
         </h1>
         <p className="mx-auto max-w-2xl text-muted-foreground">
           {t("subtitle")}

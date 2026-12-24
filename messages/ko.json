@@ -14,6 +14,7 @@
   },
   "Home": {
     "title": "ExifLens — 무료 온라인 EXIF 뷰어 & 사진 메타데이터 확인",
+    "titleHero": "무료 온라인 EXIF 뷰어,\n사진 메타데이터 확인",
     "subtitle": "사진을 올리면 온라인에서 바로 EXIF 정보를 추출하고, 클릭 한 번으로 ND 필터 장노출 시간을 계산하세요.",
     "trustBadges": [
       "완전 무료",

@@ -14,6 +14,7 @@
   },
   "Home": {
     "title": "ExifLens — Free Online EXIF Viewer & Photo Metadata Checker",
+    "titleHero": "Free Online EXIF Viewer,\nPhoto Metadata Checker",
     "subtitle": "Drop a photo to extract EXIF metadata online instantly, then calculate your ND filter long exposure in one click.",
     "trustBadges": [
       "Completely free",

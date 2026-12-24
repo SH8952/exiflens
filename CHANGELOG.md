@@ -15,6 +15,9 @@
 - 수정(같은 날 배포 후 발견): 홈 본문 래퍼의 `isolate` 때문에 배경 사진 레이어가 헤더 위로 덮여 헤더(로고·메뉴)가 가려지던 문제 → `isolate` 제거(레이어가 페이지 맨 뒤로). 변경 파일: page.tsx. 백업: _backups/home-hero-bg9_*.
 - 추가(모바일 배경, 로컬 확인 대기·미배포): 640px 미만에서도 세로 사진 15장(m-1~10 = 랜딩 허브 모바일용 재사용, m-11~15 = 새로 받은 세로 사진, 1080×1620 WebP) 슬라이드 배경 표시. 순서 M_PHOTO_ORDER=[1,11,2,3,12,4,5,13,6,7,14,8,9,15,10]. 화면 가득(cover), 가독성 막 .65/.78/.90. 첫 장만 먼저, 나머지는 load 이후. 변경: home-hero-background.tsx, public/home-hero/m-1~15.webp. 백업: _backups/home-hero-bg10_*.
 - 변경(모바일 배경, 사용자 요청, 로컬 확인 대기·미배포): 모바일 사진을 화면 가득(cover) 대신 좌우 잘림 없이 화면 폭에 맞춰 상단에 붙이고, 아래 10%를 배경색으로 그라데이션 처리(남는 아래쪽은 배경색). 창이 가로로 넓으면 높이에 맞춤. 변경: home-hero-background.tsx. 백업: _backups/home-hero-bg11_*.
+- 변경(홈 제목, 사용자 요청, 로컬 확인 대기·미배포): 한국어 홈 화면 제목을 "무료 온라인 EXIF 뷰어, / 사진 메타데이터 확인" 두 줄로 변경(앞의 "ExifLens — " 제거). messages/ko.json에 화면용 `Home.titleHero` 추가(줄바꿈 \n), page.tsx h1에 whitespace-pre-line 및 titleHero 사용(없는 언어는 기존 title). 기존 `Home.title`과 탭 제목 `metaTitle`은 변경 없음. 백업: _backups/home-title_*.
+- 추가 변경(홈 제목, 사용자 요청): 한 줄로 들어가는 화면(768px 이상)에서는 한국어 제목을 한 줄로, 그보다 좁으면 두 줄로 표시(h1에 md:whitespace-normal). 백업: _backups/home-title2_*.
+- 추가 변경(홈 제목, 사용자 요청, 로컬 확인 대기·미배포): 영어·일본어·스페인어에도 같은 방식 적용(앞의 "ExifLens — " 제거, 어절 단위로 미리 줄바꿈한 `Home.titleHero` 추가: en 2줄, ja·es 3줄(모바일), 768px 이상은 한 줄 또는 어절 단위 자연 줄바꿈). h1에 text-balance·word-break:keep-all 추가. 기존 `Home.title`·`metaTitle` 변경 없음. 백업: _backups/home-title3_*.
 
 ## 2026-12-24 공개 예정 — 블로그 신규 글 "낮 강변 풍경 촬영에서 CPL 필터가 필요한 이유와 장단점, 두 카메라로 확인한 분위기" (ko/en/ja, 푸시 대기)
 - 내용: 2026-06-26 같은 날 FinePix F60fd(콤팩트) 7장 + R5 Mark II 2장 풍경 사진 9장, publishedAt 2026-12-24(목요일 00:00 KST 공개), 분류 풍경 사진, 썸네일 = 해 질 녘 크레인·산 사진 3:2. 1번 사진만 벤로 브라이튼 CPL(어댑터링 사용). CPL 목적·장단점, 벤로코리아 제품 페이지에서 확인한 브라이튼 CPL 특징(레드·그린 채도 강조, QB28 광학유리, 자석 방식·어댑터링 별도 구매, 82/95mm 판매)을 담음. 필터 없이 찍은 비교 사진이 없다는 점과 제조사 예시 사진이라는 점을 본문에 명시.
