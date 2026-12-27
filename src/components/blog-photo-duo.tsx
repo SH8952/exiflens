@@ -47,7 +47,7 @@ export function BlogPhotoDuo({
           </figure>
         ))}
       </div>
-      <p className="mt-2 text-center text-xs italic text-muted-foreground">
+      <p className="mt-2 whitespace-pre-line text-center text-xs italic text-muted-foreground">
         {hint}
       </p>
     </div>

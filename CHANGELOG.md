@@ -1,3 +1,13 @@
+## 2026-12-27 — 블로그 12/28(월) 글 "눈 오는 날 사진 촬영 방법 및 보정 방법" 작성 (ko/en/ja, 로컬 확인 대기·미배포)
+- 글: slug `snow-photography-raw-vs-edited-retouching`, publishedAt 2026-12-28, 분류 사진 보정. 제목(ko) "눈 오는 날 사진 촬영 방법 및 보정 방법, RAW 원본과 보정본 6장 비교"(사용자가 추천 4번안에서 CR3→RAW로 바꿔 확정).
+- 사진: 2026-03-03 강원도 폭설 6장(R5 Mark II, RF24-70mm 5장·RF70-200mm 1장). 장마다 RAW 원본(CR3에 내장된 카메라 렌더링 미리보기, 보정 없음, 우하단 워터마크 추가)과 보정본을 `BlogPhotoDuo`로 좌우 비교. 프레임 클래식 다크 2%·1600px webp q82, `-full` 2576px q87, 썸네일 = 5번 보정본 3:2 크롭.
+- 파일: `content/blog/{ko,en,ja}/snow-photography-raw-vs-edited-retouching.mdx`, `public/blog/images/snow-raw-{1..6}-{before,after}[-full].webp`, `snow-raw-thumb.webp`(총 25개).
+- 내부 링크: histogram·exposure-compensation·metering-modes·white-balance·raw-vs-jpeg 가이드, 11/30 눈 글, 10/12 보정 글, 11/09 흑백 글(모두 존재 확인).
+- 검증: MDX 3개 언어 컴파일 통과, 이미지 24장 참조 누락 없음. 저장소 전체 빌드는 사용자 로컬 확인에 맡김(device_bash의 Linux에서는 Mac용 node_modules로 빌드 불가).
+- 사실 범위: 촬영 시각·설정은 EXIF 스크린샷 값, 보정 설명은 전후 사진에서 보이는 차이만 서술(보정 프로그램·수치는 쓰지 않음).
+- 수정(같은 날, 사용자 요청): 사진 쌍 아래 EXIF 줄에서 "(사진을 클릭하면 …)" 안내를 두 번째 줄로 분리. `BlogPhotoDuo`의 안내 문단에 `whitespace-pre-line`만 추가(기존 글은 줄바꿈 문자가 없어 영향 없음), 이 글 hint 18개를 `\n` 포함 형태로 변경.
+- 백업: `_backups/blog-snow-raw-retouch_20261227_133625`.
+
 ## 2026-12-24 — 방문자 카운터를 "하루 1방문자" 기준으로 변경 (로컬 확인 대기·미배포)
 - 배경: 푸터 Today가 페이지 로드 횟수(새로고침·페이지 이동마다 +1)라 실제 방문자 수로 읽히지 않음. 사용자 요청으로 방식 A(쿠키) 적용.
 - 변경: 페이지를 열 때는 숫자만 읽고(GET, 증가 없음), 첫 사람 행동(클릭·터치·키·스크롤·마우스 이동) 때 POST로 집계. 같은 브라우저는 KST 하루 1회만 집계(`v_seen` 쿠키=오늘 날짜, 자정 만료, httpOnly). 기존 누적(Total)은 유지, 새 기준은 2026-12-25(KST)부터 비교.
