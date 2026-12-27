@@ -1,3 +1,12 @@
+## 2026-12-27 — 블로그 12/31(목) 글 "꽃 클로즈업 촬영 방법" 작성 (ko/en/ja, 로컬 확인 대기·미배포)
+- 글: slug `close-up-flower-photography-focus-tips`, publishedAt 2026-12-31, 분류 근접 촬영. 제목(ko) "꽃 클로즈업 촬영 방법, 가까이 다가갈수록 초점이 흐려지는 이유와 해결법"(사용자가 제안 5개 중 2번 선택).
+- 사진: 꽃 8장(R7+RF15-35mm 7장 2025-05-08·05-19 저녁, R5 Mark II+RF100mm 매크로 코스모스 1장 2025-10-17). 같은 장면의 밝은 톤/어두운 톤 컷은 쌍으로 배치(어느 쪽이 보정본인지 확인되지 않아 "밝은 톤/어두운 톤"으로 표기). `BlogPhotoDuo` 4쌍, 프레임 클래식 다크 2%·1600px webp q82, `-full` 2576px q87, 썸네일 = 5번(가로) 3:2 크롭.
+- 파일: `content/blog/{ko,en,ja}/close-up-flower-photography-focus-tips.mdx`, `public/blog/images/flower-close-{1..8}[-full].webp`, `flower-close-thumb.webp`(총 17개).
+- 내부 링크: 도구 dof-calculator, 가이드 9종(crop factor·focus modes·diffraction·focus stacking·image stabilization·histogram·exposure compensation·macro basics·manual mode), 블로그 2종(모두 ko/en/ja 존재 확인).
+- 검증: MDX 3개 언어 컴파일 통과, 이미지 16장 참조 누락 없음, H2 14개씩. 저장소 전체 빌드는 사용자 로컬 확인에 맡김.
+- 사실 범위: 촬영 일시·설정은 EXIF 스크린샷 값(전부 확인), 장소·날씨는 단정하지 않고 "물방울이 맺힌" 등 보이는 사실만 서술.
+- 백업: `_backups/blog-flower-closeup_*`.
+
 ## 2026-12-27 — 블로그 12/28(월) 글 "눈 오는 날 사진 촬영 방법 및 보정 방법" 작성 (ko/en/ja, 로컬 확인 대기·미배포)
 - 글: slug `snow-photography-raw-vs-edited-retouching`, publishedAt 2026-12-28, 분류 사진 보정. 제목(ko) "눈 오는 날 사진 촬영 방법 및 보정 방법, RAW 원본과 보정본 6장 비교"(사용자가 추천 4번안에서 CR3→RAW로 바꿔 확정).
 - 사진: 2026-03-03 강원도 폭설 6장(R5 Mark II, RF24-70mm 5장·RF70-200mm 1장). 장마다 RAW 원본(CR3에 내장된 카메라 렌더링 미리보기, 보정 없음, 우하단 워터마크 추가)과 보정본을 `BlogPhotoDuo`로 좌우 비교. 프레임 클래식 다크 2%·1600px webp q82, `-full` 2576px q87, 썸네일 = 5번 보정본 3:2 크롭.
